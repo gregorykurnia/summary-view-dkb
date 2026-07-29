@@ -43,6 +43,7 @@ export default function Dashboard() {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [periodData, setPeriodData] = useState<PeriodData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     Promise.all([
@@ -55,13 +56,20 @@ export default function Dashboard() {
     });
   }, []);
 
-  function handleExportPDF() {
-    window.print();
+  async function handleExportPDF() {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const { exportPDF } = await import('@/lib/exportPDF');
+      await exportPDF('print-view', 'Performance Appraisal S1 2026 - Delamibrands.pdf');
+    } finally {
+      setExporting(false);
+    }
   }
 
   return (
     <>
-      {/* ── Off-screen print view (rendered in DOM for ResponsiveContainer sizing) ── */}
+      {/* Off-screen print view — rendered in DOM so Recharts can measure dimensions */}
       {!loading && (
         <div
           aria-hidden="true"
@@ -69,18 +77,18 @@ export default function Dashboard() {
             position: 'fixed',
             top: 0,
             left: '-9999px',
-            width: 1050,
+            width: 794,
             overflow: 'hidden',
             pointerEvents: 'none',
+            zIndex: -1,
           }}
-          className="print-container"
         >
           <PrintView employees={employees} periodData={periodData} />
         </div>
       )}
 
-      {/* ── Normal dashboard ── */}
-      <div className="min-h-screen bg-[#F8FAFC] no-print">
+      {/* Dashboard */}
+      <div className="min-h-screen bg-[#F8FAFC]">
         {/* Header */}
         <header className="bg-white border-b border-gray-100 sticky top-0 z-10 shadow-sm">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-4">
@@ -92,12 +100,25 @@ export default function Dashboard() {
               {!loading && (
                 <button
                   onClick={handleExportPDF}
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
+                  disabled={exporting}
+                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3M3 7V5a2 2 0 012-2h5l2 2h5a2 2 0 012 2v2" />
-                  </svg>
-                  Export PDF
+                  {exporting ? (
+                    <>
+                      <svg className="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                      </svg>
+                      Generating PDF…
+                    </>
+                  ) : (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3" />
+                      </svg>
+                      Export PDF
+                    </>
+                  )}
                 </button>
               )}
             </div>
@@ -124,7 +145,7 @@ export default function Dashboard() {
         <main className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6">
           {loading ? (
             <div className="flex items-center justify-center h-64 text-gray-400 text-sm">
-              Loading performance data...
+              Loading performance data…
             </div>
           ) : (
             <>
