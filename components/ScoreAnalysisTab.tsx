@@ -98,7 +98,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
             <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
             <XAxis type="number" domain={[0, 5]} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
             <YAxis type="category" dataKey="div" width={150} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#374151' }} />
-            <Tooltip formatter={(v: number) => v.toFixed(2)} />
+            <Tooltip formatter={(v) => (typeof v === 'number' ? v.toFixed(2) : v)} />
             <Bar dataKey="avg" radius={[0, 6, 6, 0]}>
               {divAvgData.map(entry => (
                 <Cell
