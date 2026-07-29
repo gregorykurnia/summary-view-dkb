@@ -1,0 +1,159 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import GradeBadge, { gradeColor } from './GradeBadge';
+import type { Grade } from '@/lib/parseExcel';
+
+interface EmployeeRow {
+  username: string;
+  name: string;
+  division: string;
+  department: string;
+  position: string;
+  finalScore: number | null;
+  kpiScore: number | null;
+  competencyScore: number | null;
+  grade: Grade;
+}
+
+type SortKey = 'name' | 'finalScore' | 'division';
+
+const PAGE_SIZE = 20;
+const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Not Found'];
+
+export default function EmployeeTable({ employees }: { employees: EmployeeRow[] }) {
+  const [search, setSearch] = useState('');
+  const [divFilter, setDivFilter] = useState('All');
+  const [gradeFilter, setGradeFilter] = useState<Grade | 'All'>('All');
+  const [sortKey, setSortKey] = useState<SortKey>('name');
+  const [sortAsc, setSortAsc] = useState(true);
+  const [page, setPage] = useState(1);
+
+  const divisions = useMemo(() => ['All', ...Array.from(new Set(employees.map(e => e.division))).sort()], [employees]);
+
+  const filtered = useMemo(() => {
+    let list = employees;
+    if (search) list = list.filter(e => e.name.toLowerCase().includes(search.toLowerCase()));
+    if (divFilter !== 'All') list = list.filter(e => e.division === divFilter);
+    if (gradeFilter !== 'All') list = list.filter(e => e.grade === gradeFilter);
+
+    list = [...list].sort((a, b) => {
+      let av: string | number, bv: string | number;
+      if (sortKey === 'name') { av = a.name; bv = b.name; }
+      else if (sortKey === 'division') { av = a.division; bv = b.division; }
+      else { av = a.finalScore ?? -1; bv = b.finalScore ?? -1; }
+      if (av < bv) return sortAsc ? -1 : 1;
+      if (av > bv) return sortAsc ? 1 : -1;
+      return 0;
+    });
+    return list;
+  }, [employees, search, divFilter, gradeFilter, sortKey, sortAsc]);
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  function toggleSort(key: SortKey) {
+    if (sortKey === key) setSortAsc(a => !a);
+    else { setSortKey(key); setSortAsc(true); }
+    setPage(1);
+  }
+
+  function SortIcon({ k }: { k: SortKey }) {
+    if (sortKey !== k) return <span className="ml-1 text-gray-300">↕</span>;
+    return <span className="ml-1 text-blue-500">{sortAsc ? '↑' : '↓'}</span>;
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* Filters */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap gap-3">
+        <input
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-56 focus:outline-none focus:ring-2 focus:ring-blue-200"
+          placeholder="Search by name..."
+          value={search}
+          onChange={e => { setSearch(e.target.value); setPage(1); }}
+        />
+        <select
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+          value={divFilter}
+          onChange={e => { setDivFilter(e.target.value); setPage(1); }}
+        >
+          {divisions.map(d => <option key={d}>{d}</option>)}
+        </select>
+        <select
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+          value={gradeFilter}
+          onChange={e => { setGradeFilter(e.target.value as Grade | 'All'); setPage(1); }}
+        >
+          {GRADES.map(g => <option key={g}>{g}</option>)}
+        </select>
+        <span className="ml-auto self-center text-sm text-gray-400">
+          {filtered.length} of {employees.length} employees
+        </span>
+      </div>
+
+      {/* Table */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+        <table className="w-full text-sm text-gray-700">
+          <thead>
+            <tr className="border-b border-gray-100 text-xs text-gray-400 uppercase tracking-wide">
+              <th className="px-4 py-3 text-left w-8">#</th>
+              <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('name')}>
+                Name <SortIcon k="name" />
+              </th>
+              <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('division')}>
+                Division <SortIcon k="division" />
+              </th>
+              <th className="px-4 py-3 text-left">Department</th>
+              <th className="px-4 py-3 text-left">Position</th>
+              <th className="px-4 py-3 text-right cursor-pointer hover:text-gray-600" onClick={() => toggleSort('finalScore')}>
+                Final Score <SortIcon k="finalScore" />
+              </th>
+              <th className="px-4 py-3 text-right">KPI</th>
+              <th className="px-4 py-3 text-right">Competency</th>
+              <th className="px-4 py-3 text-left">Grade</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-50">
+            {paginated.map((e, i) => (
+              <tr key={e.username} className="hover:bg-gray-50 transition-colors">
+                <td className="px-4 py-3 text-gray-400">{(page - 1) * PAGE_SIZE + i + 1}</td>
+                <td className="px-4 py-3 font-medium text-gray-800">{e.name}</td>
+                <td className="px-4 py-3 text-gray-500">{e.division}</td>
+                <td className="px-4 py-3 text-gray-500 max-w-[180px] truncate">{e.department}</td>
+                <td className="px-4 py-3 text-gray-500 max-w-[200px] truncate">{e.position}</td>
+                <td className="px-4 py-3 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
+                  {e.finalScore !== null ? e.finalScore.toFixed(2) : '—'}
+                </td>
+                <td className="px-4 py-3 text-right text-gray-500">
+                  {e.kpiScore !== null ? e.kpiScore.toFixed(2) : '—'}
+                </td>
+                <td className="px-4 py-3 text-right text-gray-500">
+                  {e.competencyScore !== null ? e.competencyScore.toFixed(2) : '—'}
+                </td>
+                <td className="px-4 py-3"><GradeBadge grade={e.grade} short /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between text-sm text-gray-500">
+        <span>Page {page} of {totalPages}</span>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setPage(p => Math.max(1, p - 1))}
+            disabled={page === 1}
+            className="px-3 py-1.5 rounded-lg border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
+          >Prev</button>
+          <button
+            onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+            disabled={page === totalPages}
+            className="px-3 py-1.5 rounded-lg border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
+          >Next</button>
+        </div>
+      </div>
+    </div>
+  );
+}
