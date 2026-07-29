@@ -106,7 +106,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
                   fill={entry.avg >= 5 ? '#8B5CF6' : entry.avg >= 4 ? '#22C55E' : entry.avg >= 3 ? '#3B82F6' : entry.avg >= 2 ? '#F59E0B' : '#EF4444'}
                 />
               ))}
-              <LabelList dataKey="avg" position="right" formatter={(v: unknown) => typeof v === 'number' ? v.toFixed(2) : v} style={{ fontSize: 11, fontWeight: 600, fill: '#374151' }} />
+              <LabelList dataKey="avg" position="right" formatter={(v: unknown) => typeof v === 'number' ? v.toFixed(2) : String(v)} style={{ fontSize: 11, fontWeight: 600, fill: '#374151' }} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
