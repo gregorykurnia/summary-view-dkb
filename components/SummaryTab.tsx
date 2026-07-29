@@ -26,7 +26,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
 
   const gradeChartData = GRADES.map(g => ({ grade: g, count: gradeCounts[g] }));
 
-  const dominantGrade = GRADES.slice().reverse().find(g => gradeCounts[g] > 0) ?? 'B';
+  const dominantGrade = GRADES.reduce((best, g) => gradeCounts[g] > gradeCounts[best] ? g : best, GRADES[0]);
 
   // Division breakdown
   const divisionMap: Record<string, Record<Grade, number> & { total: number }> = {};

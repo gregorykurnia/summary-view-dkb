@@ -2,7 +2,6 @@
 
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
-  ScatterChart, Scatter, ZAxis, Legend,
 } from 'recharts';
 import GradeBadge, { gradeColor } from './GradeBadge';
 import type { Grade } from '@/lib/parseExcel';
@@ -16,37 +15,34 @@ interface EmployeeWithGrade {
   grade: Grade;
 }
 
-const BUCKETS = [
-  { label: '1.0–1.99', min: 1, max: 2, grade: 'D' as Grade },
-  { label: '2.0–2.49', min: 2, max: 2.5, grade: 'C' as Grade },
-  { label: '2.50–2.99', min: 2.5, max: 3, grade: 'C' as Grade },
-  { label: '3.0–3.49', min: 3, max: 3.5, grade: 'B' as Grade },
-  { label: '3.50–3.99', min: 3.5, max: 4, grade: 'B' as Grade },
-  { label: '4.0–4.99', min: 4, max: 5, grade: 'A' as Grade },
-  { label: '5.0', min: 5, max: 5.01, grade: 'S' as Grade },
-];
-
 export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWithGrade[] }) {
   const withScore = employees.filter(e => e.finalScore !== null) as (EmployeeWithGrade & { finalScore: number })[];
-
-  const histData = BUCKETS.map(b => ({
-    label: b.label,
-    count: withScore.filter(e => e.finalScore >= b.min && e.finalScore < b.max).length,
-    grade: b.grade,
-  }));
-
-  const scatterData = employees
-    .filter(e => e.kpiScore !== null && e.competencyScore !== null)
-    .map(e => ({ x: e.kpiScore!, y: e.competencyScore!, grade: e.grade, name: e.name }));
-
-  const gradeGroups = (['S', 'A', 'B', 'C', 'D'] as Grade[]).map(g => ({
-    grade: g,
-    data: scatterData.filter(d => d.grade === g),
-  })).filter(g => g.data.length > 0);
 
   const sorted = [...withScore].sort((a, b) => b.finalScore - a.finalScore);
   const top10 = sorted.slice(0, 10);
   const bottom10 = sorted.slice(-10).reverse();
+
+  // Average score by division
+  const divMap: Record<string, number[]> = {};
+  for (const e of withScore) {
+    if (!divMap[e.division]) divMap[e.division] = [];
+    divMap[e.division].push(e.finalScore);
+  }
+  const divAvgData = Object.entries(divMap)
+    .map(([div, scores]) => ({
+      div: div.replace(' Division', '').replace(' & ', ' & '),
+      avg: scores.reduce((a, b) => a + b, 0) / scores.length,
+      count: scores.length,
+    }))
+    .sort((a, b) => b.avg - a.avg);
+
+  // Score stats
+  const scores = withScore.map(e => e.finalScore).sort((a, b) => a - b);
+  const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+  const median = scores.length % 2 === 0
+    ? (scores[scores.length / 2 - 1] + scores[scores.length / 2]) / 2
+    : scores[Math.floor(scores.length / 2)];
+  const stdDev = Math.sqrt(scores.reduce((sum, s) => sum + (s - mean) ** 2, 0) / scores.length);
 
   const ScoreTable = ({ title, list, reversed }: { title: string; list: typeof top10; reversed?: boolean }) => (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
@@ -80,50 +76,39 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
 
   return (
     <div className="space-y-6">
-      {/* Histogram */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h2 className="text-base font-semibold text-gray-700 mb-4">Score Distribution</h2>
-        <ResponsiveContainer width="100%" height={240}>
-          <BarChart data={histData} margin={{ top: 20, right: 16, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
-            <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 11 }} />
-            <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
-            <Tooltip />
-            <Bar dataKey="count" radius={[6, 6, 0, 0]}>
-              {histData.map(entry => (
-                <Cell key={entry.label} fill={gradeColor(entry.grade)} />
-              ))}
-              <LabelList dataKey="count" position="top" style={{ fontSize: 11, fontWeight: 600, fill: '#374151' }} />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+      {/* Score stats summary */}
+      <div className="grid grid-cols-3 gap-4">
+        {[
+          { label: 'Average Score', value: mean.toFixed(2) },
+          { label: 'Median Score', value: median.toFixed(2) },
+          { label: 'Std Deviation', value: stdDev.toFixed(2) },
+        ].map(stat => (
+          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 text-center">
+            <div className="text-2xl font-bold text-gray-800">{stat.value}</div>
+            <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
+          </div>
+        ))}
       </div>
 
-      {/* Scatter plot */}
+      {/* Average score by division */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h2 className="text-base font-semibold text-gray-700 mb-4">KPI vs Competency Score</h2>
-        <ResponsiveContainer width="100%" height={300}>
-          <ScatterChart margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" />
-            <XAxis type="number" dataKey="x" name="KPI Score" domain={['auto', 'auto']} tick={{ fontSize: 11 }} label={{ value: 'KPI Score', position: 'insideBottom', offset: -2, fontSize: 12 }} />
-            <YAxis type="number" dataKey="y" name="Competency Score" tick={{ fontSize: 11 }} label={{ value: 'Competency', angle: -90, position: 'insideLeft', fontSize: 12 }} />
-            <ZAxis range={[40, 40]} />
-            <Tooltip cursor={{ strokeDasharray: '3 3' }} content={({ payload }) => {
-              if (!payload?.length) return null;
-              const d = payload[0].payload;
-              return (
-                <div className="bg-white shadow-lg rounded-lg p-3 text-xs border border-gray-100">
-                  <p className="font-semibold text-gray-800">{d.name}</p>
-                  <p className="text-gray-500">KPI: {d.x} · Competency: {d.y}</p>
-                  <GradeBadge grade={d.grade} short />
-                </div>
-              );
-            }} />
-            <Legend />
-            {gradeGroups.map(g => (
-              <Scatter key={g.grade} name={`Grade ${g.grade}`} data={g.data} fill={gradeColor(g.grade)} fillOpacity={0.7} />
-            ))}
-          </ScatterChart>
+        <h2 className="text-base font-semibold text-gray-700 mb-4">Average Score by Division</h2>
+        <ResponsiveContainer width="100%" height={divAvgData.length * 40 + 20}>
+          <BarChart data={divAvgData} layout="vertical" margin={{ top: 4, right: 64, left: 8, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
+            <XAxis type="number" domain={[0, 5]} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
+            <YAxis type="category" dataKey="div" width={150} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#374151' }} />
+            <Tooltip formatter={(v: number) => v.toFixed(2)} />
+            <Bar dataKey="avg" radius={[0, 6, 6, 0]}>
+              {divAvgData.map(entry => (
+                <Cell
+                  key={entry.div}
+                  fill={entry.avg >= 5 ? '#8B5CF6' : entry.avg >= 4 ? '#22C55E' : entry.avg >= 3 ? '#3B82F6' : entry.avg >= 2 ? '#F59E0B' : '#EF4444'}
+                />
+              ))}
+              <LabelList dataKey="avg" position="right" formatter={(v: number) => v.toFixed(2)} style={{ fontSize: 11, fontWeight: 600, fill: '#374151' }} />
+            </Bar>
+          </BarChart>
         </ResponsiveContainer>
       </div>
 
