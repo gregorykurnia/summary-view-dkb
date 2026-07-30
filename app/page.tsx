@@ -63,34 +63,40 @@ export default function Dashboard() {
         <header className="bg-white border-b border-gray-100 sticky top-0 z-10 shadow-sm">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-baseline gap-3">
+              <div className="flex flex-col">
                 <span className="text-xl font-bold text-gray-900 tracking-tight">DELAMIBRANDS</span>
                 <span className="text-sm text-gray-400">Performance Appraisal S1 2026</span>
               </div>
-              <Image
-                src="/deus-logo.jpeg"
-                alt="DEUS Human Capital and Business Solutions"
-                width={72}
-                height={72}
-                className="rounded-lg"
-              />
+              <div className="flex items-center gap-4">
+                <div className="w-px h-10 bg-gray-200" />
+                <Image
+                  src="/deus-logo.jpeg"
+                  alt="DEUS Human Capital and Business Solutions"
+                  width={52}
+                  height={52}
+                  className="rounded-lg"
+                />
+              </div>
             </div>
             {/* Tabs */}
-            <nav className="flex gap-0 mt-3 -mb-4">
-              {TABS.map(tab => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
-                    activeTab === tab
-                      ? 'border-blue-600 text-blue-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </nav>
+            <div className="flex items-center justify-between mt-3 -mb-4">
+              <nav className="flex gap-0">
+                {TABS.map(tab => (
+                  <button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                      activeTab === tab
+                        ? 'border-blue-600 text-blue-600'
+                        : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </nav>
+              <div className="w-[52px] shrink-0" />
+            </div>
           </div>
         </header>
 
