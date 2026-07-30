@@ -3,6 +3,16 @@
 import { useEffect, useState } from 'react';
 import PeriodBarChart from './PeriodBarChart';
 import PeriodInsightCard from './PeriodInsightCard';
+import { gradeColor } from './GradeBadge';
+import type { Grade } from '@/lib/parseExcel';
+
+const GRADE_GUIDE: [Grade, string][] = [
+  ['S', 'Outstanding (≥5.0)'],
+  ['A', 'Above Expectation (4.0–4.99)'],
+  ['B', 'Meet Expectation (3.0–3.99)'],
+  ['C', 'Below Expectation (2.0–2.99)'],
+  ['D', 'Poor Performance (1.0–1.99)'],
+];
 
 interface PeriodBucket {
   total: number;
@@ -40,6 +50,17 @@ export default function PeriodTab() {
 
   return (
     <div className="space-y-8">
+      {/* Grade range guide */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap gap-3 text-xs">
+        {GRADE_GUIDE.map(([g, label]) => (
+          <div key={g} className="flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
+            <span className="font-semibold">{g}</span>
+            <span className="text-gray-500">{label}</span>
+          </div>
+        ))}
+      </div>
+
       {/* Core Function */}
       <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
         <div className="flex items-start justify-between mb-1">

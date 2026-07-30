@@ -1,7 +1,7 @@
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
-import GradeBadge, { gradeColor } from './GradeBadge';
+import { gradeColor } from './GradeBadge';
 import type { Grade } from '@/lib/parseExcel';
 
 interface EmployeeWithGrade {
@@ -10,6 +10,14 @@ interface EmployeeWithGrade {
 }
 
 const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Not Found'];
+
+const GRADE_GUIDE: [Grade, string][] = [
+  ['S', 'Outstanding (≥5.0)'],
+  ['A', 'Above Expectation (4.0–4.99)'],
+  ['B', 'Meet Expectation (3.0–3.99)'],
+  ['C', 'Below Expectation (2.0–2.99)'],
+  ['D', 'Poor Performance (1.0–1.99)'],
+];
 
 export default function DivisionTab({ employees }: { employees: EmployeeWithGrade[] }) {
   const divisionMap: Record<string, Record<Grade, number>> = {};
@@ -27,21 +35,28 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
   });
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div className="space-y-4">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap gap-3 text-xs">
+        {GRADE_GUIDE.map(([g, label]) => (
+          <div key={g} className="flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
+            <span className="font-semibold">{g}</span>
+            <span className="text-gray-500">{label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
       {divisions.map(([division, counts]) => {
         const total = Object.values(counts).reduce((s, v) => s + v, 0);
-        const dominant = ALL_GRADES.find(g => counts[g] > 0) ?? 'Not Found';
         const passingRate = Math.round(((counts.B + counts.A + counts.S) / total) * 100);
         const pieData = ALL_GRADES.filter(g => counts[g] > 0).map(g => ({ name: g, value: counts[g] }));
 
         return (
           <div key={division} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-            <div className="flex items-start justify-between mb-3">
-              <div>
-                <h3 className="text-sm font-semibold text-gray-800 leading-tight">{division}</h3>
-                <p className="text-xs text-gray-400 mt-0.5">{total} employees</p>
-              </div>
-              <GradeBadge grade={dominant as Grade} short />
+            <div className="mb-3">
+              <h3 className="text-sm font-semibold text-gray-800 leading-tight">{division}</h3>
+              <p className="text-xs text-gray-400 mt-0.5">{total} employees</p>
             </div>
 
             <ResponsiveContainer width="100%" height={110}>
@@ -79,6 +94,7 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

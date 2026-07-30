@@ -16,17 +16,18 @@ interface EmployeeRow {
   grade: Grade;
 }
 
-type SortKey = 'name' | 'finalScore' | 'division';
+type SortKey = 'name' | 'finalScore' | 'division' | 'department' | 'kpiScore' | 'competencyScore' | 'grade';
 
 const PAGE_SIZE = 20;
 const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Not Found'];
+const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, 'Not Found': 0 };
 
 export default function EmployeeTable({ employees }: { employees: EmployeeRow[] }) {
   const [search, setSearch] = useState('');
   const [divFilter, setDivFilter] = useState('All');
   const [gradeFilter, setGradeFilter] = useState<Grade | 'All'>('All');
-  const [sortKey, setSortKey] = useState<SortKey>('name');
-  const [sortAsc, setSortAsc] = useState(true);
+  const [sortKey, setSortKey] = useState<SortKey>('finalScore');
+  const [sortAsc, setSortAsc] = useState(false);
   const [page, setPage] = useState(1);
 
   const divisions = useMemo(() => ['All', ...Array.from(new Set(employees.map(e => e.division))).sort()], [employees]);
@@ -41,6 +42,10 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
       let av: string | number, bv: string | number;
       if (sortKey === 'name') { av = a.name; bv = b.name; }
       else if (sortKey === 'division') { av = a.division; bv = b.division; }
+      else if (sortKey === 'department') { av = a.department; bv = b.department; }
+      else if (sortKey === 'kpiScore') { av = a.kpiScore ?? -1; bv = b.kpiScore ?? -1; }
+      else if (sortKey === 'competencyScore') { av = a.competencyScore ?? -1; bv = b.competencyScore ?? -1; }
+      else if (sortKey === 'grade') { av = GRADE_RANK[a.grade]; bv = GRADE_RANK[b.grade]; }
       else { av = a.finalScore ?? -1; bv = b.finalScore ?? -1; }
       if (av < bv) return sortAsc ? -1 : 1;
       if (av > bv) return sortAsc ? 1 : -1;
@@ -78,14 +83,14 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
           value={divFilter}
           onChange={e => { setDivFilter(e.target.value); setPage(1); }}
         >
-          {divisions.map(d => <option key={d}>{d}</option>)}
+          {divisions.map(d => <option key={d} value={d}>{d === 'All' ? 'All Divisions' : d}</option>)}
         </select>
         <select
           className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           value={gradeFilter}
           onChange={e => { setGradeFilter(e.target.value as Grade | 'All'); setPage(1); }}
         >
-          {GRADES.map(g => <option key={g}>{g}</option>)}
+          {GRADES.map(g => <option key={g} value={g}>{g === 'All' ? 'All Grades' : g}</option>)}
         </select>
         <span className="ml-auto self-center text-sm text-gray-400">
           {filtered.length} of {employees.length} employees
@@ -104,14 +109,22 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
               <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('division')}>
                 Division <SortIcon k="division" />
               </th>
-              <th className="px-4 py-3 text-left">Department</th>
+              <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('department')}>
+                Department <SortIcon k="department" />
+              </th>
               <th className="px-4 py-3 text-left">Position</th>
               <th className="px-4 py-3 text-right cursor-pointer hover:text-gray-600" onClick={() => toggleSort('finalScore')}>
                 Final Score <SortIcon k="finalScore" />
               </th>
-              <th className="px-4 py-3 text-right">KPI</th>
-              <th className="px-4 py-3 text-right">Competency</th>
-              <th className="px-4 py-3 text-left">Grade</th>
+              <th className="px-4 py-3 text-right cursor-pointer hover:text-gray-600" onClick={() => toggleSort('kpiScore')}>
+                KPI <SortIcon k="kpiScore" />
+              </th>
+              <th className="px-4 py-3 text-right cursor-pointer hover:text-gray-600" onClick={() => toggleSort('competencyScore')}>
+                Competency <SortIcon k="competencyScore" />
+              </th>
+              <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('grade')}>
+                Grade <SortIcon k="grade" />
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">

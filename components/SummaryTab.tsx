@@ -73,10 +73,21 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
             ))}
           </div>
           <ResponsiveContainer width="100%" height={260}>
-            <BarChart data={gradeChartData} margin={{ top: 20, right: 16, left: 0, bottom: 0 }}>
+            <BarChart data={gradeChartData} margin={{ top: 20, right: 16, left: 8, bottom: 12 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
-              <XAxis dataKey="grade" axisLine={false} tickLine={false} tick={{ fontSize: 13, fontWeight: 600 }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#9CA3AF' }} />
+              <XAxis
+                dataKey="grade"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 13, fontWeight: 600 }}
+                label={{ value: 'Grade', position: 'insideBottom', offset: -8, style: { fontSize: 12, fill: '#6B7280' } }}
+              />
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 12, fill: '#9CA3AF' }}
+                label={{ value: 'Count', angle: -90, position: 'insideLeft', style: { fontSize: 12, fill: '#6B7280', textAnchor: 'middle' } }}
+              />
               <Tooltip cursor={{ fill: '#F9FAFB' }} />
               <Bar dataKey="count" radius={[6, 6, 0, 0]}>
                 {gradeChartData.map(entry => (
@@ -86,7 +97,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
               </Bar>
             </BarChart>
           </ResponsiveContainer>
-          <div className="mt-2 text-center text-sm text-gray-400">Not Found: {notFound} employees</div>
+          <div className="mt-2 text-right text-xs text-gray-300">Not Found: {notFound}</div>
         </div>
 
         {/* Performance by Division */}
