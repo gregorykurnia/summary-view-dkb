@@ -19,8 +19,10 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
   // Grade distribution
   const gradeCounts = GRADES.reduce((acc, g) => ({ ...acc, [g]: 0 }), {} as Record<Grade, number>);
   let notFound = 0;
+  let partial = 0;
   for (const e of employees) {
     if (e.grade === 'Not Eligible') notFound++;
+    else if (e.grade === '-') partial++;
     else gradeCounts[e.grade as Grade]++;
   }
 
@@ -32,7 +34,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
   const divisionMap: Record<string, Record<Grade, number> & { total: number }> = {};
   for (const e of employees) {
     if (!divisionMap[e.division]) {
-      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0, total: 0 };
+      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0, '-': 0, total: 0 };
     }
     divisionMap[e.division][e.grade]++;
     divisionMap[e.division].total++;
@@ -97,7 +99,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
               </Bar>
             </BarChart>
           </ResponsiveContainer>
-          <div className="mt-2 text-right text-xs text-gray-300">Not Eligible: {notFound}</div>
+          <div className="mt-2 text-right text-xs text-gray-300">Not Eligible: {notFound} · Partial Data: {partial}</div>
         </div>
 
         {/* Performance by Division */}

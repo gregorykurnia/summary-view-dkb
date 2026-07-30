@@ -17,10 +17,18 @@ export interface Employee {
   feedback: string | null;
 }
 
-export type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Not Eligible';
+export type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Not Eligible' | '-';
 
-export function getGrade(score: number | null | undefined): Grade {
-  if (score === null || score === undefined) return 'Not Eligible';
+export function getGrade(
+  score: number | null | undefined,
+  kpiScore?: number | null,
+  competencyScore?: number | null,
+): Grade {
+  if (score === null || score === undefined) {
+    const hasKpi = kpiScore !== null && kpiScore !== undefined;
+    const hasCompetency = competencyScore !== null && competencyScore !== undefined;
+    return hasKpi || hasCompetency ? '-' : 'Not Eligible';
+  }
   const s = parseFloat(String(score));
   if (isNaN(s)) return 'Not Eligible';
   if (s >= 5) return 'S';

@@ -9,6 +9,7 @@ const CONFIG: Record<Grade, { bg: string; text: string; label: string }> = {
   C: { bg: 'bg-amber-100', text: 'text-amber-700', label: 'C · Below Expectation' },
   D: { bg: 'bg-red-100', text: 'text-red-700', label: 'D · Poor Performance' },
   'Not Eligible': { bg: 'bg-gray-100', text: 'text-gray-500', label: 'Not Eligible' },
+  '-': { bg: 'bg-gray-100', text: 'text-gray-400', label: '-' },
 };
 
 export function gradeColor(grade: Grade): string {
@@ -19,6 +20,7 @@ export function gradeColor(grade: Grade): string {
     C: '#D97706',
     D: '#DC2626',
     'Not Eligible': '#9CA3AF',
+    '-': '#D1D5DB',
   };
   return map[grade];
 }

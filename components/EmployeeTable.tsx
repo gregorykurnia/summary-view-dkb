@@ -19,8 +19,8 @@ interface EmployeeRow {
 type SortKey = 'name' | 'finalScore' | 'division' | 'department' | 'kpiScore' | 'competencyScore' | 'grade';
 
 const PAGE_SIZE = 20;
-const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Not Eligible'];
-const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, 'Not Eligible': 0 };
+const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Not Eligible', '-'];
+const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, 'Not Eligible': 0, '-': -1 };
 
 export default function EmployeeTable({ employees }: { employees: EmployeeRow[] }) {
   const [search, setSearch] = useState('');
