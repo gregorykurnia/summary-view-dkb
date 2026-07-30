@@ -8,9 +8,13 @@ import GradeBadge, { gradeColor } from './GradeBadge';
 import type { Grade } from '@/lib/parseExcel';
 
 interface EmployeeWithGrade {
+  name: string;
   division: string;
   grade: Grade;
   finalScore: number | null;
+  kpiScore: number | null;
+  competencyScore: number | null;
+  isCore: boolean;
 }
 
 const GRADES: Grade[] = ['D', 'C', 'B', 'A', 'S'];
@@ -46,6 +50,16 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
       const dominant = (['S', 'A', 'B', 'C', 'D'] as Grade[]).find(g => counts[g] > 0) || 'Not Eligible';
       return { div: div.replace(' Division', '').replace(' & ', ' & '), total: counts.total, dominant };
     });
+
+  const largestDivision = divisionData[0];
+  const pct = (n: number) => Math.round((n / employees.length) * 100);
+
+  const scoredEmployees = employees.filter(e => e.finalScore !== null);
+  const avgScore = scoredEmployees.length > 0
+    ? scoredEmployees.reduce((sum, e) => sum + (e.finalScore as number), 0) / scoredEmployees.length
+    : 0;
+
+  const competencyOnly = employees.filter(e => e.grade === '-' && e.kpiScore === null && e.competencyScore !== null);
 
   return (
     <div className="space-y-6">
@@ -125,7 +139,9 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
       {/* Highlight card */}
       <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 text-sm text-blue-900 leading-relaxed">
         <span className="font-semibold block mb-1 text-blue-700">Ringkasan S1 2026</span>
-        Total <strong>{employees.length} karyawan</strong> mengikuti PA S1 2026. Mayoritas karyawan berada di grade B (Meet Expectation) sebanyak <strong>{gradeCounts.B} orang</strong>. Sebanyak <strong>{gradeCounts.A} karyawan</strong> mencapai grade A (Above Expectation). Terdapat <strong>{notFound} karyawan</strong> dengan data tidak lengkap (Not Eligible).
+        Total <strong>{employees.length} karyawan</strong> mengikuti Performance Appraisal S1 2026. Mayoritas karyawan berada di grade <strong>B (Meet Expectation)</strong> sebanyak <strong>{gradeCounts.B} orang ({pct(gradeCounts.B)}%)</strong>, mencerminkan performa yang secara umum stabil di seluruh organisasi. Sebanyak <strong>{gradeCounts.A} karyawan ({pct(gradeCounts.A)}%)</strong> berhasil mencapai grade <strong>A (Above Expectation)</strong>, sementara <strong>{gradeCounts.C} karyawan</strong> berada di grade C (Need Improvement) dan <strong>{gradeCounts.D} karyawan</strong> di grade D (Under Performance), menunjukkan area yang memerlukan perhatian dan pendampingan lebih lanjut. Skor final rata-rata karyawan tercatat sebesar <strong>{avgScore.toFixed(2)}</strong>. Dari sisi distribusi, <strong>{largestDivision?.div}</strong> merupakan divisi dengan jumlah karyawan terbanyak yang dinilai pada periode ini ({largestDivision?.total} orang). Perlu dicatat bahwa terdapat <strong>{competencyOnly.length} karyawan</strong> — {competencyOnly.map((e, i) => (
+          <span key={e.name}><strong>{e.name}</strong>{i < competencyOnly.length - 1 ? ', ' : ''}</span>
+        ))} — yang skornya saat ini hanya berasal dari komponen Competency tanpa skor KPI, sehingga belum memiliki grade final yang lengkap. {notFound > 0 ? <>Terdapat juga <strong>{notFound} karyawan</strong> dengan data tidak lengkap (Not Eligible).</> : 'Tidak terdapat karyawan dengan data tidak lengkap (Not Eligible) pada periode ini.'}
       </div>
     </div>
   );
