@@ -44,40 +44,53 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
     : scores[Math.floor(scores.length / 2)];
   const stdDev = Math.sqrt(scores.reduce((sum, s) => sum + (s - mean) ** 2, 0) / scores.length);
 
-  const ScoreTable = ({ title, list }: { title: string; list: typeof topPerformers }) => (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-      <h2 className="text-base font-semibold text-gray-700 mb-4">{title}</h2>
-      <div className={list.length > 10 ? 'max-h-[440px] overflow-y-auto' : undefined}>
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-xs text-gray-400 uppercase border-b border-gray-100 sticky top-0 bg-white">
-              <th className="py-2 text-left">Name</th>
-              <th className="py-2 text-left">Division</th>
-              <th className="py-2 text-right">Score</th>
-              <th className="py-2 text-left pl-3">Grade</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-50">
-            {list.map(e => (
-              <tr key={e.name} className="hover:bg-gray-50">
-                <td className="py-2.5 font-medium text-gray-800">{e.name}</td>
-                <td className="py-2.5 text-gray-500 text-xs">{e.division}</td>
-                <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
-                  {e.finalScore.toFixed(2)}
-                </td>
-                <td className="py-2.5 pl-3"><GradeBadge grade={e.grade} short /></td>
-              </tr>
-            ))}
-            {list.length === 0 && (
-              <tr>
-                <td colSpan={4} className="py-6 text-center text-gray-400">No employees in this group</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+  const ScoreTable = ({ title, list }: { title: string; list: typeof topPerformers }) => {
+    const scrollable = list.length > 10;
+    return (
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div className="flex items-baseline justify-between mb-4">
+          <h2 className="text-base font-semibold text-gray-700">{title}</h2>
+          {scrollable && (
+            <span className="text-xs text-gray-400">{list.length} total · scroll for more ↓</span>
+          )}
+        </div>
+        <div className="relative">
+          <div className={scrollable ? 'max-h-[440px] overflow-y-auto' : undefined}>
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-xs text-gray-400 uppercase border-b border-gray-100 sticky top-0 bg-white">
+                  <th className="py-2 text-left">Name</th>
+                  <th className="py-2 text-left">Division</th>
+                  <th className="py-2 text-right">Score</th>
+                  <th className="py-2 text-left pl-3">Grade</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {list.map(e => (
+                  <tr key={e.name} className="hover:bg-gray-50">
+                    <td className="py-2.5 font-medium text-gray-800">{e.name}</td>
+                    <td className="py-2.5 text-gray-500 text-xs">{e.division}</td>
+                    <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
+                      {e.finalScore.toFixed(2)}
+                    </td>
+                    <td className="py-2.5 pl-3"><GradeBadge grade={e.grade} short /></td>
+                  </tr>
+                ))}
+                {list.length === 0 && (
+                  <tr>
+                    <td colSpan={4} className="py-6 text-center text-gray-400">No employees in this group</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          {scrollable && (
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent rounded-b-xl" />
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="space-y-6">
