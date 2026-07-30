@@ -114,8 +114,10 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
               tabIndex={0}
             >
               i
-              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left normal-case font-normal">
+              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-72 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left normal-case font-normal">
                 Standar deviasi mengukur seberapa tersebar skor akhir dari rata-rata. Nilai yang lebih rendah berarti skor mengumpul dekat rata-rata; nilai yang lebih tinggi berarti variasi antar karyawan lebih besar.
+                <br /><br />
+                Cara hitungnya: untuk tiap karyawan, lihat selisih skornya dari rata-rata, lalu kuadratkan selisih itu (biar yang minus jadi positif). Rata-ratakan semua hasil kuadrat tadi, lalu akarkan hasilnya — itulah standar deviasinya.
               </span>
             </span>
           </div>
