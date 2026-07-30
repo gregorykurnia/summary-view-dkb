@@ -77,25 +77,36 @@ export async function GET() {
   const q1grades = initGrades();
   let q1n = 0;
   for (const u of coreUsers) {
-    if (u in q1scores) { q1n++; q1grades[getGrade(q1scores[u])]++; }
+    if (u in q1scores) {
+      const grade = getGrade(q1scores[u]);
+      if (grade === 'Not Eligible') continue;
+      q1n++; q1grades[grade]++;
+    }
   }
 
   const q2grades = initGrades();
   let q2n = 0;
   for (const u of coreUsers) {
-    if (u in q2scores) { q2n++; q2grades[getGrade(q2scores[u])]++; }
+    if (u in q2scores) {
+      const grade = getGrade(q2scores[u]);
+      if (grade === 'Not Eligible') continue;
+      q2n++; q2grades[grade]++;
+    }
   }
 
   const s1grades = initGrades();
+  let s1n = 0;
   for (const u of supportingUsers) {
-    s1grades[getGrade(s1scores[u])]++;
+    const grade = getGrade(s1scores[u]);
+    if (grade === 'Not Eligible') continue;
+    s1n++; s1grades[grade]++;
   }
 
-  // Validation warnings
+  // Validation warnings (expected counts after excluding Not Eligible)
   const expected = {
-    coreTotal: 150, q1n: 142, q2n: 148, s1n: 196,
+    coreTotal: 150, q1n: 137, q2n: 111, s1n: 191,
   };
-  const actuals = { coreTotal: coreUsers.length, q1n, q2n, s1n: supportingUsers.length };
+  const actuals = { coreTotal: coreUsers.length, q1n, q2n, s1n };
   for (const [k, v] of Object.entries(expected)) {
     const actual = actuals[k as keyof typeof actuals];
     if (Math.abs(actual - v) > 2) {
@@ -110,8 +121,8 @@ export async function GET() {
       Q2: { total: q2n, grades: q2grades, pct: toPct(q2grades, q2n) },
     },
     supporting: {
-      total: supportingUsers.length,
-      S1: { total: supportingUsers.length, grades: s1grades, pct: toPct(s1grades, supportingUsers.length) },
+      total: s1n,
+      S1: { total: s1n, grades: s1grades, pct: toPct(s1grades, s1n) },
     },
   });
 }

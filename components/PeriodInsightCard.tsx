@@ -1,33 +1,39 @@
 'use client';
 
-interface PeriodInsightCardProps {
-  q1BorAbovePct: number;
-  q2BorAbovePct: number;
-  s1BorAbovePct: number;
+interface PeriodBucket {
+  total: number;
+  grades: Record<string, number>;
+  pct: Record<string, number>;
 }
 
-export default function PeriodInsightCard({ q1BorAbovePct, q2BorAbovePct, s1BorAbovePct }: PeriodInsightCardProps) {
-  const coreDeclined = q2BorAbovePct < q1BorAbovePct;
-  const supportingBetter = s1BorAbovePct > q2BorAbovePct;
+interface PeriodInsightCardProps {
+  q1: PeriodBucket;
+  q2: PeriodBucket;
+  s1: PeriodBucket;
+}
+
+function borAbove(bucket: PeriodBucket) {
+  const count = (bucket.grades.B ?? 0) + (bucket.grades.A ?? 0) + (bucket.grades.S ?? 0);
+  const pct = Math.round(((bucket.pct.B ?? 0) + (bucket.pct.A ?? 0) + (bucket.pct.S ?? 0)) * 10) / 10;
+  return { count, pct };
+}
+
+export default function PeriodInsightCard({ q1, q2, s1 }: PeriodInsightCardProps) {
+  const q1BorAbove = borAbove(q1);
+  const q2BorAbove = borAbove(q2);
+  const s1BorAbove = borAbove(s1);
+  const coreDeclined = q2BorAbove.pct < q1BorAbove.pct;
 
   return (
     <div className="rounded-xl border border-blue-200 bg-[#EFF6FF] p-5">
       <p className="text-sm font-semibold text-blue-900 mb-3">💡 Insight Periode</p>
-      <div className="space-y-2 text-sm text-blue-800">
+      <div className="space-y-3 text-sm text-blue-800 leading-relaxed">
         <p>
-          Karyawan Core menunjukkan {coreDeclined ? 'penurunan' : 'perubahan'} dari Q1 → Q2:
+          Karyawan Core (total <strong>{q1.total > q2.total ? q1.total : q2.total} orang yang dinilai</strong>) mengalami {coreDeclined ? 'penurunan performa' : 'perubahan performa'} dari Q1 ke Q2. Dari yang berhasil dinilai, proporsi grade B atau lebih tinggi {coreDeclined ? 'turun' : 'berubah'} dari <strong>{q1BorAbove.pct}% pada Q1</strong> ({q1BorAbove.count} dari {q1.total} orang) menjadi <strong>{q2BorAbove.pct}% pada Q2</strong> ({q2BorAbove.count} dari {q2.total} orang). Proporsi grade D juga {(q2.pct.D ?? 0) > (q1.pct.D ?? 0) ? 'naik' : 'turun'} dari {q1.pct.D ?? 0}% menjadi {q2.pct.D ?? 0}%.
         </p>
-        <ul className="list-disc list-inside ml-2 space-y-0.5">
-          <li>Q1: {q1BorAbovePct}% berada di B atau lebih tinggi (B+A+S)</li>
-          <li>Q2: {q2BorAbovePct}% berada di B atau lebih tinggi</li>
-        </ul>
-        <p className="mt-2">Karyawan Supporting (rata-rata semester S1):</p>
-        <ul className="list-disc list-inside ml-2">
-          <li>S1: {s1BorAbovePct}% berada di B atau lebih tinggi</li>
-        </ul>
-        {supportingBetter && (
-          <p className="mt-2 font-medium">Supporting mengungguli Core pada skor keseluruhan S1.</p>
-        )}
+        <p>
+          Karyawan Supporting (total <strong>{s1.total} orang</strong> yang dinilai) menunjukkan hasil yang lebih solid: <strong>{s1BorAbove.pct}% berada di grade B atau lebih tinggi</strong>, dengan {s1.pct.C ?? 0}% di grade C dan {s1.pct.D ?? 0}% di grade D.
+        </p>
       </div>
     </div>
   );

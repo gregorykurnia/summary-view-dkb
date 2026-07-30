@@ -25,11 +25,6 @@ interface PeriodData {
   supporting: { total: number; S1: PeriodBucket };
 }
 
-function bOrAbovePct(bucket: PeriodBucket): number {
-  const { B = 0, A = 0, S = 0 } = bucket.pct;
-  return Math.round((B + A + S) * 10) / 10;
-}
-
 export default function PeriodTab() {
   const [data, setData] = useState<PeriodData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -115,9 +110,9 @@ export default function PeriodTab() {
 
       {/* Insight card */}
       <PeriodInsightCard
-        q1BorAbovePct={bOrAbovePct(data.core.Q1)}
-        q2BorAbovePct={bOrAbovePct(data.core.Q2)}
-        s1BorAbovePct={bOrAbovePct(data.supporting.S1)}
+        q1={data.core.Q1}
+        q2={data.core.Q2}
+        s1={data.supporting.S1}
       />
     </div>
   );
