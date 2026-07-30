@@ -104,7 +104,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
               <Tooltip cursor={{ fill: '#F9FAFB' }} />
               <Bar dataKey="total" radius={[0, 6, 6, 0]}>
                 {divisionData.map(entry => (
-                  <Cell key={entry.div} fill={gradeColor(entry.dominant as Grade)} />
+                  <Cell key={entry.div} fill="#0D9488" />
                 ))}
                 <LabelList dataKey="total" position="right" style={{ fontSize: 12, fontWeight: 600, fill: '#374151' }} />
               </Bar>

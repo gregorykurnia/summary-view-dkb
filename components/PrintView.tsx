@@ -148,7 +148,7 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
             <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} />
             <YAxis type="category" dataKey="div" width={140} axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#374151' }} />
             <Bar dataKey="total" radius={[0, 6, 6, 0]}>
-              {divisionData.map(e => <Cell key={e.div} fill={gradeColor(e.dominant as Grade)} />)}
+              {divisionData.map(e => <Cell key={e.div} fill="#0D9488" />)}
               <LabelList dataKey="total" position="right" style={{ fontSize: 11, fontWeight: 700, fill: '#374151' }} />
             </Bar>
           </BarChart>
