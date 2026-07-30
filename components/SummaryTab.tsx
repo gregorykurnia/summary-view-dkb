@@ -56,26 +56,22 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
           sub={`${gradeCounts[dominantGrade as Grade]} employees`}
         />
         <StatCard title="Period" value="S1 2026" sub="Semester 1, 2026" />
-        <StatCard title="Review Status" value={<span className="text-2xl">Active</span>} sub="Performance Appraisal S1 2026" />
-      </div>
-
-      {/* Grade legend */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
-        <div className="flex flex-wrap gap-4 text-sm">
-          {([['S', 'Outstanding (≥5.0)'], ['A', 'Above Expectation (4.0–4.99)'], ['B', 'Meet Expectation (3.0–3.99)'], ['C', 'Below Expectation (2.0–2.99)'], ['D', 'Poor Performance (1.0–1.99)']] as [Grade, string][]).map(([g, label]) => (
-            <div key={g} className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
-              <span className="font-semibold">{g}</span>
-              <span className="text-gray-500">{label}</span>
-            </div>
-          ))}
-        </div>
+        <StatCard title="Review Status" value={<span className="text-2xl">Ended</span>} sub="Performance Appraisal S1 2026" />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Grade distribution bar chart */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
           <h2 className="text-base font-semibold text-gray-700 mb-4">Grade Distribution</h2>
+          <div className="flex flex-wrap gap-3 text-xs mb-4">
+            {([['S', 'Outstanding (≥5.0)'], ['A', 'Above Expectation (4.0–4.99)'], ['B', 'Meet Expectation (3.0–3.99)'], ['C', 'Below Expectation (2.0–2.99)'], ['D', 'Poor Performance (1.0–1.99)']] as [Grade, string][]).map(([g, label]) => (
+              <div key={g} className="flex items-center gap-1.5">
+                <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
+                <span className="font-semibold">{g}</span>
+                <span className="text-gray-500">{label}</span>
+              </div>
+            ))}
+          </div>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={gradeChartData} margin={{ top: 20, right: 16, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />

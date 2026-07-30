@@ -110,9 +110,10 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
         ))}
       </div>
 
-      {/* Grade legend */}
-      <div style={{ ...S.card, padding: '10px 14px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: 11 }}>
+      {/* Grade distribution */}
+      <div style={S.card}>
+        <div style={S.h2}>Grade Distribution</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: 11, marginBottom: 12 }}>
           {([['S', '≥5.0 Outstanding'], ['A', '4.0–4.99 Above Expectation'], ['B', '3.0–3.99 Meet Expectation'], ['C', '2.0–2.99 Below Expectation'], ['D', '1.0–1.99 Poor Performance']] as [Grade, string][]).map(([g, label]) => (
             <div key={g} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ width: 10, height: 10, borderRadius: '50%', background: gradeColor(g), display: 'inline-block', flexShrink: 0 }} />
@@ -121,11 +122,6 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Grade distribution */}
-      <div style={S.card}>
-        <div style={S.h2}>Grade Distribution</div>
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={gradeChartData} margin={{ top: 20, right: 20, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
