@@ -22,6 +22,7 @@ interface Employee {
   kpiScore: number | null;
   competencyScore: number | null;
   feedback: string | null;
+  isCore: boolean;
   grade: Grade;
 }
 

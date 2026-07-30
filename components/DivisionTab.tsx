@@ -7,6 +7,7 @@ import type { Grade } from '@/lib/parseExcel';
 interface EmployeeWithGrade {
   division: string;
   grade: Grade;
+  isCore: boolean;
 }
 
 const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Not Eligible', '-'];
@@ -19,7 +20,7 @@ const GRADE_GUIDE: [Grade, string][] = [
   ['D', 'Under Performance (1.0–1.89)'],
 ];
 
-export default function DivisionTab({ employees }: { employees: EmployeeWithGrade[] }) {
+function buildDivisions(employees: EmployeeWithGrade[]) {
   const divisionMap: Record<string, Record<Grade, number>> = {};
   for (const e of employees) {
     if (!divisionMap[e.division]) {
@@ -28,24 +29,22 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
     divisionMap[e.division][e.grade]++;
   }
 
-  const divisions = Object.entries(divisionMap).sort((a, b) => {
+  return Object.entries(divisionMap).sort((a, b) => {
     const totalA = Object.values(a[1]).reduce((s, v) => s + v, 0);
     const totalB = Object.values(b[1]).reduce((s, v) => s + v, 0);
     return totalB - totalA;
   });
+}
+
+function DivisionGrid({ title, subtitle, employees }: { title: string; subtitle: string; employees: EmployeeWithGrade[] }) {
+  const divisions = buildDivisions(employees);
 
   return (
-    <div className="space-y-4">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap gap-3 text-xs">
-        {GRADE_GUIDE.map(([g, label]) => (
-          <div key={g} className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
-            <span className="font-semibold text-gray-900">{g}</span>
-            <span className="text-gray-900">{label}</span>
-          </div>
-        ))}
+    <div>
+      <div className="mb-3">
+        <h2 className="text-base font-semibold text-gray-900">{title}</h2>
+        <p className="text-xs text-gray-400">{subtitle}</p>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
       {divisions.map(([division, counts]) => {
         const total = Object.values(counts).reduce((s, v) => s + v, 0);
@@ -95,6 +94,37 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
         );
       })}
       </div>
+    </div>
+  );
+}
+
+export default function DivisionTab({ employees }: { employees: EmployeeWithGrade[] }) {
+  const coreEmployees = employees.filter(e => e.isCore);
+  const supportEmployees = employees.filter(e => !e.isCore);
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap gap-3 text-xs">
+        {GRADE_GUIDE.map(([g, label]) => (
+          <div key={g} className="flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
+            <span className="font-semibold text-gray-900">{g}</span>
+            <span className="text-gray-900">{label}</span>
+          </div>
+        ))}
+      </div>
+
+      <DivisionGrid
+        title="Core Function"
+        subtitle="Employees appraised in Q1 and/or Q2"
+        employees={coreEmployees}
+      />
+
+      <DivisionGrid
+        title="Supporting Function"
+        subtitle="Employees appraised only in S1"
+        employees={supportEmployees}
+      />
     </div>
   );
 }

@@ -15,6 +15,7 @@ export interface Employee {
   kpiScore: number | null;
   competencyScore: number | null;
   feedback: string | null;
+  isCore: boolean;
 }
 
 export type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Not Eligible' | '-';
@@ -46,6 +47,18 @@ export function parseEmployees(): Employee[] {
   const filePath = path.join(process.cwd(), 'data', 'performance-appraisal-team-members-2026-S1.xlsx');
   const buf = fs.readFileSync(filePath);
   const wb = XLSX.read(buf, { type: 'buffer' });
+
+  const coreUsernames = new Set<string>();
+  for (const sheetName of ['Q1', 'Q2']) {
+    const sheet = wb.Sheets[sheetName];
+    if (!sheet) continue;
+    const sheetRows = XLSX.utils.sheet_to_json<(string | number | null)[]>(sheet, { header: 1 });
+    for (let i = 1; i < sheetRows.length; i++) {
+      const username = sheetRows[i][0];
+      if (username) coreUsernames.add(String(username));
+    }
+  }
+
   const ws = wb.Sheets['S1'];
   const rows = XLSX.utils.sheet_to_json<(string | number | null)[]>(ws, { header: 1 });
 
@@ -72,6 +85,7 @@ export function parseEmployees(): Employee[] {
         kpiScore: null,
         competencyScore: null,
         feedback: null,
+        isCore: coreUsernames.has(key),
       };
     } else if (employees[key]) {
       if (summaryType === 'KPI Score') {
