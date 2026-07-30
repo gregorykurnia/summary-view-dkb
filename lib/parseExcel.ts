@@ -32,9 +32,9 @@ export function getGrade(
   const s = parseFloat(String(score));
   if (isNaN(s)) return 'Not Eligible';
   if (s >= 5) return 'S';
-  if (s >= 4) return 'A';
-  if (s >= 3) return 'B';
-  if (s >= 2) return 'C';
+  if (s >= 3.9) return 'A';
+  if (s >= 2.9) return 'B';
+  if (s >= 1.9) return 'C';
   return 'D';
 }
 
