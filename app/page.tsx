@@ -62,7 +62,7 @@ export default function Dashboard() {
         {/* Header */}
         <header className="bg-white border-b border-gray-100 sticky top-0 z-10 shadow-sm">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-4">
-            <div className="flex items-baseline justify-between">
+            <div className="flex items-center justify-between">
               <div className="flex items-baseline gap-3">
                 <span className="text-xl font-bold text-gray-900 tracking-tight">DELAMIBRANDS</span>
                 <span className="text-sm text-gray-400">Performance Appraisal S1 2026</span>
@@ -70,9 +70,9 @@ export default function Dashboard() {
               <Image
                 src="/deus-logo.jpeg"
                 alt="DEUS Human Capital and Business Solutions"
-                width={40}
-                height={40}
-                className="rounded-md"
+                width={72}
+                height={72}
+                className="rounded-lg"
               />
             </div>
             {/* Tabs */}
