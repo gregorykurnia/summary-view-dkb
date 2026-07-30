@@ -79,13 +79,13 @@ export default function Dashboard() {
               </div>
             </div>
             {/* Tabs */}
-            <div className="flex items-center justify-between mt-3 -mb-4">
-              <nav className="flex gap-0">
+            <div className="mt-3 -mb-4 -mx-4 sm:-mx-6 overflow-x-auto no-scrollbar">
+              <nav className="flex gap-0 px-4 sm:px-6 w-max sm:w-auto">
                 {TABS.map(tab => (
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                    className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                       activeTab === tab
                         ? 'border-blue-600 text-blue-600'
                         : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200'
@@ -95,7 +95,6 @@ export default function Dashboard() {
                   </button>
                 ))}
               </nav>
-              <div className="w-[52px] shrink-0" />
             </div>
           </div>
         </header>
