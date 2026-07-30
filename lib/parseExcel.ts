@@ -45,7 +45,7 @@ export function parseEmployees(): Employee[] {
 
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
-    const [username, name, division, department, position, reportTo, srStatus, lrStatus, summaryType, results] = row as (string | number | null)[];
+    const [username, name, division, department, position, reportTo, , , , , , , summaryType, results] = row as (string | number | null)[];
 
     if (!username || !name) continue;
 
@@ -58,8 +58,8 @@ export function parseEmployees(): Employee[] {
         department: String(department ?? ''),
         position: String(position ?? ''),
         reportTo: String(reportTo ?? ''),
-        srStatus: String(srStatus ?? ''),
-        lrStatus: String(lrStatus ?? ''),
+        srStatus: '',
+        lrStatus: '',
         finalScore: results !== null && results !== undefined && results !== '' ? Number(results) : null,
         kpiScore: null,
         competencyScore: null,
