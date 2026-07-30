@@ -58,7 +58,7 @@ export default function PeriodTab() {
 
       {/* Core Function */}
       <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <div className="flex items-start justify-between mb-1">
+        <div className="flex items-start justify-between mb-6">
           <h2 className="text-base font-semibold text-gray-900">
             Performance by Period — Core Function
           </h2>
@@ -66,9 +66,6 @@ export default function PeriodTab() {
             Core
           </span>
         </div>
-        <p className="text-sm text-gray-500 mb-6">
-          Total {data.core.total} karyawan · Quarterly KPI-based review
-        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <PeriodBarChart
             periodLabel="Q1"
@@ -87,7 +84,7 @@ export default function PeriodTab() {
 
       {/* Supporting Function */}
       <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <div className="flex items-start justify-between mb-1">
+        <div className="flex items-start justify-between mb-6">
           <h2 className="text-base font-semibold text-gray-900">
             Performance by Period — Supporting Function
           </h2>
@@ -95,9 +92,6 @@ export default function PeriodTab() {
             Supporting
           </span>
         </div>
-        <p className="text-sm text-gray-500 mb-6">
-          Total {data.supporting.total} karyawan · Semester review
-        </p>
         <div className="max-w-sm mx-auto">
           <PeriodBarChart
             periodLabel="S1"
