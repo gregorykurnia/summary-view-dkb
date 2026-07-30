@@ -146,7 +146,7 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
           <BarChart data={divisionData} layout="vertical" margin={{ top: 4, right: 48, left: 4, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
             <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} />
-            <YAxis type="category" dataKey="div" width={140} axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#374151' }} />
+            <YAxis type="category" dataKey="div" width={140} axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#374151' }} interval={0} />
             <Bar dataKey="total" radius={[0, 6, 6, 0]}>
               {divisionData.map(e => <Cell key={e.div} fill="#0D9488" />)}
               <LabelList dataKey="total" position="right" style={{ fontSize: 11, fontWeight: 700, fill: '#374151' }} />
