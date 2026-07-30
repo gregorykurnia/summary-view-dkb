@@ -35,10 +35,10 @@ export interface PeriodData {
 }
 
 const GRADES: Grade[] = ['D', 'C', 'B', 'A', 'S'];
-const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Not Found'];
+const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Not Eligible'];
 const GRADE_ORDER = ['D', 'C', 'B', 'A', 'S'] as const;
 const GRADE_COLORS: Record<string, string> = {
-  D: '#DC2626', C: '#D97706', B: '#2563EB', A: '#059669', S: '#7C3AED', 'Not Found': '#9CA3AF',
+  D: '#DC2626', C: '#D97706', B: '#2563EB', A: '#059669', S: '#7C3AED', 'Not Eligible': '#9CA3AF',
 };
 
 /* ── Shared primitives ─────────────────────────────────────────── */
@@ -71,7 +71,7 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
   const gradeCounts = GRADES.reduce((acc, g) => ({ ...acc, [g]: 0 }), {} as Record<Grade, number>);
   let notFound = 0;
   for (const e of employees) {
-    if (e.grade === 'Not Found') notFound++;
+    if (e.grade === 'Not Eligible') notFound++;
     else gradeCounts[e.grade as Grade]++;
   }
   const gradeChartData = GRADES.map(g => ({ grade: g, count: gradeCounts[g] }));
@@ -79,14 +79,14 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
 
   const divisionMap: Record<string, Record<Grade, number> & { total: number }> = {};
   for (const e of employees) {
-    if (!divisionMap[e.division]) divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Found': 0, total: 0 };
+    if (!divisionMap[e.division]) divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0, total: 0 };
     divisionMap[e.division][e.grade]++;
     divisionMap[e.division].total++;
   }
   const divisionData = Object.entries(divisionMap)
     .sort((a, b) => b[1].total - a[1].total)
     .map(([div, counts]) => {
-      const dominant = (['S', 'A', 'B', 'C', 'D'] as Grade[]).find(g => counts[g] > 0) || 'Not Found';
+      const dominant = (['S', 'A', 'B', 'C', 'D'] as Grade[]).find(g => counts[g] > 0) || 'Not Eligible';
       return { div: div.replace(' Division', ''), total: counts.total, dominant };
     });
 
@@ -100,7 +100,7 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
           { label: 'Total Employees', value: employees.length },
           { label: 'Dominant Grade', value: dominantGrade, sub: `${gradeCounts[dominantGrade as Grade]} employees` },
           { label: 'Grade B & Above', value: `${gradeCounts.B + gradeCounts.A + gradeCounts.S}`, sub: `${Math.round(((gradeCounts.B + gradeCounts.A + gradeCounts.S) / employees.length) * 100)}%` },
-          { label: 'Incomplete Data', value: notFound, sub: 'Not Found' },
+          { label: 'Incomplete Data', value: notFound, sub: 'Not Eligible' },
         ].map(s => (
           <div key={s.label} style={{ flex: 1, background: '#F8FAFC', border: '1px solid #e5e7eb', borderRadius: 10, padding: '12px 14px', textAlign: 'center' }}>
             <div style={{ fontSize: 24, fontWeight: 800, color: '#111827' }}>{s.value}</div>
@@ -154,7 +154,7 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
       {/* Highlight */}
       <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 10, padding: '12px 16px', fontSize: 12, color: '#1e3a5f', lineHeight: 1.65 }}>
         <strong style={{ color: '#1D4ED8' }}>Ringkasan S1 2026 — </strong>
-        Total <strong>{employees.length} karyawan</strong> mengikuti PA S1 2026. Mayoritas di grade <strong>B (Meet Expectation)</strong> sebanyak <strong>{gradeCounts.B} orang</strong>. Grade A (Above Expectation): <strong>{gradeCounts.A} karyawan</strong>. Grade S (Outstanding): <strong>{gradeCounts.S} karyawan</strong>. Data tidak lengkap (Not Found): <strong>{notFound} karyawan</strong>.
+        Total <strong>{employees.length} karyawan</strong> mengikuti PA S1 2026. Mayoritas di grade <strong>B (Meet Expectation)</strong> sebanyak <strong>{gradeCounts.B} orang</strong>. Grade A (Above Expectation): <strong>{gradeCounts.A} karyawan</strong>. Grade S (Outstanding): <strong>{gradeCounts.S} karyawan</strong>. Data tidak lengkap (Not Eligible): <strong>{notFound} karyawan</strong>.
       </div>
     </div>
   );
@@ -164,7 +164,7 @@ function SummaryPage({ employees }: { employees: Employee[] }) {
 function DivisionPage({ employees }: { employees: Employee[] }) {
   const divisionMap: Record<string, Record<Grade, number>> = {};
   for (const e of employees) {
-    if (!divisionMap[e.division]) divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Found': 0 };
+    if (!divisionMap[e.division]) divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0 };
     divisionMap[e.division][e.grade]++;
   }
   const divisions = Object.entries(divisionMap).sort((a, b) =>
@@ -177,7 +177,7 @@ function DivisionPage({ employees }: { employees: Employee[] }) {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         {divisions.map(([division, counts]) => {
           const total = Object.values(counts).reduce((s, v) => s + v, 0);
-          const dominant = ALL_GRADES.find(g => counts[g] > 0) ?? 'Not Found';
+          const dominant = ALL_GRADES.find(g => counts[g] > 0) ?? 'Not Eligible';
           const passingRate = Math.round(((counts.B + counts.A + counts.S) / total) * 100);
           const pieData = ALL_GRADES.filter(g => counts[g] > 0).map(g => ({ name: g, value: counts[g] }));
 

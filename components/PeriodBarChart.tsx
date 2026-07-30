@@ -12,17 +12,17 @@ export interface PeriodBarChartProps {
   pct: Record<string, number>;
 }
 
-const GRADE_ORDER = ['D', 'C', 'B', 'A', 'S', 'Not Found'] as const;
+const GRADE_ORDER = ['D', 'C', 'B', 'A', 'S', 'Not Eligible'] as const;
 const GRADE_COLORS: Record<string, string> = {
   D: '#DC2626',
   C: '#D97706',
   B: '#2563EB',
   A: '#059669',
   S: '#7C3AED',
-  'Not Found': '#9CA3AF',
+  'Not Eligible': '#9CA3AF',
 };
 const GRADE_LABELS: Record<string, string> = {
-  D: 'D', C: 'C', B: 'B', A: 'A', S: 'S', 'Not Found': 'N/A',
+  D: 'D', C: 'C', B: 'B', A: 'A', S: 'S', 'Not Eligible': 'N/A',
 };
 const PERIOD_COLOR: Record<string, string> = {
   Q1: '#1D4ED8',
@@ -32,7 +32,7 @@ const PERIOD_COLOR: Record<string, string> = {
 
 export default function PeriodBarChart({ periodLabel, total, grades, pct }: PeriodBarChartProps) {
   const data = GRADE_ORDER
-    .filter(g => g !== 'Not Found' || (pct[g] ?? 0) > 0)
+    .filter(g => g !== 'Not Eligible' || (pct[g] ?? 0) > 0)
     .map(g => ({
       grade: GRADE_LABELS[g],
       key: g,

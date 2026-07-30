@@ -20,7 +20,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
 
   const sorted = [...withScore].sort((a, b) => b.finalScore - a.finalScore);
   const topPerformers = sorted.filter(e => e.grade === 'A');
-  const needsAttention = sorted.filter(e => e.grade === 'D');
+  const needsAttention = sorted.filter(e => e.grade === 'D').sort((a, b) => a.finalScore - b.finalScore);
 
   // Average score by division
   const divMap: Record<string, number[]> = {};
@@ -51,7 +51,6 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
         <table className="w-full text-sm">
           <thead>
             <tr className="text-xs text-gray-400 uppercase border-b border-gray-100 sticky top-0 bg-white">
-              <th className="py-2 text-left">Rank</th>
               <th className="py-2 text-left">Name</th>
               <th className="py-2 text-left">Division</th>
               <th className="py-2 text-right">Score</th>
@@ -59,9 +58,8 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
-            {list.map((e, i) => (
+            {list.map(e => (
               <tr key={e.name} className="hover:bg-gray-50">
-                <td className="py-2.5 text-gray-400 font-medium">{i + 1}</td>
                 <td className="py-2.5 font-medium text-gray-800">{e.name}</td>
                 <td className="py-2.5 text-gray-500 text-xs">{e.division}</td>
                 <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
@@ -72,7 +70,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
             ))}
             {list.length === 0 && (
               <tr>
-                <td colSpan={5} className="py-6 text-center text-gray-400">No employees in this group</td>
+                <td colSpan={4} className="py-6 text-center text-gray-400">No employees in this group</td>
               </tr>
             )}
           </tbody>
@@ -104,7 +102,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
             >
               i
               <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left normal-case font-normal">
-                Standard deviation measures how spread out final scores are from the average. A lower value means scores are clustered close to the mean; a higher value means more variation across employees.
+                Standar deviasi mengukur seberapa tersebar skor akhir dari rata-rata. Nilai yang lebih rendah berarti skor mengumpul dekat rata-rata; nilai yang lebih tinggi berarti variasi antar karyawan lebih besar.
               </span>
             </span>
           </div>

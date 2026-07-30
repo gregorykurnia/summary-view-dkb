@@ -20,7 +20,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
   const gradeCounts = GRADES.reduce((acc, g) => ({ ...acc, [g]: 0 }), {} as Record<Grade, number>);
   let notFound = 0;
   for (const e of employees) {
-    if (e.grade === 'Not Found') notFound++;
+    if (e.grade === 'Not Eligible') notFound++;
     else gradeCounts[e.grade as Grade]++;
   }
 
@@ -32,7 +32,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
   const divisionMap: Record<string, Record<Grade, number> & { total: number }> = {};
   for (const e of employees) {
     if (!divisionMap[e.division]) {
-      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Found': 0, total: 0 };
+      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0, total: 0 };
     }
     divisionMap[e.division][e.grade]++;
     divisionMap[e.division].total++;
@@ -41,7 +41,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
   const divisionData = Object.entries(divisionMap)
     .sort((a, b) => b[1].total - a[1].total)
     .map(([div, counts]) => {
-      const dominant = (['S', 'A', 'B', 'C', 'D'] as Grade[]).find(g => counts[g] > 0) || 'Not Found';
+      const dominant = (['S', 'A', 'B', 'C', 'D'] as Grade[]).find(g => counts[g] > 0) || 'Not Eligible';
       return { div: div.replace(' Division', '').replace(' & ', ' & '), total: counts.total, dominant };
     });
 
@@ -68,7 +68,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
               <div key={g} className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
                 <span className="font-semibold">{g}</span>
-                <span className="text-gray-500">{label}</span>
+                <span className="text-gray-900">{label}</span>
               </div>
             ))}
           </div>
@@ -97,7 +97,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
               </Bar>
             </BarChart>
           </ResponsiveContainer>
-          <div className="mt-2 text-right text-xs text-gray-300">Not Found: {notFound}</div>
+          <div className="mt-2 text-right text-xs text-gray-300">Not Eligible: {notFound}</div>
         </div>
 
         {/* Performance by Division */}
@@ -123,7 +123,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
       {/* Highlight card */}
       <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 text-sm text-blue-900 leading-relaxed">
         <span className="font-semibold block mb-1 text-blue-700">Ringkasan S1 2026</span>
-        Total <strong>{employees.length} karyawan</strong> mengikuti PA S1 2026. Mayoritas karyawan berada di grade B (Meet Expectation) sebanyak <strong>{gradeCounts.B} orang</strong>. Sebanyak <strong>{gradeCounts.A} karyawan</strong> mencapai grade A (Above Expectation). Terdapat <strong>{notFound} karyawan</strong> dengan data tidak lengkap (Not Found).
+        Total <strong>{employees.length} karyawan</strong> mengikuti PA S1 2026. Mayoritas karyawan berada di grade B (Meet Expectation) sebanyak <strong>{gradeCounts.B} orang</strong>. Sebanyak <strong>{gradeCounts.A} karyawan</strong> mencapai grade A (Above Expectation). Terdapat <strong>{notFound} karyawan</strong> dengan data tidak lengkap (Not Eligible).
       </div>
     </div>
   );

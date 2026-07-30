@@ -17,12 +17,12 @@ export interface Employee {
   feedback: string | null;
 }
 
-export type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Not Found';
+export type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Not Eligible';
 
 export function getGrade(score: number | null | undefined): Grade {
-  if (score === null || score === undefined) return 'Not Found';
+  if (score === null || score === undefined) return 'Not Eligible';
   const s = parseFloat(String(score));
-  if (isNaN(s)) return 'Not Found';
+  if (isNaN(s)) return 'Not Eligible';
   if (s >= 5) return 'S';
   if (s >= 4) return 'A';
   if (s >= 3) return 'B';

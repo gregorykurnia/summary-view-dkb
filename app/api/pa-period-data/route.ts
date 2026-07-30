@@ -3,12 +3,12 @@ import * as XLSX from 'xlsx';
 import path from 'path';
 import fs from 'fs';
 
-type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Not Found';
+type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Not Eligible';
 
 function getGrade(score: unknown): Grade {
-  if (score === null || score === undefined || score === '') return 'Not Found';
+  if (score === null || score === undefined || score === '') return 'Not Eligible';
   const s = parseFloat(String(score));
-  if (isNaN(s) || s === 0) return 'Not Found';
+  if (isNaN(s) || s === 0) return 'Not Eligible';
   if (s >= 5) return 'S';
   if (s >= 4) return 'A';
   if (s >= 3) return 'B';
@@ -17,7 +17,7 @@ function getGrade(score: unknown): Grade {
 }
 
 function initGrades() {
-  return { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Found': 0 };
+  return { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0 };
 }
 
 function toPct(grades: Record<string, number>, total: number) {

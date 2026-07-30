@@ -56,7 +56,7 @@ export default function PeriodTab() {
           <div key={g} className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
             <span className="font-semibold">{g}</span>
-            <span className="text-gray-500">{label}</span>
+            <span className="text-gray-900">{label}</span>
           </div>
         ))}
       </div>

@@ -19,8 +19,8 @@ interface EmployeeRow {
 type SortKey = 'name' | 'finalScore' | 'division' | 'department' | 'kpiScore' | 'competencyScore' | 'grade';
 
 const PAGE_SIZE = 20;
-const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Not Found'];
-const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, 'Not Found': 0 };
+const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Not Eligible'];
+const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, 'Not Eligible': 0 };
 
 export default function EmployeeTable({ employees }: { employees: EmployeeRow[] }) {
   const [search, setSearch] = useState('');
@@ -86,7 +86,7 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
           {divisions.map(d => <option key={d} value={d}>{d === 'All' ? 'All Divisions' : d}</option>)}
         </select>
         <select
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-32 focus:outline-none focus:ring-2 focus:ring-blue-200"
           value={gradeFilter}
           onChange={e => { setGradeFilter(e.target.value as Grade | 'All'); setPage(1); }}
         >

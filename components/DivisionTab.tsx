@@ -9,7 +9,7 @@ interface EmployeeWithGrade {
   grade: Grade;
 }
 
-const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Not Found'];
+const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Not Eligible'];
 
 const GRADE_GUIDE: [Grade, string][] = [
   ['S', 'Outstanding (≥5.0)'],
@@ -23,7 +23,7 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
   const divisionMap: Record<string, Record<Grade, number>> = {};
   for (const e of employees) {
     if (!divisionMap[e.division]) {
-      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Found': 0 };
+      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0 };
     }
     divisionMap[e.division][e.grade]++;
   }
@@ -41,7 +41,7 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
           <div key={g} className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
             <span className="font-semibold">{g}</span>
-            <span className="text-gray-500">{label}</span>
+            <span className="text-gray-900">{label}</span>
           </div>
         ))}
       </div>
