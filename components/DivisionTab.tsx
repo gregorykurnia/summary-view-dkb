@@ -15,8 +15,8 @@ const GRADE_GUIDE: [Grade, string][] = [
   ['S', 'Outstanding (≥5.0)'],
   ['A', 'Above Expectation (4.0–4.99)'],
   ['B', 'Meet Expectation (3.0–3.99)'],
-  ['C', 'Below Expectation (2.0–2.99)'],
-  ['D', 'Poor Performance (1.0–1.99)'],
+  ['C', 'Need Improvement (2.0–2.99)'],
+  ['D', 'Under Performance (1.0–1.99)'],
 ];
 
 export default function DivisionTab({ employees }: { employees: EmployeeWithGrade[] }) {

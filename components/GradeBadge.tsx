@@ -6,8 +6,8 @@ const CONFIG: Record<Grade, { bg: string; text: string; label: string }> = {
   S: { bg: 'bg-violet-100', text: 'text-violet-700', label: 'S · Outstanding' },
   A: { bg: 'bg-emerald-100', text: 'text-emerald-700', label: 'A · Above Expectation' },
   B: { bg: 'bg-blue-100', text: 'text-blue-700', label: 'B · Meet Expectation' },
-  C: { bg: 'bg-amber-100', text: 'text-amber-700', label: 'C · Below Expectation' },
-  D: { bg: 'bg-red-100', text: 'text-red-700', label: 'D · Poor Performance' },
+  C: { bg: 'bg-amber-100', text: 'text-amber-700', label: 'C · Need Improvement' },
+  D: { bg: 'bg-red-100', text: 'text-red-700', label: 'D · Under Performance' },
   'Not Eligible': { bg: 'bg-gray-100', text: 'text-gray-500', label: 'Not Eligible' },
   '-': { bg: 'bg-gray-100', text: 'text-gray-400', label: '-' },
 };

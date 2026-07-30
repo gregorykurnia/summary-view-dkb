@@ -66,7 +66,7 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
           <h2 className="text-base font-semibold text-gray-700 mb-4">Grade Distribution</h2>
           <div className="flex flex-wrap gap-3 text-xs mb-4">
-            {([['S', 'Outstanding (≥5.0)'], ['A', 'Above Expectation (4.0–4.99)'], ['B', 'Meet Expectation (3.0–3.99)'], ['C', 'Below Expectation (2.0–2.99)'], ['D', 'Poor Performance (1.0–1.99)']] as [Grade, string][]).map(([g, label]) => (
+            {([['S', 'Outstanding (≥5.0)'], ['A', 'Above Expectation (4.0–4.99)'], ['B', 'Meet Expectation (3.0–3.99)'], ['C', 'Need Improvement (2.0–2.99)'], ['D', 'Under Performance (1.0–1.99)']] as [Grade, string][]).map(([g, label]) => (
               <div key={g} className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
                 <span className="font-semibold text-gray-900">{g}</span>
