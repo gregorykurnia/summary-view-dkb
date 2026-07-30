@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import SummaryTab from '@/components/SummaryTab';
 import DivisionTab from '@/components/DivisionTab';
 import EmployeeTable from '@/components/EmployeeTable';
@@ -66,6 +67,13 @@ export default function Dashboard() {
                 <span className="text-xl font-bold text-gray-900 tracking-tight">DELAMIBRANDS</span>
                 <span className="text-sm text-gray-400">Performance Appraisal S1 2026</span>
               </div>
+              <Image
+                src="/deus-logo.jpeg"
+                alt="DEUS Human Capital and Business Solutions"
+                width={40}
+                height={40}
+                className="rounded-md"
+              />
             </div>
             {/* Tabs */}
             <nav className="flex gap-0 mt-3 -mb-4">
@@ -102,11 +110,6 @@ export default function Dashboard() {
             </>
           )}
         </main>
-
-        {/* Footer */}
-        <footer className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 text-center text-xs text-gray-400">
-          Prepared by DEUS Human Capital Services
-        </footer>
       </div>
     </>
   );

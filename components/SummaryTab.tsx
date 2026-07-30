@@ -103,11 +103,11 @@ export default function SummaryTab({ employees }: { employees: EmployeeWithGrade
         {/* Performance by Division */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
           <h2 className="text-base font-semibold text-gray-700 mb-4">Headcount by Division</h2>
-          <ResponsiveContainer width="100%" height={Math.max(260, divisionData.length * 32 + 16)}>
-            <BarChart data={divisionData} layout="vertical" margin={{ top: 4, right: 48, left: 8, bottom: 0 }}>
+          <ResponsiveContainer width="100%" height={Math.max(260, divisionData.length * 44 + 16)}>
+            <BarChart data={divisionData} layout="vertical" barCategoryGap={12} margin={{ top: 4, right: 48, left: 8, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
               <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
-              <YAxis type="category" dataKey="div" width={150} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#374151' }} interval={0} />
+              <YAxis type="category" dataKey="div" width={160} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#374151' }} interval={0} />
               <Tooltip cursor={{ fill: '#F9FAFB' }} />
               <Bar dataKey="total" radius={[0, 6, 6, 0]}>
                 {divisionData.map(entry => (
