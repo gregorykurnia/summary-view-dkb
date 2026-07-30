@@ -14,18 +14,21 @@ interface EmployeeRow {
   kpiScore: number | null;
   competencyScore: number | null;
   grade: Grade;
+  isCore: boolean;
 }
 
-type SortKey = 'name' | 'finalScore' | 'division' | 'department' | 'kpiScore' | 'competencyScore' | 'grade';
+type SortKey = 'name' | 'finalScore' | 'division' | 'department' | 'kpiScore' | 'competencyScore' | 'grade' | 'function';
 
 const PAGE_SIZE = 20;
 const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Not Eligible', '-'];
 const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, 'Not Eligible': 0, '-': -1 };
+const FUNCTIONS = ['All', 'Core', 'Support'] as const;
 
 export default function EmployeeTable({ employees }: { employees: EmployeeRow[] }) {
   const [search, setSearch] = useState('');
   const [divFilter, setDivFilter] = useState('All');
   const [gradeFilter, setGradeFilter] = useState<Grade | 'All'>('All');
+  const [functionFilter, setFunctionFilter] = useState<(typeof FUNCTIONS)[number]>('All');
   const [sortKey, setSortKey] = useState<SortKey>('finalScore');
   const [sortAsc, setSortAsc] = useState(false);
   const [page, setPage] = useState(1);
@@ -37,6 +40,7 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
     if (search) list = list.filter(e => e.name.toLowerCase().includes(search.toLowerCase()));
     if (divFilter !== 'All') list = list.filter(e => e.division === divFilter);
     if (gradeFilter !== 'All') list = list.filter(e => e.grade === gradeFilter);
+    if (functionFilter !== 'All') list = list.filter(e => (e.isCore ? 'Core' : 'Support') === functionFilter);
 
     list = [...list].sort((a, b) => {
       let av: string | number, bv: string | number;
@@ -46,13 +50,14 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
       else if (sortKey === 'kpiScore') { av = a.kpiScore ?? -1; bv = b.kpiScore ?? -1; }
       else if (sortKey === 'competencyScore') { av = a.competencyScore ?? -1; bv = b.competencyScore ?? -1; }
       else if (sortKey === 'grade') { av = GRADE_RANK[a.grade]; bv = GRADE_RANK[b.grade]; }
+      else if (sortKey === 'function') { av = a.isCore ? 1 : 0; bv = b.isCore ? 1 : 0; }
       else { av = a.finalScore ?? -1; bv = b.finalScore ?? -1; }
       if (av < bv) return sortAsc ? -1 : 1;
       if (av > bv) return sortAsc ? 1 : -1;
       return 0;
     });
     return list;
-  }, [employees, search, divFilter, gradeFilter, sortKey, sortAsc]);
+  }, [employees, search, divFilter, gradeFilter, functionFilter, sortKey, sortAsc]);
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -92,6 +97,13 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
         >
           {GRADES.map(g => <option key={g} value={g}>{g === 'All' ? 'All Grades' : g}</option>)}
         </select>
+        <select
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-36 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
+          value={functionFilter}
+          onChange={e => { setFunctionFilter(e.target.value as (typeof FUNCTIONS)[number]); setPage(1); }}
+        >
+          {FUNCTIONS.map(f => <option key={f} value={f}>{f === 'All' ? 'All Functions' : f}</option>)}
+        </select>
         <span className="ml-auto self-center text-sm text-gray-400">
           {filtered.length} of {employees.length} employees
         </span>
@@ -113,6 +125,9 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
                 Department <SortIcon k="department" />
               </th>
               <th className="px-4 py-3 text-left">Position</th>
+              <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('function')}>
+                Function <SortIcon k="function" />
+              </th>
               <th className="px-4 py-3 text-right cursor-pointer hover:text-gray-600" onClick={() => toggleSort('finalScore')}>
                 Final Score <SortIcon k="finalScore" />
               </th>
@@ -135,6 +150,11 @@ export default function EmployeeTable({ employees }: { employees: EmployeeRow[] 
                 <td className="px-4 py-3 text-gray-500">{e.division}</td>
                 <td className="px-4 py-3 text-gray-500 max-w-[180px] truncate">{e.department}</td>
                 <td className="px-4 py-3 text-gray-500 max-w-[200px] truncate">{e.position}</td>
+                <td className="px-4 py-3">
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${e.isCore ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'}`}>
+                    {e.isCore ? 'Core' : 'Support'}
+                  </span>
+                </td>
                 <td className="px-4 py-3 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
                   {e.finalScore !== null ? e.finalScore.toFixed(2) : '—'}
                 </td>
