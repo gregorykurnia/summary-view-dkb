@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appraisal report: four design directions</title>
+<meta name="claude:search" content="Comparison page of four light, corporate design directions for a staff appraisal report: Folio, Orbit, Register and Briefing. Each is shown live at laptop and phone size, with a switch between the opening screen and the find-a-person screen. All people and figures are invented.">
+<style>
+:root{color-scheme:light;--ink:#17191c;--dim:#565c64;--line:#d9dcdf;--bg:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+header{padding:40px 0 28px}h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;font-weight:650}
+header p{max-width:66ch;margin:0 0 8px;color:var(--dim)}header p b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-block:1px solid var(--line)}
+.bar .w{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:8px}
+.bar a{color:var(--ink);text-decoration:none;font-weight:550;padding:10px 10px;display:inline-block}.bar a:hover{text-decoration:underline}
+.sw{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.sw button{font:inherit;font-size:15px;font-weight:550;border:0;background:#fff;color:var(--ink);padding:0 16px;min-height:44px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #2f7bea;outline-offset:2px}
+section{padding:44px 0 52px;background:var(--f)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 4px;font-weight:650}
+.by{color:var(--dim);font-size:14px;margin:0 0 16px}
+.say{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px 36px;margin:0 0 24px}.say p{margin:0}.say b{display:block}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.fr{position:relative;overflow:hidden;background:#fff;border:1px solid #0002;border-radius:10px;box-shadow:0 20px 44px -28px #0007}
+.fr.p{border-radius:26px}.fr iframe{position:absolute;inset:0 auto auto 0;border:0;transform-origin:0 0}
+small{display:block;font-size:14px;color:var(--dim);margin-top:10px}
+@media(max-width:820px){.say{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.fr.p{width:min(100%,340px);margin:auto}}
+</style></head><body>
+<header><div class="w"><h1>Four directions for the appraisal report</h1>
+<p>Each one is live: scroll inside the frames, and follow the People links. Use the switch to change every frame between the opening screen and finding a person.</p>
+<p><b>To choose:</b> reply in chat with a letter, or a mix such as “D’s look with C’s people list”.</p>
+<p>All people and figures are invented. Filters, Divisions, Follow-up and Periods don’t work yet; they get built after you choose.</p></div></header>
+<div class="bar"><div class="w"><nav aria-label="Directions"><a href="#a">A Folio</a><a href="#b">B Orbit</a><a href="#c">C Register</a><a href="#d">D Briefing</a></nav>
+<div class="sw" role="group" aria-label="Screen shown"><button id="s-index" aria-pressed="true">Opening</button><button id="s-people" aria-pressed="false">People</button></div></div></div>
+<main id="m"></main>
+<script>{
+const D=[
+['a','Folio','a-folio','#f1ece3','Reads like a printed annual report. One big verdict leads: 72% at grade B or above.','A row of links at the top. Divisions, follow-up and periods all sit on the opening screen.','Newsreader and Public Sans, wine red on warm white. The serif headings feel classic more than modern.'],
+['b','Orbit','b-orbit','#e4ecfb','A friendly dashboard. A ring of all 312 people leads, beside the key figures.','Links down the left on a laptop, along the bottom on a phone. Each section has its own screen.','Plus Jakarta Sans, bright blue on white. The safest corporate look, and the most familiar kind of layout.'],
+['c','Register','c-register','#e6efe4','A precise workbook. The average leads, with one square for every person.','A menu at the top plus a “Find a person” shortcut. All divisions are compared on the opening screen.','IBM Plex Sans and Mono, dark green and lime. The most people and figures per screen, so it feels technical.'],
+['d','Briefing','d-briefing','#ece6f8','Made to present in a meeting. One sentence leads, with circles sized by headcount.','One button switches between Company and People. Divisions and periods are chapters at the end.','Outfit and DM Sans, purple on pale lilac. The most spacious, so its people list is very long.']];
+const m=document.getElementById('m');
+m.innerHTML=D.map(([k,n,f,c,i,g,t])=>`<section id="${k}" style="--f:${c}"><div class="w"><h2>${k.toUpperCase()} ${n}</h2><p class="by">Designed by GPT-6.3 Astra Max</p><div class="say"><p><b>The idea</b>${i}</p><p><b>Moving around</b>${g}</p><p><b>Type and colour</b>${t}</p></div><div class="pair"><div><div class="fr" data-w="1440" data-h="960"><iframe title="${n} on a laptop" data-d="${f}" src="${f}/index.html"></iframe></div><small>Laptop, 1440 wide</small></div><div><div class="fr p" data-w="390" data-h="800"><iframe title="${n} on a phone" data-d="${f}" src="${f}/index.html"></iframe></div><small>Phone, 390 wide</small></div></div></div></section>`).join('');
+const fit=b=>{const w=+b.dataset.w,h=+b.dataset.h,s=b.clientWidth/w,i=b.firstElementChild;i.style.width=w+'px';i.style.height=h+'px';i.style.transform=`scale(${s})`;b.style.height=h*s+'px'};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));document.querySelectorAll('.fr').forEach(b=>{fit(b);ro.observe(b)});
+for(const v of['index','people'])document.getElementById('s-'+v).onclick=()=>{for(const x of['index','people'])document.getElementById('s-'+x).setAttribute('aria-pressed',x===v);document.querySelectorAll('iframe').forEach(f=>{f.src=f.dataset.d+'/'+v+'.html'})};
+}</script></body></html>

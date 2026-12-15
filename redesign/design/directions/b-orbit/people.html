@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delamibrands · People · Semester 1, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --type:#10254c;
+  --dim:#526583;
+  --accent:#134bd6;
+  --highlight:#e7efff;
+  --border:#dce5f3;
+  --canvas:#f3f7fd;
+  --lift:0 4px 12px #24468706,0 12px 40px #1c448606;
+}
+* { box-sizing:border-box }
+body {
+  margin:0;
+  color:var(--type);
+  background:var(--canvas);
+  font:500 15px/1.48 "Plus Jakarta Sans",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,p,ul,dl,dd,figure { margin:0 }
+a { text-decoration:none; color:var(--accent) }
+a:hover { text-decoration:underline; text-underline-offset:4px }
+a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+svg { flex-shrink:0; display:block }
+h1,h2,h3 { line-height:1.24; letter-spacing:-.02em }
+body { word-spacing:.09em }
+h1 { font-size:26px; font-weight:800 }
+h2 { font-size:20px }
+h3 { font-size:17px }
+small { font-size:13px; color:var(--dim) }
+aside { background:#fff; border-bottom:1px solid var(--border); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:5px }
+.client { display:flex; flex-direction:column; font-size:13px; color:var(--dim) }
+.client b { font-size:20px; letter-spacing:-.04em; color:var(--type); line-height:1.3 }
+.credit { font-size:13px; color:var(--dim); text-align:right }
+.credit strong { color:var(--type) }
+nav {
+  position:fixed; bottom:0; left:0; right:0; z-index:5;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:7px 3px calc(7px + env(safe-area-inset-bottom));
+  background:white; border-top:1px solid var(--border); box-shadow:0 -5px 22px #23497609;
+}
+nav a { display:flex; align-items:center; flex-direction:column; gap:4px; padding:7px 0; border-radius:14px; color:var(--dim); font-size:13px; font-weight:650; letter-spacing:-.025em }
+nav a:hover,nav a[aria-current] { color:var(--accent); background:var(--highlight); text-decoration:none }
+main { width:100%; max-width:1500px; padding:22px 14px calc(112px + env(safe-area-inset-bottom)); margin:auto; min-width:0 }
+.top { display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center; justify-content:space-between; margin:0 3px 18px }
+.term { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--dim); font-weight:600 }
+.term > svg { display:none }
+.closed { display:inline-flex; gap:4px; align-items:center; background:#dff5ee; color:#12614e; padding:4px 8px; border-radius:99px; font-weight:700 }
+.closed svg { width:15px; height:15px; stroke-width:2.5 }
+.surface { background:white; border:1px solid var(--border); border-radius:23px; box-shadow:var(--lift); min-width:0 }
+.gS { --color:#184381; --wash:#e2ecfc; --tint:#183d72 }
+.gA { --color:#078676; --wash:#d9f5ef; --tint:#046659 }
+.gB { --color:#3166ef; --wash:#e6edff; --tint:#1645bf }
+.gC { --color:#ffbb45; --wash:#fff0ce; --tint:#824800 }
+.gD { --color:#ec6474; --wash:#ffe7eb; --tint:#ac243b }
+.gIncomplete { --color:#97a6c1; --wash:#edf1f8; --tint:#475a79 }
+.badge { display:inline-flex; min-width:29px; height:29px; padding:0 6px; align-items:center; justify-content:center; border-radius:10px; background:var(--wash); color:var(--tint); font-size:14px; font-weight:800 }
+.guide { color:var(--dim); font-size:14px }
+summary { cursor:pointer; list-style:none; color:var(--accent); font-weight:700; font-size:14px; display:flex; gap:7px; align-items:center; width:fit-content; max-width:100%; padding:9px 0 }
+summary::-webkit-details-marker { display:none }
+summary svg { width:18px; height:18px }
+details[open] summary svg:last-child { transform:rotate(180deg) }
+.guide dl { display:grid; gap:9px; padding:12px 0 }
+.guide dl div { display:flex; gap:4px 9px; align-items:baseline; justify-content:space-between; flex-wrap:wrap }
+.guide dt { color:var(--tint); font-weight:700 }
+.guide p { margin:5px 0 10px; max-width:62ch }
+@media (max-width:355px) {
+  nav { grid-template-columns:repeat(3,1fr); padding:4px }
+  nav a { flex-direction:row; justify-content:center; padding:6px 0 }
+  nav svg { width:16px; height:16px }
+  .credit strong { display:block }
+}
+@media (min-width:600px) {
+  aside { padding:19px 5% }
+  main { padding:32px 5% 110px }
+  .top { margin:0 0 26px }
+  .term { font-size:14px; gap:11px }
+  .term > svg { display:block; width:19px }
+  h1 { font-size:34px }
+  h2 { font-size:23px }
+  .surface { border-radius:28px }
+  .guide dl { max-width:560px }
+}
+@media (min-width:960px) {
+  body { display:grid; grid-template-columns:228px minmax(0,1fr); align-items:start }
+  aside { height:100vh; height:100dvh; overflow-y:auto; position:sticky; top:0; flex-direction:column; align-items:stretch; padding:36px 17px 26px; gap:38px; justify-content:flex-start; border:0; border-right:1px solid var(--border) }
+  .client { padding:0 11px; gap:6px; font-size:14px }
+  .client b { font-size:23px }
+  nav { position:static; display:flex; flex-direction:column; box-shadow:none; padding:0; border:0; gap:8px }
+  nav a { flex-direction:row; gap:15px; padding:15px 16px; font-size:15px; letter-spacing:0 }
+  nav a[aria-current] { font-weight:800 }
+  .credit { text-align:left; margin-top:auto; font-size:14px; padding:22px 10px 0; border-top:1px solid var(--border) }
+  main { margin:0 auto; padding:34px clamp(26px,3vw,52px) 52px }
+}
+@media (min-width:1280px) {
+  body { grid-template-columns:248px minmax(0,1fr) }
+  aside { padding:42px 20px 30px }
+  .client { padding-left:16px }
+  main { padding-top:40px }
+  h1 { font-size:38px }
+}
+.tools { display:grid; grid-template-columns:1.15fr .9fr 1.15fr; gap:9px; align-items:center; min-width:0 }
+.tools label,.sort { display:flex; align-items:center; justify-content:center; position:relative; min-width:0 }
+.find { grid-column:1/-1; border:1px solid #c0d1ed; border-radius:17px; overflow:hidden; background:white; box-shadow:0 3px 8px #24468705 }
+.find:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px #134bd628 }
+.find svg { position:absolute; left:15px; color:var(--accent) }
+.find input { width:100%; min-width:0; height:51px; border:0; border-radius:17px; color:var(--type); background:transparent; padding:0 15px 0 49px; font:inherit; font-size:16px }
+.find input:focus-visible { outline:none }
+.find input::placeholder { color:var(--dim); opacity:1 }
+select {
+  width:100%; min-width:0; display:block; text-overflow:ellipsis; font:inherit;
+  cursor:pointer; appearance:none; color:var(--type); font-size:13px;
+  padding:0 22px 0 12px; border:1px solid #cbd8ed; border-radius:99px;
+  height:41px; background:white; font-weight:650;
+}
+.tools label:not(.find) svg,.sort svg:last-child { width:15px; height:15px; position:absolute; right:8px; pointer-events:none; color:var(--dim) }
+.tools .guide { grid-column:1/-1; margin:0 2px }
+.tools .guide summary { font-size:13px; padding:5px 0 }
+.results { display:flex; align-items:center; flex-wrap:wrap; gap:1px 9px; margin:15px 2px 14px; justify-content:space-between }
+.results h2 { font-size:18px }
+.results small { display:block; margin-top:2px; font-weight:500; letter-spacing:0 }
+.sort { max-width:100%; gap:6px; font-size:13px; color:var(--dim) }
+.sort > svg:first-child { width:17px; height:17px }
+.sort select { padding:0 23px 0 0; width:auto; max-width:152px; border:none; border-radius:5px; color:var(--accent); background:transparent; font-size:14px }
+.sort svg:last-child { right:0; color:var(--accent) }
+.cards { display:grid; gap:15px }
+.person { display:flex; flex-direction:column; gap:19px; padding:19px; overflow-wrap:anywhere }
+.person header { display:flex; align-items:start; gap:13px }
+.person .badge { flex-shrink:0; width:49px; height:49px; font-size:24px; border-radius:17px }
+.person.gIncomplete .badge { width:auto; padding-inline:9px; font-size:13px }
+.person h3 { font-weight:800; font-size:18px; line-height:1.32 }
+.person header p { font-size:14px; color:var(--dim); margin-top:4px }
+.job { display:grid; grid-template-columns:95px minmax(0,1fr); gap:8px 10px; font-size:14px }
+.job dt { color:var(--dim) }
+.job dd { font-weight:650 }
+.scores { margin-top:auto; padding:14px 5px; background:#f3f7fe; border-radius:16px; display:grid; grid-template-columns:.95fr .95fr 1.3fr; align-items:end }
+.scores div { display:flex; flex-direction:column-reverse; text-align:center; gap:4px; min-width:0 }
+.scores div + div { border-left:1px solid #d9e4f7 }
+.scores dt { font-size:13px; color:var(--dim) }
+.scores dd { font-size:21px; font-weight:750; letter-spacing:-.045em; line-height:1.3 }
+.scores div:first-child dd { color:var(--accent); font-weight:800 }
+.scores dd small { font-weight:600; letter-spacing:0 }
+@media (max-width:359px) {
+  .tools { grid-template-columns:1fr 1fr }
+  .tools label:last-of-type { grid-column:1/-1 }
+  .person { padding:14px }
+  .sort > svg:first-child { display:none }
+  .sort select { max-width:123px }
+  .scores dt { letter-spacing:-.035em }
+}
+@media (min-width:520px) {
+  .tools { gap:12px }
+  .tools select { font-size:14px; height:46px; padding-left:17px }
+  .tools label:not(.find) svg { right:14px; width:17px; height:17px }
+  .tools .guide summary { font-size:14px }
+  .results h2 { font-size:20px }
+  .results small { display:inline; font-size:14px; margin:0 0 0 7px }
+  .person { padding:23px }
+  .person h3 { font-size:20px }
+}
+@media (min-width:720px) {
+  .tools { grid-template-columns:2.25fr 1fr .88fr 1fr; column-gap:13px }
+  .find { grid-column:auto; border-radius:99px }
+  .find input { height:49px; border-radius:99px }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+  .sort select { font-size:15px; max-width:none }
+}
+@media (min-width:1250px) {
+  .cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .tools { grid-template-columns:2.5fr 1fr .85fr 1.05fr; column-gap:17px }
+  .tools select { height:50px; font-size:15px }
+  .person { padding:20px; gap:22px }
+  .person .badge { width:52px; height:52px }
+  .job { grid-template-columns:92px minmax(0,1fr) }
+}
+@media (min-width:1400px) {
+  .person { padding:24px }
+  .results { margin:18px 0 20px }
+  .cards { gap:22px }
+  .scores dd { font-size:23px }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="client"><b>Delamibrands</b>Performance appraisal</div>
+  <nav aria-label="Report">
+    <a href="index.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h4a1 1 0 0 1 1 1v6H3ZM14 3h5a2 2 0 0 1 2 2v5h-7ZM3 14h7v7H5a2 2 0 0 1-2-2ZM14 14h7v5a2 2 0 0 1-2 2h-5Z"/></svg>Overview</a>
+    <a aria-current="page" href="people.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2.5 20c0-4 3.4-5.8 7.3-5.8s7.2 1.8 7.2 5.8M17 4.5a3.5 3.5 0 0 1 0 6.7M18.7 14.3c2 .9 3 2.5 3 5"/></svg>People</a>
+    <a href="#"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a2 2 0 0 1 2 2v10M2 21h20M8 7h.25m3.5 0H12m-4 4h.25m3.5 0H12M8 15h.25m3.5 0H12"/></svg>Divisions</a>
+    <a href="#"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>Follow-up</a>
+    <a href="#"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM8 3v4m8-4v4M3 10h18m-13 5h2m4 0h2"/></svg>Periods</a>
+  </nav>
+  <p class="credit">Prepared by <strong>DEUS</strong></p>
+</aside>
+<main>
+  <header class="top">
+    <h1>People</h1>
+    <p class="term"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM8 3v4m8-4v4M3 10h18m-13 5h2m4 0h2"/></svg> Semester 1, 2026 <span class="closed"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Closed</span></p>
+  </header>
+  <div class="tools" role="search" aria-label="Search and filter people">
+    <label class="find"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5.5 5.5"/></svg><input type="search" aria-label="Search by name" placeholder="Search by name"></label>
+    <label>
+      <select aria-label="Filter by division">
+        <option value="">Division</option>
+        <option>Retail Operations</option>
+        <option>Brand Marketing</option>
+        <option>Supply Chain & Logistics</option>
+        <option>Finance &amp; Accounting</option>
+        <option>Merchandising</option>
+        <option>People &amp; Culture</option>
+        <option>Information Technology</option>
+        <option>Visual Merchandising &amp; Store Development</option>
+        <option>Legal &amp; Corporate Affairs</option>
+        <option>Internal Audit</option>
+        <option>Strategy Office</option>
+      </select>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    <label>
+      <select aria-label="Filter by grade">
+        <option value="">Grade</option>
+        <option>S</option>
+        <option>A</option>
+        <option>B</option>
+        <option>C</option>
+        <option>D</option>
+        <option>Incomplete</option>
+      </select>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    <label>
+      <select aria-label="Filter by function">
+        <option value="">Function</option>
+        <option>Core</option>
+        <option>Supporting</option>
+      </select>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    <details class="guide">
+        <summary><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 11v5m0-9v.4"/></svg>Grade guide<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <dl>
+          <div class="gS"><dt>S &nbsp; Outstanding</dt><dd>5.0 and up</dd></div>
+          <div class="gA"><dt>A &nbsp; Above Expectation</dt><dd>4.0–4.99</dd></div>
+          <div class="gB"><dt>B &nbsp; Meet Expectation</dt><dd>3.0–3.99</dd></div>
+          <div class="gC"><dt>C &nbsp; Need Improvement</dt><dd>2.0–2.99</dd></div>
+          <div class="gD"><dt>D &nbsp; Under Performance</dt><dd>1.0–1.99</dd></div>
+          <div class="gIncomplete"><dt>Incomplete</dt><dd>Competency score, no KPI score</dd></div>
+        </dl>
+      </details>
+  </div>
+  <section aria-labelledby="matches">
+    <div class="results">
+      <h2 id="matches">312 matches <small>12 shown in this sample</small></h2>
+      <label class="sort">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4m-4 4 4-4 4 4m4-4v16m-4-4 4 4 4-4"/></svg>
+        <select aria-label="Sort people by score">
+          <option>Final · high to low</option>
+          <option>Final · low to high</option>
+          <option>KPI · high to low</option>
+          <option>KPI · low to high</option>
+          <option>Competency · high to low</option>
+          <option>Competency · low to high</option>
+        </select><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+    <div class="cards">
+      <article class="person surface gA">
+        <header>
+          <span class="badge" aria-label="Grade A">A</span>
+          <div><h3>Ayu Larasati</h3><p>Campaign Manager</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Brand Marketing</dd>
+          <dt>Department</dt><dd>Digital Campaign</dd>
+          <dt>Function</dt><dd>Core</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>4.46</dd></div>
+          <div><dt>KPI</dt><dd>4.52</dd></div>
+          <div><dt>Competency</dt><dd>4.31</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gA">
+        <header>
+          <span class="badge" aria-label="Grade A">A</span>
+          <div><h3>Bima Prakoso</h3><p>Area Manager</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Retail Operations</dd>
+          <dt>Department</dt><dd>Store Operations Jakarta</dd>
+          <dt>Function</dt><dd>Core</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>4.31</dd></div>
+          <div><dt>KPI</dt><dd>4.40</dd></div>
+          <div><dt>Competency</dt><dd>4.10</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gA">
+        <header>
+          <span class="badge" aria-label="Grade A">A</span>
+          <div><h3>Citra Maharani Wulandari Kusumaningtyas</h3><p>Senior Legal Officer</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Legal &amp; Corporate Affairs</dd>
+          <dt>Department</dt><dd>Corporate Legal</dd>
+          <dt>Function</dt><dd>Supporting</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>4.18</dd></div>
+          <div><dt>KPI</dt><dd>4.20</dd></div>
+          <div><dt>Competency</dt><dd>4.13</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gB">
+        <header>
+          <span class="badge" aria-label="Grade B">B</span>
+          <div><h3>Dimas Hartanto</h3><p>Tax Supervisor</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Finance &amp; Accounting</dd>
+          <dt>Department</dt><dd>Tax</dd>
+          <dt>Function</dt><dd>Supporting</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>3.86</dd></div>
+          <div><dt>KPI</dt><dd>3.92</dd></div>
+          <div><dt>Competency</dt><dd>3.72</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gB">
+        <header>
+          <span class="badge" aria-label="Grade B">B</span>
+          <div><h3>Eka Puspitasari</h3><p>Learning Specialist</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>People &amp; Culture</dd>
+          <dt>Department</dt><dd>Learning</dd>
+          <dt>Function</dt><dd>Supporting</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>3.64</dd></div>
+          <div><dt>KPI</dt><dd>3.60</dd></div>
+          <div><dt>Competency</dt><dd>3.73</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gB">
+        <header>
+          <span class="badge" aria-label="Grade B">B</span>
+          <div><h3>Fajar Nugroho</h3><p>Network Engineer</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Information Technology</dd>
+          <dt>Department</dt><dd>Infrastructure</dd>
+          <dt>Function</dt><dd>Supporting</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>3.42</dd></div>
+          <div><dt>KPI</dt><dd>3.38</dd></div>
+          <div><dt>Competency</dt><dd>3.51</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gB">
+        <header>
+          <span class="badge" aria-label="Grade B">B</span>
+          <div><h3>Gita Anindya</h3><p>Buyer</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Merchandising</dd>
+          <dt>Department</dt><dd>Buying</dd>
+          <dt>Function</dt><dd>Core</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>3.15</dd></div>
+          <div><dt>KPI</dt><dd>3.08</dd></div>
+          <div><dt>Competency</dt><dd>3.31</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gC">
+        <header>
+          <span class="badge" aria-label="Grade C">C</span>
+          <div><h3>Hendra Wijaya</h3><p>Inbound &amp; Outbound Warehouse Operations Supervisor</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Supply Chain & Logistics</dd>
+          <dt>Department</dt><dd>Warehouse</dd>
+          <dt>Function</dt><dd>Supporting</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>2.74</dd></div>
+          <div><dt>KPI</dt><dd>2.61</dd></div>
+          <div><dt>Competency</dt><dd>3.04</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gC">
+        <header>
+          <span class="badge" aria-label="Grade C">C</span>
+          <div><h3>Intan Permata</h3><p>Store Designer</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Visual Merchandising &amp; Store Development</dd>
+          <dt>Department</dt><dd>Store Design</dd>
+          <dt>Function</dt><dd>Core</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>2.48</dd></div>
+          <div><dt>KPI</dt><dd>2.35</dd></div>
+          <div><dt>Competency</dt><dd>2.78</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gD">
+        <header>
+          <span class="badge" aria-label="Grade D">D</span>
+          <div><h3>Joko Santoso</h3><p>Delivery Coordinator</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Supply Chain & Logistics</dd>
+          <dt>Department</dt><dd>Distribution</dd>
+          <dt>Function</dt><dd>Supporting</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>1.82</dd></div>
+          <div><dt>KPI</dt><dd>1.64</dd></div>
+          <div><dt>Competency</dt><dd>2.24</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gD">
+        <header>
+          <span class="badge" aria-label="Grade D">D</span>
+          <div><h3>Kirana Dewanti</h3><p>Store Supervisor</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Retail Operations</dd>
+          <dt>Department</dt><dd>Store Operations Bandung</dd>
+          <dt>Function</dt><dd>Core</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd>1.67</dd></div>
+          <div><dt>KPI</dt><dd>1.50</dd></div>
+          <div><dt>Competency</dt><dd>2.07</dd></div>
+        </dl>
+      </article>
+      <article class="person surface gIncomplete">
+        <header>
+          <span class="badge" aria-label="Grade Incomplete">Incomplete</span>
+          <div><h3>Lukman Hidayat</h3><p>Merchandise Planner</p></div>
+        </header>
+        <dl class="job">
+          <dt>Division</dt><dd>Merchandising</dd>
+          <dt>Department</dt><dd>Planning</dd>
+          <dt>Function</dt><dd>Core</dd>
+        </dl>
+        <dl class="scores">
+          <div><dt>Final</dt><dd><small>no score</small></dd></div>
+          <div><dt>KPI</dt><dd><small>no score</small></dd></div>
+          <div><dt>Competency</dt><dd>3.22</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

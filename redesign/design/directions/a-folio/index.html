@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company results | Delamibrands · Semester 1, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..550&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fcfaf5;
+  --ink: #291f22;
+  --wine: #842644;
+  --sub: #675c59;
+  --hair: #d9d1c6;
+  --serif: "Newsreader", Georgia, serif;
+}
+* { box-sizing:border-box }
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font: 15px/1.45 "Public Sans", Arial, sans-serif;
+  font-variant-numeric:tabular-nums lining-nums;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,p,dl,dd,figure,ul { margin:0 }
+a { color:inherit; text-underline-offset:4px }
+a:hover,summary:hover { color:var(--wine) }
+:focus-visible { outline:2px solid var(--wine); outline-offset:2px }
+.frame { width:min(1280px,90%); margin:auto }
+.mast { display:flex; justify-content:space-between; align-items:center; padding:21px 0 14px; gap:8px }
+.title { display:flex; flex-direction:column; gap:3px; font-size:13px; color:var(--sub) }
+.title b { font:500 26px/1 var(--serif); letter-spacing:-.035em; color:var(--ink) }
+.edition { text-align:right; color:var(--sub); font-size:13px; line-height:1.6 }
+.edition b { color:var(--ink) }
+.sections { display:flex; gap:4px 8px; align-items:center; flex-wrap:wrap; border-top:4px double var(--ink); border-bottom:1px solid var(--ink); font-size:13px }
+nav { flex:1; display:flex; justify-content:space-between; gap:4px; flex-wrap:wrap }
+nav a { text-decoration:none; font-weight:550; padding:12px 0 10px; border-bottom:3px solid transparent; margin-bottom:-1px }
+nav a[aria-current],nav a:hover { color:var(--wine); border-color:currentColor }
+.closed { display:none }
+section,article,td,th { min-width:0; overflow-wrap:anywhere }
+h2 { font:500 29px/1.12 var(--serif); letter-spacing:-.03em }
+.eyebrow { color:var(--wine); text-transform:uppercase; letter-spacing:.095em; font-weight:650; font-size:13px }
+small { display:block; font-size:13px; color:var(--sub) }
+details { font-size:14px; color:var(--sub) }
+summary { font-size:13px; font-weight:600; color:var(--wine); cursor:pointer; padding:12px 0; width:fit-content }
+details p { margin:2px 0 10px; max-width:60ch }
+.S { --grade:#17564d; --paint:#17564d }
+.A { --grade:#2c6857; --paint:#43836e }
+.B { --grade:var(--wine); --paint:var(--wine) }
+.C { --grade:#89530a; --paint:#c48a2c }
+.D { --grade:#a23822; --paint:#bc4933 }
+.Incomplete { --grade:#615d5a; --paint:repeating-linear-gradient(135deg,#77716c 0 2px,#e6e1da 2px 4px) }
+.letter { color:var(--grade); font:600 24px/1 var(--serif) }
+table { border-collapse:collapse; width:100%; text-align:right }
+th,td { border-bottom:1px solid var(--hair); padding:10px 0 10px 5px; vertical-align:middle }
+th:first-child,td:first-child { text-align:left; padding-left:0 }
+thead th { color:var(--sub); font-size:13px; font-weight:550; line-height:1.25; border-color:var(--ink); vertical-align:bottom }
+tbody th { font-weight:500 }
+footer { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin:50px 0 24px; padding-top:14px; border-top:4px double var(--ink); color:var(--sub); font-size:13px }
+footer a { color:var(--wine); font-weight:600 }
+@media (min-width:700px) {
+  .mast { padding:34px 0 20px }
+  .title { flex-direction:row; align-items:baseline; font-size:16px; gap:20px }
+  .title b { font-size:36px }
+  .edition { font-size:14px }
+  .edition span { display:none }
+  .sections { justify-content:space-between; font-size:15px }
+  nav { flex:none; gap:clamp(17px,3vw,44px) }
+  nav a { padding:14px 0 12px }
+  .closed { display:block; font-size:13px; color:var(--sub) }
+  h2 { font-size:35px }
+}
+@media (min-width:1000px) {
+  .frame { width:min(1280px,89%) }
+  .closed { font-size:15px }
+}
+.lead { padding:26px 0 32px; display:grid; gap:19px }
+h1 { display:flex; align-items:center; gap:5%; font:500 clamp(26px,7vw,41px)/1.03 var(--serif); letter-spacing:-.035em; margin:17px 0 8px }
+h1 em { font-style:italic; font-weight:400 }
+h1 strong { font:500 clamp(78px,24vw,144px)/.88 var(--serif); color:var(--wine); letter-spacing:-.075em; font-variant-numeric:proportional-nums }
+.dek { font-size:16px; line-height:1.56; max-width:54ch; text-wrap:pretty }
+.numbers { margin:23px 0 11px; border-block:1px solid var(--hair); display:grid; grid-template-columns:repeat(4,1fr); gap:3px; padding:16px 0 12px }
+.numbers div { display:flex; flex-direction:column-reverse; gap:4px }
+.numbers dt { color:var(--sub); font-size:13px }
+.numbers dd { font:500 28px/1 var(--serif); letter-spacing:-.025em }
+.split { display:flex; flex-wrap:wrap; gap:4px 13px; font-size:14px; align-items:center }
+.split i { height:12px; border-right:1px solid var(--hair) }
+.charthead,.section-title { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.charthead { border-bottom:1px solid var(--ink); padding:0 0 9px }
+.charthead span { color:var(--sub); font-size:13px }
+.scale { list-style:none; padding:0 }
+.scale li { display:grid; grid-template-columns:23px minmax(0,129px) minmax(10px,1fr) 28px 34px; gap:4px; align-items:center; padding:9px 0; border-bottom:1px solid var(--hair); line-height:1.35 }
+.scale .letter { align-self:center; padding-top:3px }
+.caption { font-size:13px; font-weight:600 }
+.caption small { font-weight:400 }
+.track { background:#eeeae2; height:14px }
+.track i { display:block; height:100%; width:var(--share); background:var(--paint) }
+.count,.share { text-align:right }
+.count { font-size:15px; font-weight:600 }
+.share { font-size:13px; color:var(--sub) }
+figure figcaption { font-size:13px; padding-top:12px; color:var(--sub) }
+.below { display:grid; border-top:2px solid var(--ink); padding:24px 0 0; gap:36px }
+.section-title { margin-bottom:13px }
+.section-title a { font-size:13px; color:var(--wine) }
+.divisions { font-size:14px; table-layout:fixed }
+.divisions th:first-child { width:46% }
+.divisions th:last-child { width:20% }
+.divisions td:last-child { font-weight:650; color:var(--wine) }
+.side { display:grid; gap:32px; align-content:start }
+.side section + section { border-top:1px solid var(--ink); padding-top:23px }
+.names { margin-top:19px }
+.names h3 { font-size:15px; display:flex; align-items:center; gap:10px }
+.names h3 a { margin-left:auto; color:var(--grade); font-size:14px; font-weight:550 }
+.names .letter { width:22px }
+.names p { padding:6px 0 0; font:400 18px/1.5 var(--serif) }
+.bytime { font-size:14px }
+.note { color:var(--sub); font-size:14px; line-height:1.6; margin-top:14px }
+@media (max-width:365px) {
+  h1 { font-size:22px }
+  .numbers dt { font-size:13px; letter-spacing:-.035em }
+  .scale li { grid-template-columns:19px 103px 1fr 27px 33px }
+  .divisions th:first-child { width:42% }
+}
+@media (min-width:550px) {
+  .scale li { grid-template-columns:30px 153px 1fr 38px 45px; gap:10px; padding:12px 0 }
+  .count { font-size:19px }
+  .share,.caption { font-size:15px }
+  .numbers dd { font-size:35px }
+  .dek { font-size:18px }
+  .divisions { font-size:16px }
+  .divisions th:first-child { width:49% }
+}
+@media (min-width:1000px) {
+  .lead,.below { grid-template-columns:44fr 56fr; gap:4% }
+  .lead { padding:54px 0 44px }
+  .distribution { border-left:1px solid var(--hair); padding-left:7% }
+  h1 { font-size:clamp(32px,3.1vw,48px); margin:34px 0 15px }
+  h1 strong { font-size:clamp(106px,10.6vw,153px) }
+  .dek { font-size:clamp(17px,1.35vw,20px); line-height:1.55 }
+  .numbers { margin:29px 0 16px; padding:20px 0 16px }
+  .numbers dt,.split { font-size:15px }
+  .numbers dd { font-size:clamp(34px,2.9vw,42px) }
+  .scale li { min-height:65px }
+  .below { padding-top:36px; grid-template-columns:56fr 44fr }
+  .side { padding-left:9%; border-left:1px solid var(--hair) }
+  .bytime { font-size:15px }
+}
+@media (min-width:1240px) {
+  .scale li { grid-template-columns:34px 167px 1fr 42px 46px; gap:12px; min-height:70px }
+  .scale .letter { font-size:29px }
+  .caption { font-size:16px }
+  .track { height:19px }
+  .count { font-size:21px }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+  <div class="mast">
+    <div class="title"><b>Delamibrands</b> Performance appraisal</div>
+    <div class="edition"><span>Semester 1, 2026 · Closed<br></span>Prepared by <b>DEUS</b></div>
+  </div>
+  <div class="sections">
+    <nav aria-label="Report sections">
+      <a href="index.html" aria-current="page">Company</a>
+      <a href="people.html">People</a>
+      <a href="#">Divisions</a>
+      <a href="#">Follow-up</a>
+      <a href="#">Periods</a>
+    </nav>
+    <span class="closed">Semester 1, 2026 &nbsp;·&nbsp; Closed</span>
+  </div>
+</header>
+<main>
+  <div class="lead">
+    <section aria-labelledby="verdict">
+      <p class="eyebrow">Company results</p>
+      <h1 id="verdict"><strong>72%</strong><span>at grade B<br><em>or above</em></span></h1>
+      <p class="dek" lang="id">Sebagian besar karyawan memenuhi ekspektasi: 225 dari 312 orang berada di grade B atau lebih tinggi. Sebanyak 21 orang di grade D memerlukan pendampingan lebih lanjut.</p>
+      <dl class="numbers">
+        <div><dt>People</dt><dd>312</dd></div>
+        <div><dt>Average</dt><dd>3.18</dd></div>
+        <div><dt>Median</dt><dd>3.20</dd></div>
+        <div><dt>Std. dev.</dt><dd>0.58</dd></div>
+      </dl>
+      <p class="split"><span><b>132</b> Core</span><i aria-hidden="true"></i><span><b>180</b> Supporting</span></p>
+      <details>
+        <summary>How to read the figures</summary>
+        <p>Grades S, A and B meet or exceed expectations. The share uses all 312 people, including those awaiting a grade.</p>
+        <p>Average is the mean final score. Median is the middle score. Standard deviation measures how closely scores cluster around the average.</p>
+      </details>
+    </section>
+    <figure class="distribution" aria-labelledby="chart-title">
+      <div class="charthead"><h2 id="chart-title">Grade distribution</h2><span>People &nbsp; / &nbsp; Share</span></div>
+      <ul class="scale">
+        <li class="S">
+          <span class="letter">S</span>
+          <span class="caption">Outstanding<small>5.0 and up</small></span>
+          <span class="track" aria-hidden="true"><i style="--share:0%"></i></span>
+          <span class="count">0</span><span class="share">—</span>
+        </li>
+        <li class="A">
+          <span class="letter">A</span>
+          <span class="caption">Above Expectation<small>4.0–4.99</small></span>
+          <span class="track" aria-hidden="true"><i style="--share:4.487179%"></i></span>
+          <span class="count">14</span><span class="share">4%</span>
+        </li>
+        <li class="B">
+          <span class="letter">B</span>
+          <span class="caption">Meet Expectation<small>3.0–3.99</small></span>
+          <span class="track" aria-hidden="true"><i style="--share:67.628205%"></i></span>
+          <span class="count">211</span><span class="share">68%</span>
+        </li>
+        <li class="C">
+          <span class="letter">C</span>
+          <span class="caption">Need Improvement<small>2.0–2.99</small></span>
+          <span class="track" aria-hidden="true"><i style="--share:19.871795%"></i></span>
+          <span class="count">62</span><span class="share">20%</span>
+        </li>
+        <li class="D">
+          <span class="letter">D</span>
+          <span class="caption">Under Performance<small>1.0–1.99</small></span>
+          <span class="track" aria-hidden="true"><i style="--share:6.730769%"></i></span>
+          <span class="count">21</span><span class="share">7%</span>
+        </li>
+        <li class="Incomplete">
+          <span class="letter">–</span>
+          <span class="caption">Incomplete<small>No KPI score</small></span>
+          <span class="track" aria-hidden="true"><i style="--share:1.282051%"></i></span>
+          <span class="count">4</span><span class="share">1%</span>
+        </li>
+      </ul>
+      <figcaption>Each bar shows the share of all 312 people. Incomplete means a competency score is available, but the KPI score is missing.</figcaption>
+    </figure>
+  </div>
+  <div class="below">
+    <section aria-labelledby="divisions">
+      <div class="section-title"><h2 id="divisions">Divisions</h2><a href="#">Compare by function ↗</a></div>
+      <table class="divisions" aria-label="Results by division, largest first">
+        <thead><tr><th scope="col">Division</th><th scope="col">People</th><th scope="col">Average</th><th scope="col">B or above</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Retail Operations</th><td>64</td><td>3.21</td><td>73%</td></tr>
+          <tr><th scope="row">Brand Marketing</th><td>51</td><td>3.34</td><td>80%</td></tr>
+          <tr><th scope="row">Supply Chain & Logistics</th><td>48</td><td>2.96</td><td>63%</td></tr>
+          <tr><th scope="row">Finance &amp; Accounting</th><td>34</td><td>3.28</td><td>76%</td></tr>
+          <tr><th scope="row">Merchandising</th><td>31</td><td>3.05</td><td>65%</td></tr>
+          <tr><th scope="row">People &amp; Culture</th><td>27</td><td>3.31</td><td>81%</td></tr>
+          <tr><th scope="row">Information Technology</th><td>19</td><td>3.19</td><td>74%</td></tr>
+          <tr><th scope="row">Visual Merchandising &amp; Store Development</th><td>18</td><td>2.88</td><td>50%</td></tr>
+          <tr><th scope="row">Legal &amp; Corporate Affairs</th><td>12</td><td>3.42</td><td>83%</td></tr>
+          <tr><th scope="row">Internal Audit</th><td>6</td><td>3.25</td><td>83%</td></tr>
+          <tr><th scope="row">Strategy Office</th><td>2</td><td>3.10</td><td>50%</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="side">
+      <section aria-labelledby="follow">
+        <div class="section-title"><h2 id="follow">Follow-up</h2><a href="people.html">People directory →</a></div>
+        <small>Selected people from the sample, by final score</small>
+        <div class="names A">
+          <h3><span class="letter">A</span>High performers <a href="#">View all 14 ↗</a></h3>
+          <p>Ayu Larasati (4.46) &nbsp;·&nbsp; Bima Prakoso (4.31) &nbsp;·&nbsp; Citra Maharani Wulandari Kusumaningtyas (4.18)</p>
+        </div>
+        <div class="names D">
+          <h3><span class="letter">D</span>Needs attention <a href="#">View all 21 ↗</a></h3>
+          <p>Joko Santoso (1.82) &nbsp;·&nbsp; Kirana Dewanti (1.67)</p>
+        </div>
+      </section>
+      <section aria-labelledby="periods">
+        <div class="section-title"><h2 id="periods">Periods</h2><a href="#">Grade breakdown ↗</a></div>
+        <table class="bytime" aria-label="Share at B or above by appraisal period">
+          <thead><tr><th scope="col">Function</th><th scope="col">Period</th><th scope="col">Rated</th><th scope="col">B or above</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Core</th><td>Q1</td><td>131</td><td><b>84.0%</b></td></tr>
+            <tr><th scope="row">Core</th><td>Q2</td><td>108</td><td><b>68.5%</b></td></tr>
+            <tr><th scope="row">Supporting</th><td>S1</td><td>180</td><td><b>78.9%</b></td></tr>
+          </tbody>
+        </table>
+        <p class="note" lang="id">Pada fungsi Core, proporsi karyawan dengan grade B atau lebih tinggi menurun dari Q1 ke Q2. Jumlah karyawan yang dinilai juga berbeda. Fungsi Supporting dinilai sekali pada S1.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <span>Delamibrands &nbsp; / &nbsp; Semester 1, 2026</span>
+  <a href="people.html">Find a person →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People / Delamibrands / Performance appraisal</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+* { box-sizing:border-box }
+:root {
+  color-scheme:light;
+  --dark:#102d26;
+  --second:#475f55;
+  --rule:#b8c8bf;
+  --soft:#edf2ee;
+  --signal:#c1f553;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+body { margin:0; background:#fbfcf9; color:var(--dark); font:400 15px/1.4 "IBM Plex Sans",Arial,sans-serif; -webkit-text-size-adjust:100% }
+h1,h2,h3,p,figure,dl,dd,ol { margin:0 }
+h1,h2 { font-weight:600; font-size:23px; line-height:1.17; letter-spacing:-.035em }
+a { color:inherit; text-underline-offset:3px }
+a:hover { color:#176552 }
+button,select,summary { cursor:pointer }
+:focus-visible { outline:3px solid #12795c; outline-offset:2px }
+details > summary { list-style:none }
+summary::-webkit-details-marker { display:none }
+.wrap { margin:auto; width:min(1320px,92%) }
+.system { border-top:5px solid var(--dark); border-bottom:1px solid var(--dark); background:white }
+.system .wrap { display:grid; align-items:center; grid-template-columns:1fr auto; grid-template-areas:"org maker" "time time" "view go"; padding:11px 0 12px; gap:6px 10px }
+.org { grid-area:org; font-weight:700; font-size:20px; line-height:1.2; letter-spacing:-.04em }
+.maker { grid-area:maker; text-align:right; font-size:13px; color:var(--second) }
+.maker b { color:var(--dark) }
+.time { grid-area:time; display:flex; gap:4px 11px; align-items:center; flex-wrap:wrap; color:var(--second); font-size:13px; margin-bottom:6px }
+.time .status { display:inline-flex; align-items:center; gap:6px; font-weight:600 }
+.time .status:before { content:""; display:block; background:#146448; width:7px; height:7px; border-radius:50% }
+.switch { grid-area:view; position:relative; justify-self:start; z-index:2 }
+.switch summary,.jump { display:flex; justify-content:space-between; align-items:center; gap:12px; height:40px; padding:0 12px; font-weight:600; font-size:14px; line-height:1; border:1px solid var(--dark) }
+.switch summary { gap:8px; background:#fff }
+.switch summary:hover,.switch[open] summary { background:var(--soft) }
+.switch[open] summary svg:last-child { transform:rotate(180deg) }
+.switch nav { position:absolute; top:100%; left:0; width:205px; display:grid; border:1px solid var(--dark); background:white; margin-top:4px; box-shadow:4px 4px 0 #102d2624 }
+.switch a { padding:10px 14px; font-weight:500; text-decoration:none }
+.switch a[aria-current],.switch a:hover { background:var(--soft) }
+.jump { grid-area:go; justify-self:end; text-decoration:none; background:var(--signal) }
+.jump:hover { color:var(--dark); background:#a9eb24 }
+main.wrap { padding:25px 0 0 }
+.technical { font:500 13px/1.35 var(--mono); text-transform:uppercase; letter-spacing:.028em; color:var(--second) }
+.S { --block:#123c35; --fg:white }
+.A { --block:#00775d; --fg:white }
+.B { --block:#b7e95a; --fg:#183424 }
+.C { --block:#ffc260; --fg:#3e2a08 }
+.D { --block:#ad392d; --fg:white }
+.Incomplete { --block:#d9e0dc; --fg:#354c44 }
+.code { display:inline-grid; place-items:center; min-width:23px; min-height:23px; padding:1px 5px; font:600 14px/1.3 var(--mono); color:var(--fg); background:var(--block) }
+.help { margin-top:8px; font-size:14px }
+.help > summary,.aux > summary { display:flex; align-items:center; gap:9px; padding:7px 0; width:fit-content; color:var(--dark); font-size:14px; font-weight:600 }
+.help > summary:before,.aux > summary:before { content:"+"; font:500 17px/1 var(--mono) }
+.help[open] > summary:before,.aux[open] > summary:before { content:"−" }
+.help dl { padding:10px 0; display:grid; gap:10px 16px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.help dt { font-weight:600 }
+.help dd { font:400 13px/1.5 var(--mono); color:var(--second); margin-top:3px }
+.help p { color:var(--second); max-width:74ch; padding:6px 0 10px }
+footer { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; border-top:1px solid var(--dark); margin-top:30px; padding:16px 0 24px; font-size:13px; color:var(--second) }
+footer a { color:var(--dark); font-weight:600 }
+@media (max-width:345px) {
+  .switch summary,.jump { padding:0 8px; gap:6px }
+}
+@media (min-width:650px) {
+  .system .wrap { grid-template-columns:auto 1fr auto; grid-template-areas:"org time maker" "view . go"; gap:14px 21px; padding:15px 0 }
+  .time { margin:0 }
+  .help dl { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .switch summary,.jump { min-width:148px }
+  .jump { justify-content:center }
+}
+@media (min-width:1000px) {
+  .system .wrap { grid-template-columns:auto auto 1fr auto auto; grid-template-areas:"org view time maker go"; gap:clamp(17px,2.25vw,36px); padding:17px 0 }
+  .org { font-size:22px }
+  .time { font-size:14px; border-left:1px solid var(--rule); padding-left:2vw; justify-content:flex-start }
+  .maker { font-size:14px }
+  main.wrap { padding-top:32px }
+  h1,h2 { font-size:26px }
+}
+.directory-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 14px }
+.directory-head p { font-size:14px; color:var(--second) }
+.directory-head b { font:600 14px var(--mono); color:var(--dark) }
+.commands { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:16px; border-top:1px solid var(--dark); border-left:1px solid var(--dark); background:white }
+.commands label { display:flex; flex-direction:column; min-width:0; position:relative; padding:8px 9px 4px; border:1px solid var(--dark); border-left:0; border-top:0; font-size:13px; color:var(--second) }
+.commands input,.commands select { padding:0; border:0; border-radius:0; font:500 15px/1.4 "IBM Plex Sans",Arial,sans-serif; color:var(--dark); height:34px; background:transparent; width:100%; min-width:0; text-overflow:ellipsis }
+.commands .search-name { grid-column:1/-1 }
+.commands .search-name input { padding-left:25px; font-size:16px }
+.commands input::placeholder { color:var(--second); opacity:1; font-weight:400 }
+.search-name svg { position:absolute; bottom:12px; left:9px; pointer-events:none }
+.commands label:focus-within { z-index:1; box-shadow:inset 0 0 0 2px #0d7859 }
+.commands label > :focus-visible { outline:none }
+.commands label:last-child { background:#edf7dc }
+.hint { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13px; margin:17px 0 10px; color:var(--second) }
+.hint a { font-weight:600; color:var(--dark) }
+.rows { margin:0; padding:0; list-style:none; border-top:2px solid var(--dark) }
+.fields { display:none }
+.rows li { border-bottom:1px solid var(--rule) }
+.record { background:transparent }
+.record[open] { background:#f2f6f0 }
+.record summary {
+  display:grid; grid-template-columns:18px repeat(3,minmax(0,1fr));
+  grid-template-areas:"toggle person person grade" ". final kpi competency";
+  padding:14px 0; gap:11px 8px; align-items:start;
+}
+.record summary:hover { background:#f0f6e9 }
+.toggle { grid-area:toggle; font:500 17px/1.25 var(--mono); color:#355c4a; text-align:center }
+.toggle:after { content:"+" }
+[open] > summary .toggle:after { content:"−" }
+.person { grid-area:person; display:block; font-weight:600; font-size:16px; overflow-wrap:anywhere }
+.unit,.function { display:none }
+.grade { grid-area:grade; justify-self:end; align-self:start; text-align:right }
+.Incomplete .code { font-size:13px; padding-inline:4px; letter-spacing:-.035em }
+.output { display:flex; flex-direction:column; min-width:0; font:400 17px/1.3 var(--mono); align-items:start; gap:2px }
+.output small { display:block; color:var(--second); font:400 13px/1.3 "IBM Plex Sans",Arial,sans-serif }
+.output.final { grid-area:final; font-weight:600 }
+.output.kpi { grid-area:kpi }
+.output.skills { grid-area:competency; align-items:end }
+.output.empty { font-size:13px; font-weight:400; line-height:1.65; color:var(--second); white-space:nowrap }
+.context { padding:13px 7px 15px 0; border-top:1px dashed var(--rule); margin-left:26px; display:grid; gap:8px; font-size:14px; overflow-wrap:anywhere }
+.context > div { display:grid; grid-template-columns:90px minmax(0,1fr); gap:7px }
+.context dt { color:var(--second) }
+.context dd { font-weight:500 }
+.roster .help { margin-top:16px }
+@media (max-width:355px) {
+  .record summary { grid-template-columns:14px 1fr .82fr 1.14fr; column-gap:5px }
+  .context { margin-left:19px }
+  .context > div { grid-template-columns:78px minmax(0,1fr) }
+  .commands label { padding-left:6px }
+}
+@media (min-width:620px) {
+  .commands { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .commands label { padding:8px 13px 5px }
+  .search-name svg { left:13px; bottom:13px }
+  .record summary { grid-template-columns:22px minmax(0,1fr) 91px 74px 74px 94px; grid-template-areas:"toggle person grade final kpi competency"; align-items:center; gap:10px; padding:10px 6px }
+  .grade { justify-self:center; align-self:center }
+  .output { align-items:end; font-size:16px }
+  .context { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; margin-left:38px }
+  .context > div { display:block }
+  .context dt { font-size:13px; margin-bottom:2px }
+}
+@media (min-width:960px) {
+  .commands { grid-template-columns:1.35fr 1fr .7fr .82fr 1fr; margin-top:21px }
+  .commands .search-name { grid-column:auto }
+  .hint { font-size:14px; margin:19px 0 12px }
+  .fields,.record summary {
+    display:grid;
+    grid-template-columns:19px minmax(0,1.22fr) minmax(0,1.12fr) 91px 94px 64px 64px 100px;
+    grid-template-areas:"toggle person unit role grade final kpi competency";
+    padding:9px 12px; gap:13px; align-items:center;
+  }
+  .fields { color:var(--second); background:#e7eee7; border-top:1px solid var(--dark); font-weight:500; font-size:13px }
+  .fields span:nth-child(5) { text-align:center }
+  .fields span:nth-child(n + 6) { text-align:right }
+  .fields span:nth-child(6) { color:var(--dark); font-weight:700 }
+  .rows { border-width:1px }
+  .unit,.function { display:block; font-size:14px; overflow-wrap:anywhere }
+  .unit { grid-area:unit }
+  .function { grid-area:role }
+  .person { font-size:15px }
+  .output { font-size:15px }
+  .output small { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .context { grid-template-columns:1fr 1.2fr 1fr; margin:0 12px 0 44px; padding:12px 0 16px }
+  .context .small-only { display:none }
+}
+@media (min-width:1240px) {
+  .fields,.record summary { grid-template-columns:20px minmax(0,1.22fr) minmax(0,1.15fr) 107px 105px 88px 88px 119px; gap:17px; padding:10px 14px }
+  .fields { font-size:14px }
+  .output,.person { font-size:16px }
+  .unit,.function { font-size:15px }
+  .context { margin-left:51px }
+}
+  </style>
+</head>
+<body>
+<header class="system">
+  <div class="wrap">
+    <div class="org">Delamibrands</div>
+    <details class="switch">
+      <summary>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1h14v14H1zM1 6h14M6 6v9"/></svg>
+        People
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="m2 5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </summary>
+      <nav aria-label="Switch report view">
+        <a href="index.html">Company</a>
+        <a href="people.html" aria-current="page">People</a>
+        <a href="#">Divisions</a>
+        <a href="#">Follow-up</a>
+        <a href="#">Periods</a>
+      </nav>
+    </details>
+    <p class="time"><span>Performance appraisal</span><span>Semester 1, 2026</span><span class="status">Closed</span></p>
+    <p class="maker">Report by <b>DEUS</b></p>
+    <a class="jump" href="index.html">Company results <span aria-hidden="true">←</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <header class="directory-head">
+    <h1>People</h1>
+    <p><b>312</b> matches &nbsp;/&nbsp; <b>12</b> sample records</p>
+  </header>
+  <div role="search" class="commands" aria-label="People search">
+    <label class="search-name">
+      Name
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M13 7.5A5.5 5.5 0 1 1 2 7.5a5.5 5.5 0 1 1 11 0ZM11.5 11.5 17 17"/></svg>
+      <input type="search" placeholder="Find a person">
+    </label>
+    <label>Division
+      <select>
+        <option>All divisions</option>
+        <option>Retail Operations</option>
+        <option>Brand Marketing</option>
+        <option>Supply Chain & Logistics</option>
+        <option>Finance &amp; Accounting</option>
+        <option>Merchandising</option>
+        <option>People &amp; Culture</option>
+        <option>Information Technology</option>
+        <option>Visual Merchandising &amp; Store Development</option>
+        <option>Legal &amp; Corporate Affairs</option>
+        <option>Internal Audit</option>
+        <option>Strategy Office</option>
+      </select>
+    </label>
+    <label>Grade
+      <select>
+        <option>All grades</option>
+        <option>S</option>
+        <option>A</option>
+        <option>B</option>
+        <option>C</option>
+        <option>D</option>
+        <option>Incomplete</option>
+      </select>
+    </label>
+    <label>Function
+      <select>
+        <option>All functions</option>
+        <option>Core</option>
+        <option>Supporting</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select>
+        <option>Final ↓</option>
+        <option>Final ↑</option>
+        <option>KPI ↓</option>
+        <option>KPI ↑</option>
+        <option>Competency ↓</option>
+        <option>Competency ↑</option>
+      </select>
+    </label>
+  </div>
+  <section class="roster" aria-label="People by final score">
+    <p class="hint">Open a name for job details.<a href="#">Follow-up by grade ↗</a></p>
+    <div class="fields" aria-hidden="true">
+      <span></span><span>Name</span><span>Division</span><span>Function</span>
+      <span>Grade</span><span>Final ↓</span><span>KPI</span><span>Competency</span>
+    </div>
+    <ol class="rows">
+      <li>
+        <details class="record A" open>
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Ayu Larasati</span>
+            <span class="unit">Brand Marketing</span><span class="function">Core</span>
+            <span class="grade"><span class="code">A</span></span>
+            <span class="output final"><small>Final</small>4.46</span>
+            <span class="output kpi"><small>KPI</small>4.52</span>
+            <span class="output skills"><small>Competency</small>4.31</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Brand Marketing</dd></div>
+            <div><dt>Department</dt><dd>Digital Campaign</dd></div>
+            <div><dt>Position</dt><dd>Campaign Manager</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Core</dd></div>
+            <div><dt>Grade A</dt><dd>Above Expectation · 4.0–4.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record A">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Bima Prakoso</span>
+            <span class="unit">Retail Operations</span><span class="function">Core</span>
+            <span class="grade"><span class="code">A</span></span>
+            <span class="output final"><small>Final</small>4.31</span>
+            <span class="output kpi"><small>KPI</small>4.40</span>
+            <span class="output skills"><small>Competency</small>4.10</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Retail Operations</dd></div>
+            <div><dt>Department</dt><dd>Store Operations Jakarta</dd></div>
+            <div><dt>Position</dt><dd>Area Manager</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Core</dd></div>
+            <div><dt>Grade A</dt><dd>Above Expectation · 4.0–4.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record A">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Citra Maharani Wulandari Kusumaningtyas</span>
+            <span class="unit">Legal &amp; Corporate Affairs</span><span class="function">Supporting</span>
+            <span class="grade"><span class="code">A</span></span>
+            <span class="output final"><small>Final</small>4.18</span>
+            <span class="output kpi"><small>KPI</small>4.20</span>
+            <span class="output skills"><small>Competency</small>4.13</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Legal &amp; Corporate Affairs</dd></div>
+            <div><dt>Department</dt><dd>Corporate Legal</dd></div>
+            <div><dt>Position</dt><dd>Senior Legal Officer</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Supporting</dd></div>
+            <div><dt>Grade A</dt><dd>Above Expectation · 4.0–4.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record B">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Dimas Hartanto</span>
+            <span class="unit">Finance &amp; Accounting</span><span class="function">Supporting</span>
+            <span class="grade"><span class="code">B</span></span>
+            <span class="output final"><small>Final</small>3.86</span>
+            <span class="output kpi"><small>KPI</small>3.92</span>
+            <span class="output skills"><small>Competency</small>3.72</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Finance &amp; Accounting</dd></div>
+            <div><dt>Department</dt><dd>Tax</dd></div>
+            <div><dt>Position</dt><dd>Tax Supervisor</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Supporting</dd></div>
+            <div><dt>Grade B</dt><dd>Meet Expectation · 3.0–3.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record B">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Eka Puspitasari</span>
+            <span class="unit">People &amp; Culture</span><span class="function">Supporting</span>
+            <span class="grade"><span class="code">B</span></span>
+            <span class="output final"><small>Final</small>3.64</span>
+            <span class="output kpi"><small>KPI</small>3.60</span>
+            <span class="output skills"><small>Competency</small>3.73</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>People &amp; Culture</dd></div>
+            <div><dt>Department</dt><dd>Learning</dd></div>
+            <div><dt>Position</dt><dd>Learning Specialist</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Supporting</dd></div>
+            <div><dt>Grade B</dt><dd>Meet Expectation · 3.0–3.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record B">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Fajar Nugroho</span>
+            <span class="unit">Information Technology</span><span class="function">Supporting</span>
+            <span class="grade"><span class="code">B</span></span>
+            <span class="output final"><small>Final</small>3.42</span>
+            <span class="output kpi"><small>KPI</small>3.38</span>
+            <span class="output skills"><small>Competency</small>3.51</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Information Technology</dd></div>
+            <div><dt>Department</dt><dd>Infrastructure</dd></div>
+            <div><dt>Position</dt><dd>Network Engineer</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Supporting</dd></div>
+            <div><dt>Grade B</dt><dd>Meet Expectation · 3.0–3.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record B">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Gita Anindya</span>
+            <span class="unit">Merchandising</span><span class="function">Core</span>
+            <span class="grade"><span class="code">B</span></span>
+            <span class="output final"><small>Final</small>3.15</span>
+            <span class="output kpi"><small>KPI</small>3.08</span>
+            <span class="output skills"><small>Competency</small>3.31</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Merchandising</dd></div>
+            <div><dt>Department</dt><dd>Buying</dd></div>
+            <div><dt>Position</dt><dd>Buyer</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Core</dd></div>
+            <div><dt>Grade B</dt><dd>Meet Expectation · 3.0–3.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record C">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Hendra Wijaya</span>
+            <span class="unit">Supply Chain & Logistics</span><span class="function">Supporting</span>
+            <span class="grade"><span class="code">C</span></span>
+            <span class="output final"><small>Final</small>2.74</span>
+            <span class="output kpi"><small>KPI</small>2.61</span>
+            <span class="output skills"><small>Competency</small>3.04</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Supply Chain & Logistics</dd></div>
+            <div><dt>Department</dt><dd>Warehouse</dd></div>
+            <div><dt>Position</dt><dd>Inbound &amp; Outbound Warehouse Operations Supervisor</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Supporting</dd></div>
+            <div><dt>Grade C</dt><dd>Need Improvement · 2.0–2.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record C">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Intan Permata</span>
+            <span class="unit">Visual Merchandising &amp; Store Development</span><span class="function">Core</span>
+            <span class="grade"><span class="code">C</span></span>
+            <span class="output final"><small>Final</small>2.48</span>
+            <span class="output kpi"><small>KPI</small>2.35</span>
+            <span class="output skills"><small>Competency</small>2.78</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Visual Merchandising &amp; Store Development</dd></div>
+            <div><dt>Department</dt><dd>Store Design</dd></div>
+            <div><dt>Position</dt><dd>Store Designer</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Core</dd></div>
+            <div><dt>Grade C</dt><dd>Need Improvement · 2.0–2.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record D">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Joko Santoso</span>
+            <span class="unit">Supply Chain & Logistics</span><span class="function">Supporting</span>
+            <span class="grade"><span class="code">D</span></span>
+            <span class="output final"><small>Final</small>1.82</span>
+            <span class="output kpi"><small>KPI</small>1.64</span>
+            <span class="output skills"><small>Competency</small>2.24</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Supply Chain & Logistics</dd></div>
+            <div><dt>Department</dt><dd>Distribution</dd></div>
+            <div><dt>Position</dt><dd>Delivery Coordinator</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Supporting</dd></div>
+            <div><dt>Grade D</dt><dd>Under Performance · 1.0–1.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record D">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Kirana Dewanti</span>
+            <span class="unit">Retail Operations</span><span class="function">Core</span>
+            <span class="grade"><span class="code">D</span></span>
+            <span class="output final"><small>Final</small>1.67</span>
+            <span class="output kpi"><small>KPI</small>1.50</span>
+            <span class="output skills"><small>Competency</small>2.07</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Retail Operations</dd></div>
+            <div><dt>Department</dt><dd>Store Operations Bandung</dd></div>
+            <div><dt>Position</dt><dd>Store Supervisor</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Core</dd></div>
+            <div><dt>Grade D</dt><dd>Under Performance · 1.0–1.99</dd></div>
+          </dl>
+        </details>
+      </li>
+      <li>
+        <details class="record Incomplete">
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="person">Lukman Hidayat</span>
+            <span class="unit">Merchandising</span><span class="function">Core</span>
+            <span class="grade"><span class="code">Incomplete</span></span>
+            <span class="output final empty"><small>Final</small>no score</span>
+            <span class="output kpi empty"><small>KPI</small>no score</span>
+            <span class="output skills"><small>Competency</small>3.22</span>
+          </summary>
+          <dl class="context">
+            <div class="small-only"><dt>Division</dt><dd>Merchandising</dd></div>
+            <div><dt>Department</dt><dd>Planning</dd></div>
+            <div><dt>Position</dt><dd>Merchandise Planner</dd></div>
+            <div class="small-only"><dt>Function</dt><dd>Core</dd></div>
+            <div><dt>Grade status</dt><dd>Incomplete · Competency score, no KPI score</dd></div>
+          </dl>
+        </details>
+      </li>
+    </ol>
+    <details class="help">
+        <summary>Grade and score definitions</summary>
+        <dl>
+          <div class="S"><dt><span class="code">S</span> Outstanding</dt><dd>5.0 and up</dd></div>
+          <div class="A"><dt><span class="code">A</span> Above Expectation</dt><dd>4.0–4.99</dd></div>
+          <div class="B"><dt><span class="code">B</span> Meet Expectation</dt><dd>3.0–3.99</dd></div>
+          <div class="C"><dt><span class="code">C</span> Need Improvement</dt><dd>2.0–2.99</dd></div>
+          <div class="D"><dt><span class="code">D</span> Under Performance</dt><dd>1.0–1.99</dd></div>
+          <div class="Incomplete"><dt><span class="code">I</span> Incomplete</dt><dd>Competency score, no KPI score</dd></div>
+        </dl>
+        <p>Final scores of 3.0 and up meet or exceed expectations. The average is the mean final score. The median is the middle score. Standard deviation measures the spread around the mean.</p>
+      </details>
+  </section>
+  <footer><span>Performance appraisal &nbsp;/&nbsp; Semester 1, 2026</span><a href="#">Follow-up by grade ↗</a></footer>
+</main>
+</body>
+</html>
