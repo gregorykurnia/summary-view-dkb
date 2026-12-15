@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delamibrands · Performance appraisal · Semester 1, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400..800&amp;display=swap">
+<style>
+:root {
+  color-scheme:light;
+  --ink:#0c1931; --quiet:#505f75; --line:#d3dae6; --soft:#eef3ff;
+  --blue:#1048e6; --field:#1453ff; --track:#e0e7f2;
+  --edge:max(20px,5vw,(100% - 1440px)/2);
+  --space:clamp(20px,2.5vw,40px);
+  --big:clamp(40px,4.6vw,72px);
+  --section:clamp(28px,2.65vw,42px);
+  --medium:clamp(20px,1.8vw,28px);
+  --copy:16px; --small:14px;
+}
+body { font:450 var(--copy)/1.45 "Work Sans",Arial,sans-serif; color:var(--ink); background:white }
+.s { --swatch:#01051e; --letter:#01051e }
+.a { --swatch:#03134f; --letter:#03134f }
+.b { --swatch:#61ccff; --letter:#1048e6 }
+.c { --swatch:#ffc350; --letter:#904100 }
+.d { --swatch:#ff856a; --letter:#b62d1b }
+.i { --swatch:#bfc9d8; --letter:var(--quiet) }
+h1,h2,h3 { font-weight:610; line-height:1.07 }
+h1 { font-size:var(--big); letter-spacing:-.035em }
+h2 { font-size:var(--section) }
+h3 { font-size:var(--medium) }
+b,strong { font-weight:640 }
+.mast-inner { display:flex; align-items:center; gap:var(--space) }
+.client { font-weight:680; font-size:22px }
+.credit { color:var(--quiet); font-size:var(--small) }
+.credit b { color:var(--ink) }
+nav { margin-left:auto; gap:clamp(18px,2.2vw,36px) }
+nav a { min-height:64px; font-weight:540 }
+nav a::after { bottom:0; height:4px }
+.blue { background:var(--field); color:white }
+.blue :focus-visible { outline-color:white }
+.term { display:flex; align-items:baseline; gap:14px }
+.term span { border-inline-start:1px solid #a4c6ff; padding-inline-start:14px }
+@media(max-width:1050px) {
+  :root { --small:13px }
+  nav a { font-size:14px }
+}
+@media(max-width:859px) {
+  .mast-inner { justify-content:space-between; gap:8px }
+  .client { font-size:20px }
+}
+@media(max-width:660px) {
+  .term { font-size:14px; gap:10px }
+  .term span { padding-inline-start:10px }
+}
+* { box-sizing:border-box }
+html { scroll-padding-top:86px; -webkit-text-size-adjust:100% }
+body,h1,h2,h3,p,dl,dd,figure,ul { margin:0 }
+body,select,input { font-variant-numeric:lining-nums tabular-nums }
+a { color:var(--blue); text-decoration:none }
+a:hover { text-decoration:underline; text-underline-offset:4px }
+:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+svg { display:block; flex:none }
+.wrap { margin-inline:var(--edge) }
+.mast { position:sticky; inset-block-start:0; z-index:5; background:white }
+nav { display:flex; align-items:stretch }
+nav a { position:relative; display:flex; justify-content:center; align-items:center; color:var(--quiet); min-width:44px }
+nav a::after { content:""; position:absolute; inset-inline:0; background:transparent }
+nav a:hover,nav a[aria-current] { color:var(--blue); text-decoration:none }
+nav a:hover::after { background:#91afff }
+nav a[aria-current]::after { background:currentColor }
+nav a:focus-visible { outline-offset:-3px }
+summary { display:flex; align-items:center; list-style:none; min-height:44px; cursor:pointer }
+summary::-webkit-details-marker { display:none }
+.guide > summary { gap:10px; width:fit-content; font-weight:600; color:var(--blue); font-size:var(--small) }
+.guide > summary:hover { text-decoration:underline; text-underline-offset:4px }
+.plus { width:14px; height:14px; flex:none; position:relative }
+.plus::before,.plus::after { content:""; position:absolute; background:currentColor; inset:6px 0 }
+.plus::after { transform:rotate(90deg) }
+[open] > summary .plus::after { display:none }
+.guide-copy { font-size:var(--small); color:var(--quiet); padding-block:6px 20px }
+.guide-copy b { color:var(--ink) }
+.guide-copy p + p { margin-top:6px }
+.scale > div { display:flex; gap:12px; justify-content:space-between; padding-block:5px }
+.scale dt { color:var(--letter); font-weight:600 }
+.scale dd { text-align:right }
+.scale + p { margin-top:10px }
+@media(max-width:859px) {
+  html { scroll-padding:68px 0 calc(76px + env(safe-area-inset-bottom)) }
+  body { padding-bottom:calc(60px + env(safe-area-inset-bottom)) }
+  .mast-inner { min-height:54px }
+  nav {
+    position:fixed; inset:auto 0 0; z-index:6; margin:0; background:white; border-top:1px solid var(--line);
+    justify-content:space-evenly; gap:0; padding-bottom:env(safe-area-inset-bottom);
+  }
+  nav a { min-height:58px; font-size:clamp(13px,2.25vw,16px); padding-inline:2px }
+  nav a::after { top:0; bottom:auto }
+}
+@media(max-width:389px) {
+  nav { flex-wrap:wrap }
+  nav a { padding-inline:0 }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important }
+}
+/* Keep the selected destination visible after a section jump. */
+body:has(main section:target) nav a[aria-current]:not(:hover) { color:var(--quiet) }
+body:has(main section:target) nav a[aria-current]:not(:hover)::after { background:none }
+body:has(#divisions:target) nav [href$="#divisions"],
+body:has(#periods:target) nav [href$="#periods"],
+body:has(#follow-up:target) nav [href$="#follow-up"] { color:var(--blue) }
+body:has(#divisions:target) nav [href$="#divisions"]::after,
+body:has(#periods:target) nav [href$="#periods"]::after,
+body:has(#follow-up:target) nav [href$="#follow-up"]::after { background:currentColor }
+.arc { position:relative }
+.arc svg { width:100%; height:auto }
+.arc g path { stroke:var(--swatch) }
+.tag { position:absolute; transform:translate(-50%,-50%); color:var(--ink); line-height:1; font-weight:600 }
+.tag.a { color:white }
+@media(prefers-reduced-motion:no-preference) {
+  .draw { animation:draw .8s cubic-bezier(.22,.58,.29,1) }
+  .tag { animation:label .8s }
+}
+@keyframes draw { from { stroke-dashoffset:312 } to { stroke-dashoffset:0 } }
+@keyframes label { 0%,78% { opacity:0 } 100% { opacity:1 } }
+
+.opening { padding-block:clamp(24px,2.2vw,36px) clamp(8px,1vw,16px) }
+.heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:clamp(22px,2.3vw,38px) }
+.heading h1 { font-size:var(--medium); font-weight:540; letter-spacing:normal }
+/* This stage is the full twelve-column width, including its two outside margins. */
+.stage { position:relative; max-width:1600px; margin:auto; container-type:inline-size }
+.tag { font-size:2cqw; display:flex; align-items:baseline; gap:.36em }
+.tag span { font-size:max(14px,1.38cqw); font-weight:510 }
+.verdict { position:absolute; top:0; right:52%; z-index:1; text-align:right }
+.share { display:flex; align-items:flex-start; font-size:17.5cqw; letter-spacing:-.058em; font-weight:670; line-height:.87 }
+.share span { font-size:.58em; line-height:1; margin:.045em 0 0 .12em; font-weight:570 }
+.verdict p { margin-top:.75cqw; line-height:1.25; font-size:max(15px,1.15cqw) }
+.verdict b { display:block; font-size:max(21px,2cqw); font-weight:550; margin-bottom:.2em }
+.totals,.statement { position:absolute; left:52%; width:25% }
+.totals { top:.45cqw; display:grid; grid-template-columns:1fr 1fr; line-height:1.22 }
+.totals > div { display:flex; flex-direction:column-reverse; gap:.33cqw }
+.totals dt { font-size:max(14px,1.1cqw) }
+.totals dd { line-height:1; font-size:4cqw; letter-spacing:-.04em; font-weight:570 }
+.statement { top:7.6cqw; font-size:1.22cqw; line-height:1.4; text-wrap:pretty }
+.tag { white-space:nowrap }
+.tag.b,.tag.c { line-height:1.23; gap:.52em; align-items:center }
+.tag.b { font-size:2.8cqw }
+.tag.b span,.tag.c span { display:block; font-size:1.25cqw; font-weight:550 }
+.tag.b b,.tag.c b { display:block; font-size:1.38cqw }
+.tag.c { transform:translate(-50%,-50%) rotate(-41.66666667deg) }
+.grade-area { padding-top:26px }
+.grade-list { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--line) }
+.grade-list > div,.grade-list dt,.grade-list dd,.spread,.spread div { display:flex; align-items:baseline; gap:9px }
+.grade-list dt,.grade-list dd span,.spread dt { font-size:var(--small); color:var(--quiet) }
+.grade-list dt b { font-size:18px; color:var(--letter) }
+.grade-list dd { font-weight:620 }
+.grade-list dd span { font-weight:450 }
+.statistics { position:relative; padding-block:8px; min-height:50px }
+.spread { align-items:center; gap:var(--space); min-height:44px; padding-right:140px }
+.spread dd { font-size:20px; font-weight:580 }
+.grade-area summary { position:absolute; top:8px; right:0 }
+.grade-area .guide-copy { display:grid; grid-template-columns:1fr 1fr; gap:10px var(--space); align-items:end }
+.grade-area .scale { grid-row:span 2 }
+.grade-area .guide-copy p:last-child { align-self:start }
+@media(min-width:1120px) {
+  /* B and C are labelled in full on the arc. Keep every grade in the accessible key. */
+  .grade-list > :is(.b,.c) { position:absolute; overflow:hidden; clip-path:inset(50%); width:1px; height:1px; white-space:nowrap }
+}
+@media(max-width:1119px) {
+  .tag { font-size:clamp(15px,2.1cqw,23px) }
+  .tag.a span,.tag.d span,.tag.c b { display:none }
+  .tag.b { transform:translate(-50%,-50%) rotate(15.20833333deg) }
+  .tag.c span,.tag.b span,.tag.b b { font-size:max(13px,1.55cqw) }
+  .tag.b { font-size:2.7cqw }
+  .verdict { right:54.5% }
+  .share { font-size:16cqw }
+  .verdict p { font-size:clamp(13px,1.68cqw,15px); margin-top:.25cqw }
+  .verdict b { font-size:clamp(17px,2.15cqw,21px); margin-bottom:.1em }
+  .totals { top:1cqw; left:54.5%; width:25%; grid-template-columns:1fr; gap:2cqw }
+  .totals > div { display:grid; align-items:baseline; grid-template-columns:10cqw 1fr; gap:1.1cqw }
+  .totals dt { grid-column:2; font-size:clamp(13px,1.66cqw,16px) }
+  .totals dd { grid-column:1; grid-row:1; font-size:4.65cqw }
+  .statement { position:static; width:88%; font-size:clamp(16px,2vw,20px); margin:1.7cqw auto 0 }
+  .opening { padding-bottom:26px }
+  .grade-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 var(--space); padding:0; border:0 }
+  .grade-list > div { justify-content:space-between; padding-block:9px; border-bottom:1px solid var(--line) }
+  .grade-list dt b { min-width:19px }
+  .grade-list dd span { min-width:38px; text-align:right }
+}
+@media(min-width:661px) and (max-width:759px) {
+  .verdict { right:52.7% }
+  .share { font-size:15cqw }
+  .totals { width:25.5% }
+}
+@media(max-width:759px) {
+  .grade-list { display:block }
+  .grade-list dt { color:var(--ink) }
+  .grade-area { padding-top:12px }
+  .grade-area .guide-copy { display:block }
+  .spread { padding:0; justify-content:space-between; gap:14px }
+  .spread div { gap:6px }
+  .spread dd { font-size:17px }
+  .grade-area summary { position:static }
+}
+@media(max-width:660px) {
+  .heading { flex-direction:column; align-items:start; gap:8px; margin-bottom:26px }
+  .heading h1 { font-size:25px; letter-spacing:-.035em }
+  .stage { display:flex; flex-direction:column }
+  .verdict { position:static; display:flex; align-items:center; justify-content:space-between; margin:0 var(--edge) 5.5cqw; text-align:left }
+  .share { font-size:27.8cqw; margin-left:-.035em }
+  .verdict p { width:41%; margin-top:0; font-size:clamp(13px,3.5cqw,17px) }
+  .verdict b { font-size:clamp(17px,4.45cqw,24px); margin-bottom:.25em }
+  .bowl { position:relative }
+  .totals { top:0; left:21%; width:58%; grid-template-columns:1fr 1fr; gap:0; text-align:center }
+  .totals > div { display:flex; gap:1cqw }
+  .totals dt { font-size:clamp(13px,3.4cqw,16px) }
+  .totals dd { font-size:8.5cqw }
+  .tag,.tag.b { font-size:clamp(13px,3.45cqw,18px) }
+  .tag.b b,.tag.c span { display:none }
+  .tag.c { transform:translate(-50%,-50%) }
+  .tag.b { gap:.4em }
+  .statement { margin:4cqw var(--edge) 0; width:auto; font-size:16px; line-height:1.45 }
+}
+
+.division-head,.follow-head,.cycle-head { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px 16px }
+.functions { padding:0; margin:0; min-width:0; display:flex; align-items:center; border:0; gap:clamp(16px,2vw,32px) }
+.functions label {
+  position:relative; cursor:pointer; color:var(--quiet); font-size:var(--small); font-weight:550;
+  min-height:44px; display:flex; align-items:center; border-bottom:2px solid transparent;
+}
+.functions input { margin:0; width:100%; height:100%; position:absolute; inset:0; opacity:0; cursor:pointer }
+.functions label:hover { border-color:#91afff }
+.functions label:has(:checked) { color:var(--blue); border-color:currentColor }
+.functions label:has(:focus-visible) { outline:3px solid var(--blue); outline-offset:2px }
+.reference { display:flex; gap:8px; align-items:center; font-size:var(--small); color:var(--quiet) }
+.reference::before { content:""; width:2px; height:16px; background:var(--ink) }
+.bar { position:relative; display:block; background:var(--track) }
+.bar::before { content:""; display:block; width:var(--rate); height:100%; background:var(--blue) }
+.bar::after { content:""; position:absolute; left:72%; top:-4px; bottom:-4px; width:2px; transform:translateX(-50%); background:var(--ink) }
+/* Only the sample profiles give individual functions. Keep the overall division figures under All. */
+.sample,.comparison:has(input:not([value="all"]):checked) .all { display:none }
+.comparison:has([value="core"]:checked) .sample.core,
+.comparison:has([value="supporting"]:checked) .sample.supporting { display:block }
+.sample h3 { margin:24px 0 10px }
+.sample h3 span { font-size:var(--small); margin-left:10px; color:var(--quiet); font-weight:500 }
+.sample table { width:100%; text-align:left; border-collapse:collapse; table-layout:fixed }
+.sample :is(th,td) { border-bottom:1px solid var(--line); padding:12px 10px 12px 0; overflow-wrap:anywhere }
+.sample th { font-weight:550 }
+.sample thead { font-size:var(--small); color:var(--quiet) }
+.sample tr > :nth-child(3) { text-align:center; width:110px; color:var(--letter); font-weight:600 }
+.sample tr > :last-child { text-align:right; padding-right:0; width:70px }
+.sample tbody tr:hover { background:var(--soft) }
+.follow-head a { display:flex; gap:10px; align-items:center; min-height:44px; font-size:var(--small); font-weight:600 }
+.follow ul { list-style:none; padding:0 }
+.cycle-head p,.subline { font-size:var(--small); color:var(--quiet) }
+@media(max-width:600px) {
+  .functions { flex-basis:100%; justify-content:space-between }
+  .sample table { font-size:14px }
+  .sample :is(thead,tbody) { display:block }
+  .sample tr { display:grid; grid-template-columns:minmax(0,1fr) 84px 48px; gap:4px; padding:10px 0; align-items:baseline; border-bottom:1px solid var(--line) }
+  .sample :is(th,td) { padding:0; border:0; text-wrap:balance }
+  .sample tr > :first-child { grid-column:1/-1; grid-row:2; font-size:13px; color:var(--quiet) }
+  .sample thead tr > :first-child { position:absolute; clip-path:inset(50%) }
+  .sample tr > :nth-child(3) { width:84px; font-size:13px }
+  .sample tr > :last-child { width:48px; font-size:13px }
+}
+.comparison { padding-block:clamp(32px,3.8vw,62px) }
+.rank-key { display:flex; justify-content:space-between; align-items:center; margin:26px 0 4px; padding-block:14px; border-top:2px solid var(--ink) }
+.rank-key h3 { font-size:var(--copy) }
+.ranking { margin:0; padding:0; list-style:none }
+.ranking li { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr) 2.8em; gap:var(--space); align-items:center; border-top:1px solid var(--line); padding:14px 0; font-size:clamp(24px,2.1vw,34px) }
+.ranking li:hover { background:var(--soft) }
+.ranking .division { font-weight:580; font-size:clamp(16px,1.26vw,20px); line-height:1.2; text-wrap:pretty }
+.ranking .division span { margin-top:6px; color:var(--quiet); display:block; font-size:var(--small); font-weight:430 }
+.ranking b { text-align:right; letter-spacing:-.035em }
+.bar { height:clamp(14px,1.25vw,20px) }
+.bar::after { top:-6px; bottom:-6px }
+@media(max-width:900px) {
+  .ranking li { grid-template-columns:minmax(0,5fr) minmax(0,6fr) 2.8em }
+}
+@media(max-width:650px) {
+  .rank-key { margin-top:10px }
+  .ranking li { grid-template-columns:minmax(0,1fr) auto; gap:14px; padding:16px 0 }
+  .ranking b { grid-row:1; grid-column:2 }
+  .bar { grid-column:1/-1; height:10px }
+  .bar::after { top:-4px; bottom:-4px }
+}
+.cycle,.follow { padding-block:var(--space) clamp(44px,5vw,76px); border-top:2px solid var(--ink) }
+.periods { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(32px,5vw,88px); margin-top:var(--space) }
+.periods h3 span { margin-left:8px; color:var(--quiet); font-size:var(--small); font-weight:450; white-space:nowrap }
+.ratings { display:flex; align-items:baseline; justify-content:space-between; margin:24px 0 32px }
+.ratings p { font-size:var(--copy); font-weight:600 }
+.ratings p span { font-size:var(--small); font-weight:450; color:var(--quiet); margin-left:6px }
+.ratings strong { display:block; color:var(--blue); font-size:clamp(30px,4.6vw,72px); line-height:1; margin-top:6px; letter-spacing:-.04em }
+.core .ratings > div:last-child { text-align:right }
+.ribbon { --side:clamp(54px,5.4vw,80px); display:grid; grid-template-columns:var(--side) minmax(0,1fr) var(--side); grid-template-rows:minmax(0,1fr); height:clamp(244px,24vw,350px) }
+.ribbon svg { width:100%; height:100%; min-width:0; min-height:0 }
+.ribbon path { fill:var(--swatch) }
+.edge { position:relative; font-size:clamp(14px,1.25vw,18px) }
+.edge span { position:absolute; display:flex; align-items:center; justify-content:space-between; left:0; right:12px; transform:translateY(50%); line-height:1.1 }
+.edge b { color:var(--letter) }
+.edge.right span { left:12px; right:0 }
+.support .ribbon { grid-template-columns:minmax(0,1fr) var(--side) }
+@media(max-width:900px) {
+  .periods h3 { font-size:18px }
+  .periods h3 span { display:block; margin:6px 0 0 }
+}
+@media(max-width:660px) {
+  .periods { gap:20px; grid-template-columns:minmax(0,2.04fr) minmax(0,1fr) }
+  .periods h3 { font-size:15px }
+  .ratings { margin:20px 0 24px }
+  .ratings p { font-size:14px }
+  .ratings p span { display:block; margin-left:0 }
+  .ratings strong { font-size:clamp(24px,6.5vw,38px) }
+  .ribbon { --side:46px; height:234px }
+  .edge { font-size:13px }
+  .edge span { right:6px }
+  .edge.right span { left:6px; right:0 }
+}
+.follow-groups { margin-top:var(--space) }
+.follow-groups > div { display:grid; grid-template-columns:1fr 2fr; align-items:start; gap:var(--space); padding:26px 0; border-top:1px solid var(--line) }
+.group-title h3 { font-size:clamp(18px,1.55vw,24px); line-height:1.25 }
+.group-title h3 b { color:var(--letter); margin-right:8px }
+.group-title p { display:flex; align-items:baseline; gap:12px; color:var(--quiet); margin-top:12px }
+.group-title strong { font-size:var(--big); line-height:1; font-weight:570; letter-spacing:-.045em; color:var(--letter) }
+.follow li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto; gap:var(--space); align-items:baseline; font-size:clamp(16px,1.35vw,22px); font-weight:560; line-height:1.3; text-wrap:balance }
+.follow li span + span { color:var(--quiet); font-size:var(--small); font-weight:450 }
+.follow li + li { margin-top:17px }
+.follow li b { font-size:var(--medium) }
+@media(max-width:860px) {
+  .follow-groups > div { display:block; padding:22px 0 }
+  .group-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px }
+  .group-title p { margin:0; gap:6px; font-size:var(--small) }
+  .group-title strong { font-size:30px }
+}
+@media(max-width:600px) {
+  .group-title h3 { font-size:16px }
+  .follow li { grid-template-columns:minmax(0,1fr) auto; gap:4px 16px }
+  .follow li b { grid-column:2; grid-row:1 }
+  .follow li span + span { grid-column:1 }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <span class="client">Delamibrands</span>
+    <span class="credit">Prepared by <b>DEUS</b></span>
+    <nav aria-label="Appraisal report">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="people.html">People</a>
+      <a href="index.html#divisions">Divisions</a>
+      <a href="index.html#periods">Periods</a>
+      <a href="index.html#follow-up">Follow-up</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="opening blue" aria-labelledby="report">
+  <header class="wrap heading">
+    <h1 id="report">Performance appraisal</h1>
+    <p class="term">Semester 1, 2026 <span>Cycle closed</span></p>
+  </header>
+  <div class="stage">
+    <div class="verdict">
+      <strong class="share">72<span>%</span></strong>
+      <p><b>At B or above</b>225 of 312 people</p>
+    </div>
+    <div class="bowl">
+      <div class="arc" aria-hidden="true">
+        <svg viewBox="0 -6 1450.09245926 544.53623768" fill="none" focusable="false">
+          <!-- Every unit along the same circular centreline is one person. Flat ends preserve the counts. -->
+          <defs>
+            <mask id="sweep" maskUnits="userSpaceOnUse" x="-6" y="-8" width="1462.09245926" height="550">
+              <path class="draw" d="M60.72262173 28.31542354 A733 733 0 0 0 1389.36983753 28.31542354" pathLength="312" stroke="white" stroke-width="142" stroke-dasharray="312 312"/>
+            </mask>
+          </defs>
+          <g stroke-width="134" stroke-linecap="butt" mask="url(#sweep)">
+            <path class="a" d="M60.72262173 28.31542354 A733 733 0 0 0 1389.36983753 28.31542354" pathLength="312" stroke-dasharray="14 298" stroke-dashoffset="0"/>
+            <path class="b" d="M60.72262173 28.31542354 A733 733 0 0 0 1389.36983753 28.31542354" pathLength="312" stroke-dasharray="211 101" stroke-dashoffset="-14"/>
+            <path class="c" d="M60.72262173 28.31542354 A733 733 0 0 0 1389.36983753 28.31542354" pathLength="312" stroke-dasharray="62 250" stroke-dashoffset="-225"/>
+            <path class="d" d="M60.72262173 28.31542354 A733 733 0 0 0 1389.36983753 28.31542354" pathLength="312" stroke-dasharray="21 291" stroke-dashoffset="-287"/>
+            <path class="i" d="M60.72262173 28.31542354 A733 733 0 0 0 1389.36983753 28.31542354" pathLength="312" stroke-dasharray="4 308" stroke-dashoffset="-308"/>
+          </g>
+        </svg>
+        <span class="tag a" style="left:5.33385455%;top:12.43575905%">A<span>14</span></span>
+        <span class="tag b" style="left:36.73963542%;top:79.30883909%">B<span><b>Meet Expectation</b>211 · 68%</span></span>
+        <span class="tag c" style="left:83.60443442%;top:49.97015737%">C<span><b>Need Improvement</b>62 · 20%</span></span>
+        <span class="tag d" style="left:93.30957787%;top:18.82628830%">D<span>21</span></span>
+      </div>
+      <dl class="totals">
+        <div><dt>People</dt><dd>312</dd></div>
+        <div><dt>Average score</dt><dd>3.18</dd></div>
+      </dl>
+    </div>
+    <p class="statement" lang="id">Sebagian besar karyawan memenuhi ekspektasi: 225 dari 312 orang berada di grade B atau lebih tinggi. Sebanyak 21 orang di grade D memerlukan pendampingan lebih lanjut.</p>
+  </div>
+</section>
+<section class="wrap grade-area" aria-label="People by grade">
+  <dl class="grade-list">
+    <div class="s"><dt><b>S</b> Outstanding</dt><dd>0 <span>—</span></dd></div>
+    <div class="a"><dt><b>A</b> Above Expectation</dt><dd>14 <span>4%</span></dd></div>
+    <div class="b"><dt><b>B</b> Meet Expectation</dt><dd>211 <span>68%</span></dd></div>
+    <div class="c"><dt><b>C</b> Need Improvement</dt><dd>62 <span>20%</span></dd></div>
+    <div class="d"><dt><b>D</b> Under Performance</dt><dd>21 <span>7%</span></dd></div>
+    <div class="i"><dt>Incomplete</dt><dd>4 <span>1%</span></dd></div>
+  </dl>
+  <div class="statistics">
+    <dl class="spread">
+      <div><dt>Median</dt><dd>3.20</dd></div>
+      <div><dt>Standard deviation</dt><dd>0.58</dd></div>
+    </dl>
+    <details class="guide">
+      <summary>Score guide <span class="plus" aria-hidden="true"></span></summary>
+      <div class="guide-copy">
+        <dl class="scale">
+          <div class="s"><dt>S &nbsp; Outstanding</dt><dd>5.0 and up</dd></div>
+          <div class="a"><dt>A &nbsp; Above Expectation</dt><dd>4.0–4.99</dd></div>
+          <div class="b"><dt>B &nbsp; Meet Expectation</dt><dd>3.0–3.99</dd></div>
+          <div class="c"><dt>C &nbsp; Need Improvement</dt><dd>2.0–2.99</dd></div>
+          <div class="d"><dt>D &nbsp; Under Performance</dt><dd>1.0–1.99</dd></div>
+          <div class="i"><dt>Incomplete</dt><dd>No KPI score</dd></div>
+        </dl>
+        <p>Incomplete means a competency score is available, but there is no KPI score or grade yet.</p>
+        <p><b>At B or above</b> includes grades S, A and B. The <b>average</b> is the mean final score. The <b>median</b> is the middle score. <b>Standard deviation</b> describes how far scores typically fall from the average.</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="wrap comparison" id="divisions" aria-labelledby="division-title">
+  <header class="division-head">
+    <h2 id="division-title">Divisions</h2>
+    <fieldset class="functions" aria-label="Divisions by function">
+      <label><input type="radio" name="function" value="all" checked>All functions</label>
+      <label><input type="radio" name="function" value="core">Core</label>
+      <label><input type="radio" name="function" value="supporting">Supporting</label>
+    </fieldset>
+  </header>
+  <div class="all">
+    <div class="rank-key"><h3>At B or above</h3><p class="reference">Company <b>72%</b></p></div>
+    <ol class="ranking">
+      <li>
+        <span class="division">Legal &amp; Corporate Affairs<span>12 people &nbsp; · &nbsp; Average 3.42</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:83%"></i><b>83%</b>
+      </li>
+      <li>
+        <span class="division">Internal Audit<span>6 people &nbsp; · &nbsp; Average 3.25</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:83%"></i><b>83%</b>
+      </li>
+      <li>
+        <span class="division">People &amp; Culture<span>27 people &nbsp; · &nbsp; Average 3.31</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:81%"></i><b>81%</b>
+      </li>
+      <li>
+        <span class="division">Brand Marketing<span>51 people &nbsp; · &nbsp; Average 3.34</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:80%"></i><b>80%</b>
+      </li>
+      <li>
+        <span class="division">Finance &amp; Accounting<span>34 people &nbsp; · &nbsp; Average 3.28</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:76%"></i><b>76%</b>
+      </li>
+      <li>
+        <span class="division">Information Technology<span>19 people &nbsp; · &nbsp; Average 3.19</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:74%"></i><b>74%</b>
+      </li>
+      <li>
+        <span class="division">Retail Operations<span>64 people &nbsp; · &nbsp; Average 3.21</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:73%"></i><b>73%</b>
+      </li>
+      <li>
+        <span class="division">Merchandising<span>31 people &nbsp; · &nbsp; Average 3.05</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:65%"></i><b>65%</b>
+      </li>
+      <li>
+        <span class="division">Supply Chain &amp; Logistics<span>48 people &nbsp; · &nbsp; Average 2.96</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:63%"></i><b>63%</b>
+      </li>
+      <li>
+        <span class="division">Visual Merchandising &amp; Store Development<span>18 people &nbsp; · &nbsp; Average 2.88</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:50%"></i><b>50%</b>
+      </li>
+      <li>
+        <span class="division">Strategy Office<span>2 people &nbsp; · &nbsp; Average 3.10</span></span>
+        <i aria-hidden="true" class="bar" style="--rate:50%"></i><b>50%</b>
+      </li>
+    </ol>
+  </div>
+  <div class="sample core">
+    <h3>Core <span>132 people</span></h3>
+    <table aria-label="Core sample by division">
+      <thead><tr><th scope="col">Division</th><th scope="col">Sample name</th><th scope="col">Grade</th><th scope="col">Final</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Brand Marketing</th><td>Ayu Larasati</td><td class="a">A</td><td>4.46</td></tr>
+        <tr><th scope="row">Merchandising</th><td>Gita Anindya</td><td class="b">B</td><td>3.15</td></tr>
+        <tr><th scope="row">Merchandising</th><td>Lukman Hidayat</td><td class="i">Incomplete</td><td>no score</td></tr>
+        <tr><th scope="row">Retail Operations</th><td>Bima Prakoso</td><td class="a">A</td><td>4.31</td></tr>
+        <tr><th scope="row">Retail Operations</th><td>Kirana Dewanti</td><td class="d">D</td><td>1.67</td></tr>
+        <tr><th scope="row">Visual Merchandising &amp; Store Development</th><td>Intan Permata</td><td class="c">C</td><td>2.48</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sample supporting">
+    <h3>Supporting <span>180 people</span></h3>
+    <table aria-label="Supporting sample by division">
+      <thead><tr><th scope="col">Division</th><th scope="col">Sample name</th><th scope="col">Grade</th><th scope="col">Final</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Finance &amp; Accounting</th><td>Dimas Hartanto</td><td class="b">B</td><td>3.86</td></tr>
+        <tr><th scope="row">Information Technology</th><td>Fajar Nugroho</td><td class="b">B</td><td>3.42</td></tr>
+        <tr><th scope="row">Legal &amp; Corporate Affairs</th><td>Citra Maharani Wulandari Kusumaningtyas</td><td class="a">A</td><td>4.18</td></tr>
+        <tr><th scope="row">People &amp; Culture</th><td>Eka Puspitasari</td><td class="b">B</td><td>3.64</td></tr>
+        <tr><th scope="row">Supply Chain &amp; Logistics</th><td>Hendra Wijaya</td><td class="c">C</td><td>2.74</td></tr>
+        <tr><th scope="row">Supply Chain &amp; Logistics</th><td>Joko Santoso</td><td class="d">D</td><td>1.82</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="wrap cycle" id="periods" aria-labelledby="period-title">
+  <header class="cycle-head">
+    <h2 id="period-title">Periods</h2>
+    <p>At B or above</p>
+  </header>
+  <div class="periods">
+    <div class="core">
+      <h3>Core <span>132 people</span></h3>
+      <div class="ratings">
+        <div><p>Q1 <span>131 rated</span></p><strong>84.0%</strong></div>
+        <div><p>Q2 <span>108 rated</span></p><strong>68.5%</strong></div>
+      </div>
+      <div class="ribbon">
+        <div class="edge left" role="group" aria-label="Q1 grade counts">
+          <span class="a" style="bottom:8.39694656%"><b>A</b> 22</span>
+          <span class="b" style="bottom:50.38167939%"><b>B</b> 88</span>
+          <span class="c" style="bottom:90.07633588%"><b>C</b> 16</span>
+          <span class="d" style="bottom:98.09160305%"><b>D</b> 5</span>
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <path class="a" d="M0 1000 H220 L780 1000 H1000 V944.44444444 H780 L220 832.0610687 H0 Z"/>
+          <path class="b" d="M0 832.0610687 H220 L780 944.44444444 H1000 V314.81481481 H780 L220 160.30534351 H0 Z"/>
+          <path class="c" d="M0 160.30534351 H220 L780 314.81481481 H1000 V92.59259259 H780 L220 38.16793893 H0 Z"/>
+          <path class="d" d="M0 38.16793893 H220 L780 92.59259259 H1000 V0 H780 L220 0 H0 Z"/>
+        </svg>
+        <div class="edge right" role="group" aria-label="Q2 grade counts">
+          <span class="a" style="bottom:2.77777778%"><b>A</b> 6</span>
+          <span class="b" style="bottom:37.03703704%"><b>B</b> 68</span>
+          <span class="c" style="bottom:79.62962963%"><b>C</b> 24</span>
+          <span class="d" style="bottom:95.37037037%"><b>D</b> 10</span>
+        </div>
+      </div>
+    </div>
+    <div class="support">
+      <h3>Supporting <span>180 people</span></h3>
+      <div class="ratings">
+        <div><p>S1 <span>180 rated</span></p><strong>78.9%</strong></div>
+      </div>
+      <div class="ribbon">
+        <svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <path class="a" d="M0 1000 H220 L780 1000 H1000 V955.55555556 H780 L220 955.55555556 H0 Z"/>
+          <path class="b" d="M0 955.55555556 H220 L780 955.55555556 H1000 V211.11111111 H780 L220 211.11111111 H0 Z"/>
+          <path class="c" d="M0 211.11111111 H220 L780 211.11111111 H1000 V50 H780 L220 50 H0 Z"/>
+          <path class="d" d="M0 50 H220 L780 50 H1000 V0 H780 L220 0 H0 Z"/>
+        </svg>
+        <div class="edge right" role="group" aria-label="S1 grade counts">
+          <span class="a" style="bottom:2.22222222%"><b>A</b> 8</span>
+          <span class="b" style="bottom:41.66666667%"><b>B</b> 134</span>
+          <span class="c" style="bottom:86.94444444%"><b>C</b> 29</span>
+          <span class="d" style="bottom:97.5%"><b>D</b> 9</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap follow" id="follow-up" aria-labelledby="follow-title">
+  <header class="follow-head">
+    <h2 id="follow-title">Follow-up</h2>
+    <a href="people.html">People <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 10h17m-7-7 7 7-7 7"/></svg></a>
+  </header>
+  <p class="subline">Sample names and final scores</p>
+  <div class="follow-groups">
+    <div class="a">
+      <div class="group-title"><h3><b>A</b> High performers</h3><p><strong>14</strong> people</p></div>
+      <ul>
+        <li><span>Ayu Larasati</span><span>Brand Marketing</span><b>4.46</b></li>
+        <li><span>Bima Prakoso</span><span>Retail Operations</span><b>4.31</b></li>
+        <li><span>Citra Maharani Wulandari Kusumaningtyas</span><span>Legal &amp; Corporate Affairs</span><b>4.18</b></li>
+      </ul>
+    </div>
+    <div class="d">
+      <div class="group-title"><h3><b>D</b> Needs attention</h3><p><strong>21</strong> people</p></div>
+      <ul>
+        <li><span>Joko Santoso</span><span>Supply Chain &amp; Logistics</span><b>1.82</b></li>
+        <li><span>Kirana Dewanti</span><span>Retail Operations</span><b>1.67</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

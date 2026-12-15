@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Appraisal report: four design directions</title>
-<meta name="claude:search" content="Comparison page of four light, corporate design directions for a staff appraisal report: Folio, Orbit, Register and Briefing. Each is shown live at laptop and phone size, with a switch between the opening screen and the find-a-person screen. All people and figures are invented.">
+<title>Appraisal report: design directions</title>
+<meta name="claude:search" content="Comparison page of light, corporate design directions for a staff appraisal report: two new versions of Orbit (B1 Refined and B2 Bold), then the original four, Folio, Orbit, Register and Briefing. Each is shown live at laptop and phone size, with a switch between the opening screen and the find-a-person screen. All people and figures are invented.">
 <style>
 :root{color-scheme:light;--ink:#17191c;--dim:#565c64;--line:#d9dcdf;--bg:#fff}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
@@ -26,17 +26,19 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin
 small{display:block;font-size:14px;color:var(--dim);margin-top:10px}
 @media(max-width:820px){.say{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.fr.p{width:min(100%,340px);margin:auto}}
 </style></head><body>
-<header><div class="w"><h1>Four directions for the appraisal report</h1>
+<header><div class="w"><h1>Two new versions of B, and the first four</h1>
 <p>Each one is live: scroll inside the frames, and follow the People links. Use the switch to change every frame between the opening screen and finding a person.</p>
-<p><b>To choose:</b> reply in chat with a letter, or a mix such as “D’s look with C’s people list”.</p>
-<p>All people and figures are invented. Filters, Divisions, Follow-up and Periods don’t work yet; they get built after you choose.</p></div></header>
-<div class="bar"><div class="w"><nav aria-label="Directions"><a href="#a">A Folio</a><a href="#b">B Orbit</a><a href="#c">C Register</a><a href="#d">D Briefing</a></nav>
+<p><b>To choose:</b> reply in chat with B1, B2 or another letter, or a mix such as “B2’s opening with B1’s periods”.</p>
+<p>All people and figures are invented. Search and filters don’t work yet; they get built after you choose. In B1 and B2, Divisions, Periods and Follow-up are on the opening screen: scroll down inside the frame.</p></div></header>
+<div class="bar"><div class="w"><nav aria-label="Directions"><a href="#b1">B1 Refined</a><a href="#b2">B2 Bold</a><a href="#b">B original</a><a href="#a">A</a><a href="#c">C</a><a href="#d">D</a></nav>
 <div class="sw" role="group" aria-label="Screen shown"><button id="s-index" aria-pressed="true">Opening</button><button id="s-people" aria-pressed="false">People</button></div></div></div>
 <main id="m"></main>
 <script>{
 const D=[
+['b1','Refined','b1-refined','#e9eef6','Calm and executive. A wide blue arc rises across the screen and peaks exactly where the 72% ends.','A slim bar at the top, or at the bottom on a phone. Divisions, periods and follow-up are further down the opening screen.','Manrope, cobalt on white. Warm colours appear only for grades C and D.'],
+['b2','Bold','b2-bold','#cfdcff','Confident. A full blue opening with a giant 72% and an arc sweeping underneath it.','Same slim bar. Divisions are ranked from highest to lowest, and Q1 to Q2 is drawn as one sloping picture.','Work Sans, white on cobalt with sky blue. The strongest personality, and the most blue.'],
+['b','Orbit, the original','b-orbit','#e4ecfb','A friendly dashboard. A ring of all 312 people leads, beside the key figures.','Links down the left on a laptop, along the bottom on a phone. Each section has its own screen.','Plus Jakarta Sans, bright blue on white. The safest corporate look, and the most familiar kind of layout.'],
 ['a','Folio','a-folio','#f1ece3','Reads like a printed annual report. One big verdict leads: 72% at grade B or above.','A row of links at the top. Divisions, follow-up and periods all sit on the opening screen.','Newsreader and Public Sans, wine red on warm white. The serif headings feel classic more than modern.'],
-['b','Orbit','b-orbit','#e4ecfb','A friendly dashboard. A ring of all 312 people leads, beside the key figures.','Links down the left on a laptop, along the bottom on a phone. Each section has its own screen.','Plus Jakarta Sans, bright blue on white. The safest corporate look, and the most familiar kind of layout.'],
 ['c','Register','c-register','#e6efe4','A precise workbook. The average leads, with one square for every person.','A menu at the top plus a “Find a person” shortcut. All divisions are compared on the opening screen.','IBM Plex Sans and Mono, dark green and lime. The most people and figures per screen, so it feels technical.'],
 ['d','Briefing','d-briefing','#ece6f8','Made to present in a meeting. One sentence leads, with circles sized by headcount.','One button switches between Company and People. Divisions and periods are chapters at the end.','Outfit and DM Sans, purple on pale lilac. The most spacious, so its people list is very long.']];
 const m=document.getElementById('m');
