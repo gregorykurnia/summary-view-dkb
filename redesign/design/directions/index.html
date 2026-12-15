@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Appraisal report: design directions</title>
-<meta name="claude:search" content="Comparison page of light, corporate design directions for a staff appraisal report: two new versions of Orbit (B1 Refined and B2 Bold), then the original four, Folio, Orbit, Register and Briefing. Each is shown live at laptop and phone size, with a switch between the opening screen and the find-a-person screen. All people and figures are invented.">
+<title>Appraisal report: three openings for B1</title>
+<meta name="claude:search" content="Comparison page of three calm, corporate openings for a staff appraisal report: Summary first, Grades first and Compact brief, with the earlier B1 design below. Each is shown live at laptop and phone size, with a switch between the opening screen and the find-a-person screen. All people and figures are invented.">
 <style>
 :root{color-scheme:light;--ink:#17191c;--dim:#565c64;--line:#d9dcdf;--bg:#fff}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
@@ -26,23 +26,21 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin
 small{display:block;font-size:14px;color:var(--dim);margin-top:10px}
 @media(max-width:820px){.say{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.fr.p{width:min(100%,340px);margin:auto}}
 </style></head><body>
-<header><div class="w"><h1>Two new versions of B, and the first four</h1>
-<p>Each one is live: scroll inside the frames, and follow the People links. Use the switch to change every frame between the opening screen and finding a person.</p>
-<p><b>To choose:</b> reply in chat with B1, B2 or another letter, or a mix such as “B2’s opening with B1’s periods”.</p>
-<p>All people and figures are invented. Search and filters don’t work yet; they get built after you choose. In B1 and B2, Divisions, Periods and Follow-up are on the opening screen: scroll down inside the frame.</p></div></header>
-<div class="bar"><div class="w"><nav aria-label="Directions"><a href="#b1">B1 Refined</a><a href="#b2">B2 Bold</a><a href="#b">B original</a><a href="#a">A</a><a href="#c">C</a><a href="#d">D</a></nav>
+<header><div class="w"><h1>Three calmer openings for B1</h1>
+<p>Only the opening and the grade colours differ from B1. Scroll inside the frames for Divisions, Periods and Follow-up, and use the switch to see People.</p>
+<p><b>To choose:</b> reply in chat with 1, 2 or 3.</p>
+<p>All people and figures are invented. Search, filters and column sorting don’t work yet; they come with the build.</p></div></header>
+<div class="bar"><div class="w"><nav aria-label="Openings"><a href="#o1">1 Summary first</a><a href="#o2">2 Grades first</a><a href="#o3">3 Compact</a><a href="#b1">Earlier B1</a></nav>
 <div class="sw" role="group" aria-label="Screen shown"><button id="s-index" aria-pressed="true">Opening</button><button id="s-people" aria-pressed="false">People</button></div></div></div>
 <main id="m"></main>
 <script>{
 const D=[
-['b1','Refined','b1-refined','#e9eef6','Calm and executive. A wide blue arc rises across the screen and peaks exactly where the 72% ends.','A slim bar at the top, or at the bottom on a phone. Divisions, periods and follow-up are further down the opening screen.','Manrope, cobalt on white. Warm colours appear only for grades C and D.'],
-['b2','Bold','b2-bold','#cfdcff','Confident. A full blue opening with a giant 72% and an arc sweeping underneath it.','Same slim bar. Divisions are ranked from highest to lowest, and Q1 to Q2 is drawn as one sloping picture.','Work Sans, white on cobalt with sky blue. The strongest personality, and the most blue.'],
-['b','Orbit, the original','b-orbit','#e4ecfb','A friendly dashboard. A ring of all 312 people leads, beside the key figures.','Links down the left on a laptop, along the bottom on a phone. Each section has its own screen.','Plus Jakarta Sans, bright blue on white. The safest corporate look, and the most familiar kind of layout.'],
-['a','Folio','a-folio','#f1ece3','Reads like a printed annual report. One big verdict leads: 72% at grade B or above.','A row of links at the top. Divisions, follow-up and periods all sit on the opening screen.','Newsreader and Public Sans, wine red on warm white. The serif headings feel classic more than modern.'],
-['c','Register','c-register','#e6efe4','A precise workbook. The average leads, with one square for every person.','A menu at the top plus a “Find a person” shortcut. All divisions are compared on the opening screen.','IBM Plex Sans and Mono, dark green and lime. The most people and figures per screen, so it feels technical.'],
-['d','Briefing','d-briefing','#ece6f8','Made to present in a meeting. One sentence leads, with circles sized by headcount.','One button switches between Company and People. Divisions and periods are chapters at the end.','Outfit and DM Sans, purple on pale lilac. The most spacious, so its people list is very long.']];
+['o1','1','Summary first','opening-1-summary','#eef1f5','The written summary leads as a paragraph, then one line of key figures, then the grade table.','Management will read it, or it is handed round before a meeting.','No chart in the opening, so it is the most text-like of the three.'],
+['o2','2','Grades first','opening-2-distribution','#e6ecf5','A plain bar for each grade leads, with the key figures and summary in a column beside it.','It is shown on a screen and people ask how everyone is spread.','On a phone, the summary comes after the grades.'],
+['o3','3','Compact brief','opening-3-brief','#eef1f5','Summary, key figures and grades in one tight block, with Divisions already in view on a laptop.','Readers know the report and want to reach the divisions fast.','Grade names are in the guide, so first-time readers see only the letters.'],
+['b1','','Earlier B1, for reference','b1-refined','#f4f4f4','The version with the arc and the large 72%.','Comparing the opening and the stronger grade colours.','Replaced by the three above.']];
 const m=document.getElementById('m');
-m.innerHTML=D.map(([k,n,f,c,i,g,t])=>`<section id="${k}" style="--f:${c}"><div class="w"><h2>${k.toUpperCase()} ${n}</h2><p class="by">Designed by GPT-6.3 Astra Max</p><div class="say"><p><b>The idea</b>${i}</p><p><b>Moving around</b>${g}</p><p><b>Type and colour</b>${t}</p></div><div class="pair"><div><div class="fr" data-w="1440" data-h="960"><iframe title="${n} on a laptop" data-d="${f}" src="${f}/index.html"></iframe></div><small>Laptop, 1440 wide</small></div><div><div class="fr p" data-w="390" data-h="800"><iframe title="${n} on a phone" data-d="${f}" src="${f}/index.html"></iframe></div><small>Phone, 390 wide</small></div></div></div></section>`).join('');
+m.innerHTML=D.map(([k,x,n,f,c,i,g,t])=>`<section id="${k}" style="--f:${c}"><div class="w"><h2>${x} ${n}</h2><p class="by">Designed by GPT-6.3 Astra Max</p><div class="say"><p><b>The idea</b>${i}</p><p><b>Best when</b>${g}</p><p><b>Keep in mind</b>${t}</p></div><div class="pair"><div><div class="fr" data-w="1440" data-h="960"><iframe title="${n} on a laptop" data-d="${f}" src="${f}/index.html"></iframe></div><small>Laptop, 1440 wide</small></div><div><div class="fr p" data-w="390" data-h="800"><iframe title="${n} on a phone" data-d="${f}" src="${f}/index.html"></iframe></div><small>Phone, 390 wide</small></div></div></div></section>`).join('');
 const fit=b=>{const w=+b.dataset.w,h=+b.dataset.h,s=b.clientWidth/w,i=b.firstElementChild;i.style.width=w+'px';i.style.height=h+'px';i.style.transform=`scale(${s})`;b.style.height=h*s+'px'};
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));document.querySelectorAll('.fr').forEach(b=>{fit(b);ro.observe(b)});
 for(const v of['index','people'])document.getElementById('s-'+v).onclick=()=>{for(const x of['index','people'])document.getElementById('s-'+x).setAttribute('aria-pressed',x===v);document.querySelectorAll('iframe').forEach(f=>{f.src=f.dataset.d+'/'+v+'.html'})};
