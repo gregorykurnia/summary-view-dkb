@@ -36,29 +36,19 @@ Grades need their own colours, readable as an order and never by colour alone: t
 Plain, short, a little warm, no jokes. Labels and headings in English. The written summaries are in Bahasa Indonesia,
 formal but easy. People are talked about with respect: "needs attention", never "worst".
 
-## Taste (the owner's)
-- It should look **beautiful** first, and work well on a phone. Pretty, polished, light, airy; calm in tone.
-- This is a report full of data: modern, clean, light and bright, restrained colour. Never old-fashioned or gimmicky.
-- Behind everything, a light soft gradient leaning light blue with large blurred shapes in sky blue and mint you can
-  actually see. Put data on **solid or nearly solid** surfaces; keep very see-through frosted glass for navigation and
-  the lead area. Dense text must pass contrast.
-- One accent: clear purple `#7b3fe4`, bright blue `#2f7bea` or bright teal `#0f9d8a`. Full strength only on one or two
-  things, a soft tint elsewhere. Never indigo, never dark or muddy. The two directions use different accents.
-- Plus Jakarta Sans or Inter (Google Fonts). Headings 700, not heavier. On a big number only the figure is bold; its unit
-  or "of 312" is lighter (400–500), muted and smaller.
-- Type: title 30px phone, 36–40px laptop; hero number 40–56px; section heads 20px; body 16–17px; meta 14–15px; nothing
-  under 13px; at most 6–7 sizes. `font-variant-numeric: tabular-nums`.
-- Extra roomy: 22–24px padding, about 70px for a one-line row, 12–14px gaps, corners 14–16px, pills fully round. If the
-  first view fills up, show fewer things; never shrink the spacing.
-- Flat: no boxes inside boxes. Few large words beat many small ones. No small uppercase labels everywhere.
-- One lead that does one job: a title, or one huge number, with one plain sentence that explains it.
-- Smooth rounded bars, not segments. A ring only with a key of coloured dots and labels.
-- Thin line icons (inline SVG, 1.7 stroke). Soft visible shadows:
-  `0 18px 40px -24px rgba(30,70,140,.38), 0 2px 6px -3px rgba(30,70,140,.10)`.
-- Background values: `#eef6ff → #deedff`; shapes sky `#a7d4ff`, mint `#b5efe3`, 320–520px, blur 64–72px, opacity .7–.85.
-  Text `#13203a`, muted `#475873`.
-- On a phone, moving around happens within thumb reach. On a laptop it suits the idea of the direction.
-- No photos, no drawn illustrations, no gradient-filled buttons.
+## Look
+What the owner asked for: **professional, corporate, light-coloured, modern, with a modern font and a very nice design.**
+Light only: there is no dark mode, now or later.
+
+Everything else is the designer's call: the colours, the typeface, density, shape, depth, how the data is drawn and how
+people move around. Corporate doesn't mean generic: it should look like a top studio made it for this subject and these
+readers, not like a stock admin template. Have a reason for each choice.
+
+Also fixed:
+- The numbers are easy to read across a meeting room.
+- It works as well on a phone as on a laptop.
+- Text passes WCAG AA contrast, and nothing is smaller than 13px.
+- It stays credible for a leadership audience reading about real people's work.
 
 ## Sample data (all invented; use exactly these figures, they add up)
 **Overall:** 312 people. S 0 · A 14 (4%) · B 211 (68%) · C 62 (20%) · D 21 (7%) · Incomplete 4 (1%). At B or above: 225
