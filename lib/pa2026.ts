@@ -14,7 +14,16 @@ export const COMPANY_KPI_S2: Record<string, number> = {
   'CM Selling': 3.775,
 };
 
-/** S2 final score = 80% KPI + 20% competency, never below 1 (as in the source file). */
+/**
+ * S1 company KPI ratings, the same for every Support employee (team, 19 Dec 2026).
+ * The export still has 2.39 / 2 for four E-Commerce staff; their S1 is corrected here.
+ */
+export const COMPANY_KPI_S1: Record<string, number> = {
+  Sales: 3.015,
+  'CM Selling': 3.775,
+};
+
+/** Semester final score = 80% KPI + 20% competency, never below 1 (as in the source file). */
 const S2_KPI_WEIGHT = 0.8;
 
 export interface Employee {
@@ -95,12 +104,18 @@ export function loadEmployees(dataDir = path.join(process.cwd(), 'data')): Emplo
 
   // Company KPI points to add back to S2 KPI, and Core quarter KPI sums.
   const companyAdd: Record<string, number> = {};
+  const s1CompanyFix: Record<string, number> = {};
   const quarter: Record<string, { sum: number; n: number }> = {};
   for (const r of items) {
     if (r.Semester === 'S2' && r.Note.startsWith('Company KPI left empty')) {
       const rating = COMPANY_KPI_S2[r.Item];
       if (rating === undefined) throw new Error(`No S2 company KPI rating for item "${r.Item}"`);
       companyAdd[r.NIK] = (companyAdd[r.NIK] ?? 0) + (num(r.Weight) ?? 0) * rating;
+    }
+    if (r.Semester === 'S1' && r.Period === 'S1' && COMPANY_KPI_S1[r.Item] !== undefined) {
+      const weight = num(r.Weight) ?? 0;
+      const diff = weight * COMPANY_KPI_S1[r.Item] - (num(r['Calibrated Weighted']) ?? 0);
+      if (Math.abs(diff) > 0.00005) s1CompanyFix[r.NIK] = (s1CompanyFix[r.NIK] ?? 0) + diff;
     }
     if (r.Period === 'Q1' || r.Period === 'Q2' || r.Period === 'Q3') {
       const w = num(r['Calibrated Weighted']);
@@ -117,7 +132,10 @@ export function loadEmployees(dataDir = path.join(process.cwd(), 'data')): Emplo
   };
 
   cache = people.map(p => {
-    const s1 = num(p['S1 Calibrated']);
+    let s1 = num(p['S1 Calibrated']);
+    if (s1 !== null && s1CompanyFix[p.NIK] !== undefined) {
+      s1 = round4(Math.max(1, s1 + S2_KPI_WEIGHT * s1CompanyFix[p.NIK]));
+    }
     let s2Kpi = num(p['S2 KPI Calibrated']);
     const s2Competency = num(p['S2 Competency Calibrated']);
     let s2 = num(p['S2 Calibrated']);
