@@ -5,14 +5,12 @@ export type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Partial' | 'Resigned';
 export type ScoredGrade = 'S' | 'A' | 'B' | 'C' | 'D';
 
 /**
- * Support staff's company KPIs for S2. The S2 company figures arrive on 18 January 2027;
- * until then the team uses the S1 company ratings for every Support employee.
- * Change these two numbers when the real ones come in: every score and grade follows.
+ * Support staff's company KPIs for S2 (Sales, CM Selling). The client asked to leave them
+ * empty, counted as 0 as in the export, until the real S2 figures arrive on 18 January 2027
+ * (Bu Lida, 19 Dec 2026). Put the real ratings here then, e.g. { Sales: 3.1, 'CM Selling': 3.6 }:
+ * every S2 score, year score and grade follows.
  */
-export const COMPANY_KPI_S2: Record<string, number> = {
-  Sales: 3.015,
-  'CM Selling': 3.775,
-};
+export const COMPANY_KPI_S2: Record<string, number> = {};
 
 /**
  * S1 company KPI ratings, the same for every Support employee (team, 19 Dec 2026).
@@ -108,6 +106,8 @@ export function loadEmployees(dataDir = path.join(process.cwd(), 'data')): Emplo
   const quarter: Record<string, { sum: number; n: number }> = {};
   for (const r of items) {
     if (r.Semester === 'S2' && r.Note.startsWith('Company KPI left empty')) {
+      // While COMPANY_KPI_S2 is empty the items count as 0, as in the export.
+      if (Object.keys(COMPANY_KPI_S2).length === 0) continue;
       const rating = COMPANY_KPI_S2[r.Item];
       if (rating === undefined) throw new Error(`No S2 company KPI rating for item "${r.Item}"`);
       companyAdd[r.NIK] = (companyAdd[r.NIK] ?? 0) + (num(r.Weight) ?? 0) * rating;

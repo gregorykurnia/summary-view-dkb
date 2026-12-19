@@ -118,7 +118,7 @@ export default function SummaryTab({ employees }: { employees: Employee[] }) {
           Sebanyak <strong>{resigned} karyawan</strong> telah resign: nilai S1 mereka tetap dihitung dalam perbandingan semester, tetapi mereka tidak memiliki grade akhir tahun. <strong>{partial} karyawan</strong> lainnya belum memiliki skor akhir tahun lengkap (umumnya karyawan Core yang baru bergabung di S2 dan baru memiliki nilai Competency tanpa KPI Q3).
         </p>
         <p className="text-xs text-blue-700">
-          Catatan: KPI company (Sales & CM Selling) untuk Supporting Function di S2 sementara memakai rating company S1 (Sales 3.015, CM Selling 3.775). Angka S2 yang final tersedia 18 Januari, dan skor S2 serta skor akhir tahun Supporting Function akan diperbarui setelahnya.
+          Catatan: KPI company (Sales & CM Selling) untuk Supporting Function di S2 masih dikosongkan (dihitung 0) karena nilainya belum tersedia. Angka final tersedia 18 Januari, dan skor S2 serta skor akhir tahun Supporting Function akan diperbarui setelahnya.
         </p>
       </div>
     </div>

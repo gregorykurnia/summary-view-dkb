@@ -28,7 +28,7 @@ export default function PeriodInsightCard({ data }: { data: PeriodData }) {
           Karyawan Core: proporsi grade B atau lebih tinggi pada KPI kuartal tercatat <strong>{q1.pct}% di Q1</strong> ({q1.count} dari {core.Q1.total}), <strong>{q2.pct}% di Q2</strong> ({q2.count} dari {core.Q2.total}) dan <strong>{q3.pct}% di Q3</strong> ({q3.count} dari {core.Q3.total}). Grade D tercatat {core.Q1.pct.D}%, {core.Q2.pct.D}% dan {core.Q3.pct.D}% pada ketiga kuartal tersebut.
         </p>
         <p>
-          Karyawan Supporting: proporsi grade B atau lebih tinggi {move(s1.pct, s2.pct)} dari <strong>{s1.pct}% di S1</strong> ({s1.count} dari {supporting.S1.total}) menjadi <strong>{s2.pct}% di S2</strong> ({s2.count} dari {supporting.S2.total}). KPI company S2 sementara memakai rating company S1 sampai angka final tersedia 18 Januari.
+          Karyawan Supporting: proporsi grade B atau lebih tinggi {move(s1.pct, s2.pct)} dari <strong>{s1.pct}% di S1</strong> ({s1.count} dari {supporting.S1.total}) menjadi <strong>{s2.pct}% di S2</strong> ({s2.count} dari {supporting.S2.total}). KPI company S2 masih dikosongkan (dihitung 0) sampai angka final tersedia 18 Januari.
         </p>
       </div>
     </div>
