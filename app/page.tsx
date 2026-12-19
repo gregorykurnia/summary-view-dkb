@@ -7,9 +7,10 @@ import DivisionTab from '@/components/DivisionTab';
 import EmployeeTable from '@/components/EmployeeTable';
 import ScoreAnalysisTab from '@/components/ScoreAnalysisTab';
 import PeriodTab from '@/components/PeriodTab';
+import TalentMappingTab from '@/components/TalentMappingTab';
 import type { Employee } from '@/lib/pa2026';
 
-const TABS = ['Summary', 'Division Breakdown', 'Employee List', 'Score Analysis', 'Performance by Period'] as const;
+const TABS = ['Summary', 'Division Breakdown', 'Employee List', 'Score Analysis', 'Performance by Period', 'Talent Mapping'] as const;
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>('Summary');
@@ -82,6 +83,7 @@ export default function Dashboard() {
               {activeTab === 'Employee List' && <EmployeeTable employees={employees} />}
               {activeTab === 'Score Analysis' && <ScoreAnalysisTab employees={employees} />}
               {activeTab === 'Performance by Period' && <PeriodTab />}
+              {activeTab === 'Talent Mapping' && <TalentMappingTab />}
             </>
           )}
         </main>
