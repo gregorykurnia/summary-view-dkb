@@ -7,53 +7,22 @@ import DivisionTab from '@/components/DivisionTab';
 import EmployeeTable from '@/components/EmployeeTable';
 import ScoreAnalysisTab from '@/components/ScoreAnalysisTab';
 import PeriodTab from '@/components/PeriodTab';
-import type { Grade } from '@/lib/parseExcel';
-
-interface Employee {
-  username: string;
-  name: string;
-  division: string;
-  department: string;
-  position: string;
-  reportTo: string;
-  srStatus: string;
-  lrStatus: string;
-  finalScore: number | null;
-  kpiScore: number | null;
-  competencyScore: number | null;
-  feedback: string | null;
-  isCore: boolean;
-  grade: Grade;
-}
-
-interface PeriodBucket {
-  total: number;
-  grades: Record<string, number>;
-  pct: Record<string, number>;
-}
-
-interface PeriodData {
-  core: { total: number; Q1: PeriodBucket; Q2: PeriodBucket };
-  supporting: { total: number; S1: PeriodBucket };
-}
+import type { Employee } from '@/lib/pa2026';
 
 const TABS = ['Summary', 'Division Breakdown', 'Employee List', 'Score Analysis', 'Performance by Period'] as const;
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>('Summary');
   const [employees, setEmployees] = useState<Employee[]>([]);
-  const [periodData, setPeriodData] = useState<PeriodData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      fetch('/api/pa-data').then(r => r.json()),
-      fetch('/api/pa-period-data').then(r => r.json()),
-    ]).then(([emps, period]: [Employee[], PeriodData]) => {
-      setEmployees(emps);
-      setPeriodData(period);
-      setLoading(false);
-    });
+    fetch('/api/pa-data')
+      .then(r => r.json())
+      .then((emps: Employee[]) => {
+        setEmployees(emps);
+        setLoading(false);
+      });
   }, []);
 
   return (
@@ -66,7 +35,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
                 <span className="text-xl font-bold text-gray-900 tracking-tight">DELAMIBRANDS</span>
-                <span className="text-sm text-gray-400">Performance Appraisal S1 2026</span>
+                <span className="text-sm text-gray-400">Performance Appraisal 2026 · Year End Recap</span>
               </div>
               <div className="flex items-center gap-4">
                 <div className="w-px h-10 bg-gray-200" />

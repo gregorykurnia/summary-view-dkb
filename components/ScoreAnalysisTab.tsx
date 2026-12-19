@@ -4,19 +4,14 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
 } from 'recharts';
 import GradeBadge, { gradeColor } from './GradeBadge';
-import type { Grade } from '@/lib/parseExcel';
+import type { Employee } from '@/lib/pa2026';
 
-interface EmployeeWithGrade {
-  name: string;
-  division: string;
-  finalScore: number | null;
-  kpiScore: number | null;
-  competencyScore: number | null;
-  grade: Grade;
-}
+type EmployeeWithGrade = Employee;
 
 export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWithGrade[] }) {
-  const withScore = employees.filter(e => e.finalScore !== null) as (EmployeeWithGrade & { finalScore: number })[];
+  const withScore = employees
+    .filter(e => e.year !== null)
+    .map(e => ({ ...e, finalScore: e.year as number }));
 
   const sorted = [...withScore].sort((a, b) => b.finalScore - a.finalScore);
   const topPerformers = sorted.filter(e => e.grade === 'A');
@@ -67,7 +62,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
               </thead>
               <tbody className="divide-y divide-gray-50">
                 {list.map(e => (
-                  <tr key={e.name} className="hover:bg-gray-50">
+                  <tr key={e.nik} className="hover:bg-gray-50">
                     <td className="py-2.5 font-medium text-gray-800">{e.name}</td>
                     <td className="py-2.5 text-gray-500 text-xs">{e.division}</td>
                     <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
@@ -97,8 +92,8 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
       {/* Score stats summary */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: 'Average Score', value: mean.toFixed(2) },
-          { label: 'Median Score', value: median.toFixed(2) },
+          { label: 'Average Score 2026', value: mean.toFixed(2) },
+          { label: 'Median Score 2026', value: median.toFixed(2) },
         ].map(stat => (
           <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 text-center">
             <div className="text-2xl font-bold text-gray-800">{stat.value}</div>
@@ -115,7 +110,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
             >
               i
               <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left normal-case font-normal">
-                Standar deviasi mengukur seberapa tersebar skor akhir dari rata-rata. Nilai yang lebih rendah berarti skor mengumpul dekat rata-rata; nilai yang lebih tinggi berarti variasi antar karyawan lebih besar.
+                Standar deviasi mengukur seberapa tersebar skor akhir tahun dari rata-rata. Nilai yang lebih rendah berarti skor mengumpul dekat rata-rata; nilai yang lebih tinggi berarti variasi antar karyawan lebih besar.
               </span>
             </span>
           </div>
@@ -124,7 +119,8 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
 
       {/* Average score by division */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h2 className="text-base font-semibold text-gray-700 mb-4">Average Score by Division</h2>
+        <h2 className="text-base font-semibold text-gray-700 mb-1">Average Score by Division</h2>
+        <p className="text-xs text-gray-400 mb-4">Full-year 2026 score (average of S1 and S2)</p>
         <ResponsiveContainer width="100%" height={divAvgData.length * 40 + 20}>
           <BarChart data={divAvgData} layout="vertical" margin={{ top: 4, right: 64, left: 8, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
@@ -145,8 +141,8 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <ScoreTable title="Top Performers" list={topPerformers} />
-        <ScoreTable title="Needs Attention" list={needsAttention} />
+        <ScoreTable title="Top Performers (Grade A)" list={topPerformers} />
+        <ScoreTable title="Needs Attention (Grade D)" list={needsAttention} />
       </div>
     </div>
   );

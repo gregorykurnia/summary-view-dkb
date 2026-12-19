@@ -1,30 +1,19 @@
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
-import { gradeColor } from './GradeBadge';
-import type { Grade } from '@/lib/parseExcel';
+import { gradeColor, GradeGuide } from './GradeBadge';
+import type { Employee, Grade } from '@/lib/pa2026';
 
-interface EmployeeWithGrade {
-  division: string;
-  grade: Grade;
-  isCore: boolean;
-}
+type EmployeeWithGrade = Pick<Employee, 'division' | 'grade' | 'isCore'>;
 
-const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Not Eligible', '-'];
-
-const GRADE_GUIDE: [Grade, string][] = [
-  ['S', 'Outstanding (≥5.0)'],
-  ['A', 'Above Expectation (4.0–4.99)'],
-  ['B', 'Meet Expectation (3.0–3.99)'],
-  ['C', 'Need Improvement (2.0–2.99)'],
-  ['D', 'Under Performance (1.0–1.99)'],
-];
+const ALL_GRADES: Grade[] = ['S', 'A', 'B', 'C', 'D', 'Partial', 'Resigned'];
+const SCORED: Grade[] = ['S', 'A', 'B', 'C', 'D'];
 
 function buildDivisions(employees: EmployeeWithGrade[]) {
   const divisionMap: Record<string, Record<Grade, number>> = {};
   for (const e of employees) {
     if (!divisionMap[e.division]) {
-      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, 'Not Eligible': 0, '-': 0 };
+      divisionMap[e.division] = { S: 0, A: 0, B: 0, C: 0, D: 0, Partial: 0, Resigned: 0 };
     }
     divisionMap[e.division][e.grade]++;
   }
@@ -48,7 +37,8 @@ function DivisionGrid({ title, subtitle, employees }: { title: string; subtitle:
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
       {divisions.map(([division, counts]) => {
         const total = Object.values(counts).reduce((s, v) => s + v, 0);
-        const passingRate = Math.round(((counts.B + counts.A + counts.S) / total) * 100);
+        const graded = SCORED.reduce((s, g) => s + counts[g], 0);
+        const passingRate = graded ? Math.round(((counts.B + counts.A + counts.S) / graded) * 100) : 0;
         const pieData = ALL_GRADES.filter(g => counts[g] > 0).map(g => ({ name: g, value: counts[g] }));
 
         return (
@@ -74,7 +64,7 @@ function DivisionGrid({ title, subtitle, employees }: { title: string; subtitle:
                 <div key={g} className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full" style={{ background: gradeColor(g) }} />
-                    <span className="text-gray-600">Grade {g}</span>
+                    <span className="text-gray-600">{SCORED.includes(g) ? `Grade ${g}` : g === 'Partial' ? 'Partial Data' : g}</span>
                   </div>
                   <span className="font-medium text-gray-800">{counts[g]} <span className="text-gray-400">({Math.round((counts[g] / total) * 100)}%)</span></span>
                 </div>
@@ -83,7 +73,7 @@ function DivisionGrid({ title, subtitle, employees }: { title: string; subtitle:
 
             <div className="mt-4 pt-3 border-t border-gray-100">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-gray-500">Passing rate (B & above)</span>
+                <span className="text-gray-500">Passing rate (B & above, of {graded} graded)</span>
                 <span className="font-semibold text-blue-600">{passingRate}%</span>
               </div>
               <div className="mt-1.5 h-1.5 bg-gray-100 rounded-full overflow-hidden">
@@ -104,25 +94,20 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap gap-3 text-xs">
-        {GRADE_GUIDE.map(([g, label]) => (
-          <div key={g} className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full inline-block" style={{ background: gradeColor(g) }} />
-            <span className="font-semibold text-gray-900">{g}</span>
-            <span className="text-gray-900">{label}</span>
-          </div>
-        ))}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+        <GradeGuide />
+        <p className="mt-2 text-xs text-gray-400">Grades use the full-year 2026 score (average of S1 and S2).</p>
       </div>
 
       <DivisionGrid
         title="Core Function"
-        subtitle="Employees appraised in Q1 and/or Q2"
+        subtitle="KPI per quarter (Q1, Q2, Q3) plus competency"
         employees={coreEmployees}
       />
 
       <DivisionGrid
         title="Supporting Function"
-        subtitle="Employees appraised only in S1"
+        subtitle="KPI and competency per semester (S1, S2)"
         employees={supportEmployees}
       />
     </div>
