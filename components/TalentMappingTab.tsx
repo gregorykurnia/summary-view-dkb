@@ -9,8 +9,8 @@ type FunctionFilter = 'All' | 'Core' | 'Supporting';
 
 /** The client's names for the four boxes, as in their talent mapping sheet. */
 const BOXES: Record<Box, { skill: Level; will: Level; tint: string; ring: string; text: string; dot: string }> = {
-  Guide: { skill: 'Low', will: 'High', tint: 'bg-sky-50', ring: 'ring-sky-500', text: 'text-sky-700', dot: 'bg-sky-500' },
-  Empower: { skill: 'High', will: 'High', tint: 'bg-emerald-50', ring: 'ring-emerald-500', text: 'text-emerald-700', dot: 'bg-emerald-500' },
+  Guide: { skill: 'Low', will: 'High', tint: 'bg-emerald-50', ring: 'ring-emerald-500', text: 'text-emerald-700', dot: 'bg-emerald-500' },
+  Empower: { skill: 'High', will: 'High', tint: 'bg-sky-50', ring: 'ring-sky-500', text: 'text-sky-700', dot: 'bg-sky-500' },
   Direct: { skill: 'Low', will: 'Low', tint: 'bg-rose-50', ring: 'ring-rose-500', text: 'text-rose-700', dot: 'bg-rose-500' },
   Motivate: { skill: 'High', will: 'Low', tint: 'bg-amber-50', ring: 'ring-amber-500', text: 'text-amber-700', dot: 'bg-amber-500' },
 };
