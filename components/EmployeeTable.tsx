@@ -5,7 +5,7 @@ import GradeBadge, { gradeColor } from './GradeBadge';
 import { scoreGrade, type Grade } from '@/lib/grades';
 import type { Employee } from '@/lib/pa2026';
 
-type SortKey = 'name' | 'division' | 'team' | 'function' | 's1' | 's2' | 'year' | 'grade' | 'period';
+type SortKey = 'name' | 'division' | 'team' | 'function' | 's1' | 's2' | 'year' | 'grade' | 'period' | 'periodGrade';
 
 const PAGE_SIZE = 20;
 const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Partial', 'Resigned'];
@@ -61,7 +61,8 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
       else if (sortKey === 'team') { av = a.team; bv = b.team; }
       else if (sortKey === 's1') { av = a.s1 ?? -99; bv = b.s1 ?? -99; }
       else if (sortKey === 's2') { av = a.s2 ?? -99; bv = b.s2 ?? -99; }
-      else if (sortKey === 'grade') {
+      else if (sortKey === 'grade') { av = GRADE_RANK[a.grade]; bv = GRADE_RANK[b.grade]; }
+      else if (sortKey === 'periodGrade') {
         const ag = periodGrade(a, period), bg = periodGrade(b, period);
         av = ag ? GRADE_RANK[ag] : -99; bv = bg ? GRADE_RANK[bg] : -99;
       }
@@ -81,7 +82,8 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
   function changePeriod(p: Period) {
     setPeriod(p);
     if (p !== 'Year' && (gradeFilter === 'Partial' || gradeFilter === 'Resigned')) setGradeFilter('All');
-    if (sortKey === 'period' && !(p === 'Q1' || p === 'Q2' || p === 'Q3')) setSortKey('grade');
+    if (sortKey === 'period' && !(p === 'Q1' || p === 'Q2' || p === 'Q3')) setSortKey('year');
+    if (sortKey === 'periodGrade' && p === 'Year') setSortKey('grade');
     setPage(1);
   }
 
@@ -176,8 +178,13 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
                   {period} <SortIcon k="period" />
                 </th>
               )}
+              {period !== 'Year' && (
+                <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('periodGrade')}>
+                  Grade {period} <SortIcon k="periodGrade" />
+                </th>
+              )}
               <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('grade')}>
-                Grade {period === 'Year' ? '2026' : period} <SortIcon k="grade" />
+                Grade 2026 <SortIcon k="grade" />
               </th>
             </tr>
           </thead>
@@ -198,12 +205,15 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
                 <td className="px-4 py-3 text-right text-gray-500">{fmt(e.s2)}</td>
                 <td className="px-4 py-3 text-right font-bold" style={{ color: gradeColor(e.grade) }}>{fmt(e.year)}</td>
                 {isQuarter && <td className="px-4 py-3 text-right text-gray-500">{fmt(periodScore(e, period))}</td>}
-                <td className="px-4 py-3">
-                  {(() => {
-                    const g = periodGrade(e, period);
-                    return g ? <GradeBadge grade={g} short /> : <span className="text-gray-300">—</span>;
-                  })()}
-                </td>
+                {period !== 'Year' && (
+                  <td className="px-4 py-3">
+                    {(() => {
+                      const g = periodGrade(e, period);
+                      return g ? <GradeBadge grade={g} short /> : <span className="text-gray-300">—</span>;
+                    })()}
+                  </td>
+                )}
+                <td className="px-4 py-3"><GradeBadge grade={e.grade} short /></td>
               </tr>
             ))}
           </tbody>
