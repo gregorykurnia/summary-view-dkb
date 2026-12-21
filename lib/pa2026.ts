@@ -1,8 +1,10 @@
 import path from 'path';
 import fs from 'fs';
 
-export type Grade = 'S' | 'A' | 'B' | 'C' | 'D' | 'Partial' | 'Resigned';
-export type ScoredGrade = 'S' | 'A' | 'B' | 'C' | 'D';
+import { scoreGrade, type Grade, type ScoredGrade } from './grades';
+
+export { scoreGrade };
+export type { Grade, ScoredGrade } from './grades';
 
 /**
  * Support staff's company KPIs for S2 (Sales, CM Selling). The client asked to leave them
@@ -45,14 +47,6 @@ export interface Employee {
   s1Grade: ScoredGrade | null;
   s2Grade: ScoredGrade | null;
   grade: Grade;
-}
-
-export function scoreGrade(score: number): ScoredGrade {
-  if (score >= 5) return 'S';
-  if (score >= 4) return 'A';
-  if (score >= 3) return 'B';
-  if (score >= 2) return 'C';
-  return 'D';
 }
 
 /** RFC 4180 CSV: quoted fields may hold commas, quotes and line breaks. */

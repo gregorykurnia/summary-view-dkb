@@ -2,9 +2,10 @@
 
 import { useState, useMemo } from 'react';
 import GradeBadge, { gradeColor } from './GradeBadge';
-import type { Employee, Grade } from '@/lib/pa2026';
+import { scoreGrade, type Grade } from '@/lib/grades';
+import type { Employee } from '@/lib/pa2026';
 
-type SortKey = 'name' | 'division' | 'team' | 'function' | 's1' | 's2' | 'year' | 'grade';
+type SortKey = 'name' | 'division' | 'team' | 'function' | 's1' | 's2' | 'year' | 'grade' | 'period';
 
 const PAGE_SIZE = 20;
 const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Partial', 'Resigned'];
@@ -12,11 +13,34 @@ const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, Partia
 const fmt = (n: number | null) => (n !== null ? n.toFixed(2) : '—');
 const FUNCTIONS = ['All', 'Core', 'Support'] as const;
 
+/** Which score the Grade filter and Grade column use. Q1–Q3 are Core quarter KPI scores. */
+const PERIODS = ['Year', 'S1', 'S2', 'Q1', 'Q2', 'Q3'] as const;
+type Period = (typeof PERIODS)[number];
+const PERIOD_LABEL: Record<Period, string> = {
+  Year: 'Year 2026', S1: 'S1', S2: 'S2', Q1: 'Q1 (Core)', Q2: 'Q2 (Core)', Q3: 'Q3 (Core)',
+};
+const QUARTER_KEY = { Q1: 'q1', Q2: 'q2', Q3: 'q3' } as const;
+
+function periodScore(e: Employee, period: Period): number | null {
+  if (period === 'Year') return e.year;
+  if (period === 'S1') return e.s1;
+  if (period === 'S2') return e.s2;
+  return e[QUARTER_KEY[period]];
+}
+
+/** The year keeps Partial/Resigned; a single period has a grade only when it has a score. */
+function periodGrade(e: Employee, period: Period): Grade | null {
+  if (period === 'Year') return e.grade;
+  const score = periodScore(e, period);
+  return score !== null ? scoreGrade(score) : null;
+}
+
 export default function EmployeeTable({ employees }: { employees: Employee[] }) {
   const [search, setSearch] = useState('');
   const [divFilter, setDivFilter] = useState('All');
   const [gradeFilter, setGradeFilter] = useState<Grade | 'All'>('All');
   const [functionFilter, setFunctionFilter] = useState<(typeof FUNCTIONS)[number]>('All');
+  const [period, setPeriod] = useState<Period>('Year');
   const [sortKey, setSortKey] = useState<SortKey>('year');
   const [sortAsc, setSortAsc] = useState(false);
   const [page, setPage] = useState(1);
@@ -27,7 +51,7 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
     let list = employees;
     if (search) list = list.filter(e => e.name.toLowerCase().includes(search.toLowerCase()));
     if (divFilter !== 'All') list = list.filter(e => e.division === divFilter);
-    if (gradeFilter !== 'All') list = list.filter(e => e.grade === gradeFilter);
+    if (gradeFilter !== 'All') list = list.filter(e => periodGrade(e, period) === gradeFilter);
     if (functionFilter !== 'All') list = list.filter(e => (e.isCore ? 'Core' : 'Support') === functionFilter);
 
     list = [...list].sort((a, b) => {
@@ -37,7 +61,11 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
       else if (sortKey === 'team') { av = a.team; bv = b.team; }
       else if (sortKey === 's1') { av = a.s1 ?? -99; bv = b.s1 ?? -99; }
       else if (sortKey === 's2') { av = a.s2 ?? -99; bv = b.s2 ?? -99; }
-      else if (sortKey === 'grade') { av = GRADE_RANK[a.grade]; bv = GRADE_RANK[b.grade]; }
+      else if (sortKey === 'grade') {
+        const ag = periodGrade(a, period), bg = periodGrade(b, period);
+        av = ag ? GRADE_RANK[ag] : -99; bv = bg ? GRADE_RANK[bg] : -99;
+      }
+      else if (sortKey === 'period') { av = periodScore(a, period) ?? -99; bv = periodScore(b, period) ?? -99; }
       else if (sortKey === 'function') { av = a.isCore ? 1 : 0; bv = b.isCore ? 1 : 0; }
       else { av = a.year ?? -99; bv = b.year ?? -99; }
       if (av < bv) return sortAsc ? -1 : 1;
@@ -45,7 +73,17 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
       return 0;
     });
     return list;
-  }, [employees, search, divFilter, gradeFilter, functionFilter, sortKey, sortAsc]);
+  }, [employees, search, divFilter, gradeFilter, functionFilter, period, sortKey, sortAsc]);
+
+  const isQuarter = period === 'Q1' || period === 'Q2' || period === 'Q3';
+  const gradeOptions = period === 'Year' ? GRADES : GRADES.filter(g => g !== 'Partial' && g !== 'Resigned');
+
+  function changePeriod(p: Period) {
+    setPeriod(p);
+    if (p !== 'Year' && (gradeFilter === 'Partial' || gradeFilter === 'Resigned')) setGradeFilter('All');
+    if (sortKey === 'period' && !(p === 'Q1' || p === 'Q2' || p === 'Q3')) setSortKey('grade');
+    setPage(1);
+  }
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -79,11 +117,19 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
           {divisions.map(d => <option key={d} value={d}>{d === 'All' ? 'All Divisions' : d}</option>)}
         </select>
         <select
+          aria-label="Grade period"
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-48 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
+          value={period}
+          onChange={e => changePeriod(e.target.value as Period)}
+        >
+          {PERIODS.map(p => <option key={p} value={p}>Grade by {PERIOD_LABEL[p]}</option>)}
+        </select>
+        <select
           className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-36 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
           value={gradeFilter}
           onChange={e => { setGradeFilter(e.target.value as Grade | 'All'); setPage(1); }}
         >
-          {GRADES.map(g => <option key={g} value={g}>{g === 'All' ? 'All Grades' : g === 'Partial' ? 'Partial Data' : g}</option>)}
+          {gradeOptions.map(g => <option key={g} value={g}>{g === 'All' ? 'All Grades' : g === 'Partial' ? 'Partial Data' : g}</option>)}
         </select>
         <select
           className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-36 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
@@ -125,8 +171,13 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
               <th className="px-4 py-3 text-right cursor-pointer hover:text-gray-600" onClick={() => toggleSort('year')}>
                 2026 <SortIcon k="year" />
               </th>
+              {isQuarter && (
+                <th className="px-4 py-3 text-right cursor-pointer hover:text-gray-600" onClick={() => toggleSort('period')}>
+                  {period} <SortIcon k="period" />
+                </th>
+              )}
               <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('grade')}>
-                Grade 2026 <SortIcon k="grade" />
+                Grade {period === 'Year' ? '2026' : period} <SortIcon k="grade" />
               </th>
             </tr>
           </thead>
@@ -146,7 +197,13 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
                 <td className="px-4 py-3 text-right text-gray-500">{fmt(e.s1)}</td>
                 <td className="px-4 py-3 text-right text-gray-500">{fmt(e.s2)}</td>
                 <td className="px-4 py-3 text-right font-bold" style={{ color: gradeColor(e.grade) }}>{fmt(e.year)}</td>
-                <td className="px-4 py-3"><GradeBadge grade={e.grade} short /></td>
+                {isQuarter && <td className="px-4 py-3 text-right text-gray-500">{fmt(periodScore(e, period))}</td>}
+                <td className="px-4 py-3">
+                  {(() => {
+                    const g = periodGrade(e, period);
+                    return g ? <GradeBadge grade={g} short /> : <span className="text-gray-300">—</span>;
+                  })()}
+                </td>
               </tr>
             ))}
           </tbody>
