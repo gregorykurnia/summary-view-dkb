@@ -33,6 +33,10 @@ export const SUPPORT_SUBGROUPS: Record<string, SubGroup[]> = {
     { label: 'Material Management', match: sameTeam('Material Management') },
     { label: 'Sample Room', match: sameTeam('Sample Room') },
   ],
+  'Finance, Accounting & Tax': [
+    { label: 'Finance staff', match: team => !sameTeam('Inventory Control')(team) },
+    { label: 'Inventory Control', match: sameTeam('Inventory Control') },
+  ],
 };
 
 const emptyCounts = (): Counts => ({ S: 0, A: 0, B: 0, C: 0, D: 0, Partial: 0, Resigned: 0 });
