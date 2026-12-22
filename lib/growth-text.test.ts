@@ -60,6 +60,16 @@ test('each note shows only where it applies', () => {
   assert.deepEqual([count('all', 's1'), count('core', 's1'), count('support', 's1')], [1, 1, 1]);
 });
 
+test('the table note identifies the comparison even after the controls scroll out of view', () => {
+  for (const period of ['year', 's1', 's2'] as const) {
+    for (const group of ['all', 'core', 'support'] as const) {
+      const when = { year: 'full-year', s1: 'S1', s2: 'S2' }[period];
+      const who = { all: 'Core and Support', core: 'Core', support: 'Support' }[group];
+      assert.ok(growthNotes(group, period, true).at(-1)?.includes(`${when} grades for ${who}.`));
+    }
+  }
+});
+
 test('a year with nobody scored is said, never written as 0%', () => {
   const none: YearSide = { bucket: bucket([]), average: null };
   const some: YearSide = { bucket: bucket([3, 2]), average: 2.5 };

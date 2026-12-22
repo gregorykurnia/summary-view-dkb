@@ -68,6 +68,8 @@ export function growthNotes(group: Group, period: GrowthPeriod, kpiPending: bool
   }
   if (period === 'year') notes.push('2025 includes people who have since left. In 2026, people who resigned have no full-year score.');
   if (period !== 's1' && group !== 'support') notes.push('Core’s S2 uses Q3 and Q4 results in 2025, but only Q3 in 2026.');
-  notes.push('Each year counts the people scored in it, so this shows a change in the spread of grades, not the same people improving.');
+  const when = period === 'year' ? 'full-year' : period.toUpperCase();
+  const who = { all: 'Core and Support', core: 'Core', support: 'Support' }[group];
+  notes.push(`This table shows ${when} grades for ${who}. The people scored can differ by year, so a shift in grades doesn’t measure individual progress.`);
   return notes;
 }

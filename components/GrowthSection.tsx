@@ -215,7 +215,7 @@ function GrowthTable({ rows }: { rows: GradeGrowth[] }) {
   const count = (n: number | null) => n ?? '—';
   // A phone has no room for the % column, so there the % sits under the change in people.
   return (
-    <table className="mt-6 w-full text-xs tabular-nums max-[359px]:text-[10px] sm:text-sm [&_td]:py-2.5 [&_td]:text-right [&_th]:font-semibold">
+    <table className="mt-6 w-full text-xs tabular-nums max-[380px]:-mx-2 max-[380px]:w-[calc(100%+1rem)] max-[359px]:text-[10px] sm:text-sm [&_td]:py-2.5 [&_td]:text-right [&_th]:font-semibold">
       <caption className="sr-only">People and share per grade in 2025 and 2026, and the change</caption>
       <thead className="text-gray-600 sm:text-xs">
         <tr>
@@ -223,7 +223,7 @@ function GrowthTable({ rows }: { rows: GradeGrowth[] }) {
           <GroupHeading phoneSpan={3} span={4}>People</GroupHeading>
           <GroupHeading phoneSpan={3} span={3}>Share of people</GroupHeading>
         </tr>
-        <tr className="border-b border-gray-300 [&_th]:pb-2 [&_th]:pt-1.5 [&_th]:text-right sm:[&_th]:w-[11%]">
+        <tr className="border-b border-gray-300 [&_th]:pb-2 [&_th]:pt-1.5 [&_th]:text-right max-sm:[&_th+th]:pl-1 sm:[&_th]:w-[11%]">
           <th scope="col" className="!w-auto !text-left">Grade</th>
           <th scope="col">2025</th>
           <th scope="col">2026</th>
@@ -249,8 +249,8 @@ function GrowthTable({ rows }: { rows: GradeGrowth[] }) {
             </td>
             <td className="hidden sm:table-cell">{formatChangePct(r.changePct)}</td>
             <td className="pl-2">{formatShare(r.fromShare)}</td>
-            <td className="font-semibold text-gray-900">{formatShare(r.toShare)}</td>
-            <td>{formatChange(r.points, 1)}</td>
+            <td className="font-semibold text-gray-900 max-sm:pl-2">{formatShare(r.toShare)}</td>
+            <td className="max-sm:pl-1.5">{formatChange(r.points, 1)}</td>
           </tr>
         ))}
       </tbody>
