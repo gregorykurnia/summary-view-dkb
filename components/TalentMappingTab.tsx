@@ -148,7 +148,7 @@ function TalentMapping({ rows }: { rows: TalentRow[] }) {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap items-end gap-3 sm:gap-4">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap items-start gap-3 sm:gap-4">
         <Segmented label="Semester" value={semester} options={['S1', 'S2'] as const} onChange={s => changeScope(s, fn)} />
         <Segmented label="Function" value={fn} options={['All', 'Core', 'Supporting'] as const} onChange={f => changeScope(semester, f)} />
         <label className="flex flex-col gap-1 min-w-[min(100%,22rem)] flex-1 lg:flex-none">
@@ -156,7 +156,7 @@ function TalentMapping({ rows }: { rows: TalentRow[] }) {
           <select
             value={division}
             onChange={e => setDivision(e.target.value)}
-            className="rounded-lg border border-gray-200 bg-white px-2 py-2 text-xs leading-5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm lg:px-3"
+            className="min-h-9 rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs leading-5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm lg:px-3"
           >
             <option value="All">All divisions</option>
             {divisions.map(d => <option key={d} value={d}>{d}</option>)}
@@ -237,12 +237,17 @@ function TalentMapping({ rows }: { rows: TalentRow[] }) {
           <button
             onClick={() => toggle('Not mapped')}
             aria-pressed={selected === 'Not mapped'}
-            className={`mt-3 sm:mt-5 w-full text-left rounded-lg border px-4 py-3 text-sm transition-colors ${
-              selected === 'Not mapped' ? 'border-gray-400 bg-gray-50' : 'border-dashed border-gray-200 hover:bg-gray-50'
+            className={`mt-3 sm:mt-5 flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-3 text-left text-sm text-blue-700 transition-colors hover:bg-blue-100 sm:px-4 ${
+              selected === 'Not mapped' ? 'border-blue-500 bg-blue-100' : 'border-blue-200 bg-blue-50'
             }`}
           >
-            <span className="font-semibold text-gray-900">{counts.notMapped}</span>
-            <span className="text-gray-500"> not mapped: no Skill/Will rating in {semester}</span>
+            <span>
+              <span className="font-semibold">{counts.notMapped} not mapped</span>
+              <span className="text-gray-600"> · No Skill/Will rating in {semester}</span>
+            </span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" className={`h-5 w-5 shrink-0 ${selected === 'Not mapped' ? 'rotate-180' : ''}`}>
+              <path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
         )}
       </section>

@@ -1,5 +1,6 @@
 # Looks the design approves on purpose; the fresh-eyes checker is told not to report them
-- Tab row at 390 and 768 px: it scrolls sideways, so the last visible tab is cut at the right edge.
+- Tab row at 390 and 768 px: it scrolls sideways, so an inactive tab may be cut at either edge.
+- Talent Mapping: when the list is scrolled, earlier rows pass underneath the sticky header. The last row stays fully visible.
 - Header logo: the small line under DEUS is part of the supplied brand image. Its alt text gives the full name.
 - Employee List table at 390 and 768 px: it scrolls sideways inside its card, so columns are cut at the card's edge.
 - Score Analysis, "Needs Attention": long lists scroll inside the card. Row numbers show the position, and the last row is fully visible at the end.

@@ -68,7 +68,8 @@ export default function Dashboard() {
       {/* Dashboard */}
       <div className="min-h-screen bg-[#F8FAFC]">
         {/* Header */}
-        <header className="bg-white border-b border-gray-100 sticky top-0 z-10 shadow-sm">
+        {/* Cover the hairline above a sticky header at fractional scroll positions. */}
+        <header className="bg-white border-b border-gray-100 sticky top-0 z-10 shadow-sm before:absolute before:inset-x-0 before:-top-px before:h-px before:bg-white">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
@@ -89,8 +90,8 @@ export default function Dashboard() {
               </div>
             </div>
             {/* Tabs */}
-            <div className="mt-3 -mb-4 -mx-4 sm:-mx-6 overflow-x-auto no-scrollbar">
-              <nav className="flex gap-0 px-4 sm:px-6 w-max sm:w-auto" onBlur={showActiveTab}>
+            <div className="mt-3 -mb-4 -mx-4 sm:-mx-6 overflow-x-auto scroll-px-4 sm:scroll-px-6 no-scrollbar">
+              <nav className="flex gap-0 px-4 sm:px-6 w-max min-w-full" onBlur={showActiveTab}>
                 {TABS.map(tab => (
                   <button
                     key={tab}
