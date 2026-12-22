@@ -159,7 +159,7 @@ export default function TalentMappingTab() {
           <div className="flex flex-col items-center w-4 shrink-0">
             {['High', 'Low'].map(l => (
               <div key={l} className="flex-1 flex items-center justify-center">
-                <span className="text-[11px] text-gray-400 [writing-mode:vertical-rl] rotate-180">{l}</span>
+                <span className="text-[11px] text-gray-600 [writing-mode:vertical-rl] rotate-180">{l}</span>
               </div>
             ))}
             <span className="h-10" />
@@ -194,7 +194,7 @@ export default function TalentMappingTab() {
               })}
             </div>
             {/* Skill axis */}
-            <div className="grid grid-cols-2 mt-2 text-[11px] text-gray-400 text-center">
+            <div className="grid grid-cols-2 mt-2 text-[11px] text-gray-600 text-center">
               <span>Low</span>
               <span>High</span>
             </div>

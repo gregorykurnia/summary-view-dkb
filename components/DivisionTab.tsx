@@ -116,7 +116,7 @@ function DivisionCard({ division, employees, subgroups }: { division: string; em
               <span className="w-2 h-2 rounded-full" style={{ background: gradeColor(g) }} />
               <span className="text-gray-600">{SCORED.includes(g) ? `Grade ${g}` : g === 'Partial' ? 'Partial Data' : g}</span>
             </div>
-            <span className="font-medium text-gray-800">{counts[g]} <span className="text-gray-400">({Math.round((counts[g] / total) * 100)}%)</span></span>
+            <span className="font-medium text-gray-800">{counts[g]} <span className="text-gray-500">({Math.round((counts[g] / total) * 100)}%)</span></span>
           </div>
         ))}
       </div>
