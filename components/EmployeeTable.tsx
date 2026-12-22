@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type SelectHTMLAttributes } from 'react';
+import { useEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type RefObject, type SelectHTMLAttributes } from 'react';
 import GradeBadge, { gradeColor } from './GradeBadge';
 import { formatScore, scoreGrade, type Grade } from '@/lib/grades';
 import type { Employee } from '@/lib/pa2026';
@@ -58,8 +58,43 @@ function FilterSelect({ className, ...props }: SelectHTMLAttributes<HTMLSelectEl
   );
 }
 
-function ScrollTable({ year, children }: { year: Year; children: ReactNode }) {
-  const container = useRef<HTMLDivElement>(null);
+/** Both arrows while unsorted, one bold arrow for the direction in use. */
+function SortIcon({ direction }: { direction?: 'ascending' | 'descending' }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 shrink-0 ${direction ? '' : 'text-gray-500'}`} fill="none" stroke="currentColor" strokeWidth={direction ? 2 : 1.4} strokeLinecap="round" strokeLinejoin="round">
+      {direction === 'ascending' ? <path d="M6 10.5v-9M2.5 5 6 1.5 9.5 5" />
+        : direction === 'descending' ? <path d="M6 1.5v9M2.5 7 6 10.5 9.5 7" />
+        : <path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3" />}
+    </svg>
+  );
+}
+
+/** A column header whose whole cell is the sort button. */
+function SortHeader({ label, direction, onSort, className = '', center = false }: {
+  label: string;
+  direction?: 'ascending' | 'descending';
+  onSort: () => void;
+  className?: string;
+  center?: boolean;
+}) {
+  return (
+    <th scope="col" aria-sort={direction} className={`p-0 ${direction ? 'text-blue-700' : 'hover:text-gray-900'} ${className}`}>
+      <button
+        type="button"
+        onClick={onSort}
+        className={`flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${center ? 'justify-center' : ''}`}
+      >
+        {label} <SortIcon direction={direction} />
+      </button>
+    </th>
+  );
+}
+
+function ScrollTable({ year, container, children }: {
+  year: Year;
+  container: RefObject<HTMLDivElement>;
+  children: ReactNode;
+}) {
   const [hint, setHint] = useState('');
 
   useEffect(() => {
@@ -78,7 +113,22 @@ function ScrollTable({ year, children }: { year: Year; children: ReactNode }) {
       el.removeEventListener('scroll', updateHint);
       observer.disconnect();
     };
-  }, []);
+  }, [container]);
+
+  /** Browsers leave a focused header under the pinned # and Name, or cut at the edge, so bring all of it into view. */
+  function revealHeader(event: FocusEvent<HTMLDivElement>) {
+    const cell = event.target.closest('th');
+    // A mouse press must not move the header before the click lands.
+    if (!cell || !event.target.matches(':focus-visible')) return;
+    const el = event.currentTarget;
+    const name = (cell.parentElement as HTMLTableRowElement).cells[1];
+    if (cell === name) return;
+    const box = cell.getBoundingClientRect();
+    const hiddenLeft = name.getBoundingClientRect().right - box.left;
+    const hiddenRight = box.right - (el.getBoundingClientRect().left + el.clientLeft + el.clientWidth);
+    if (hiddenLeft > 0) el.scrollLeft -= Math.ceil(hiddenLeft);
+    else if (hiddenRight > 0) el.scrollLeft += Math.ceil(hiddenRight);
+  }
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
@@ -88,6 +138,7 @@ function ScrollTable({ year, children }: { year: Year; children: ReactNode }) {
         role="region"
         aria-label={`Employee scores for ${year}`}
         tabIndex={0}
+        onFocus={revealHeader}
         className="max-h-[max(16rem,calc(100dvh-17rem))] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
       >
         {children}
@@ -106,6 +157,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
   const [sortKey, setSortKey] = useState<SortKey>('year');
   const [sortAsc, setSortAsc] = useState(false);
   const [page, setPage] = useState(1);
+  const scroller = useRef<HTMLDivElement>(null);
 
   const divisions = useMemo(() => ['All', ...Array.from(new Set(employees.map(e => e.division))).sort()], [employees]);
 
@@ -140,7 +192,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
         av = ag ? GRADE_RANK[ag] : -99; bv = bg ? GRADE_RANK[bg] : -99;
       }
       else if (sortKey === 'period') { av = periodScore(a, period) ?? -99; bv = periodScore(b, period) ?? -99; }
-      else if (sortKey === 'function') { av = a.isCore ? 1 : 0; bv = b.isCore ? 1 : 0; }
+      else if (sortKey === 'function') { av = a.isCore ? 'Core' : 'Support'; bv = b.isCore ? 'Core' : 'Support'; }
       else { av = a.year ?? -99; bv = b.year ?? -99; }
       if (av < bv) return sortAsc ? -1 : 1;
       if (av > bv) return sortAsc ? 1 : -1;
@@ -196,12 +248,19 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
     if (sortKey === key) setSortAsc(a => !a);
     else { setSortKey(key); setSortAsc(true); }
     setPage(1);
+    // Start from the first row, but keep the sorted column in view.
+    if (scroller.current) scroller.current.scrollTop = 0;
   }
 
-  function SortIcon({ k }: { k: SortKey }) {
-    if (sortKey !== k) return <span className="ml-1 text-gray-300">↕</span>;
-    return <span className="ml-1 font-bold text-blue-700">{sortAsc ? '↑' : '↓'}</span>;
+  function changePage(next: number) {
+    setPage(next);
+    scroller.current?.scrollTo(0, 0);
   }
+
+  const sortProps = (key: SortKey) => ({
+    direction: sortKey === key ? (sortAsc ? 'ascending' as const : 'descending' as const) : undefined,
+    onSort: () => toggleSort(key),
+  });
 
   // Keep the selected score and its badge beside the name, even on a phone.
   const scores: { key: SortKey; label: string; cell: (e: Employee) => ReactNode }[] = [];
@@ -291,7 +350,12 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
 
       {filtered.length > 0 && <>
       {/* Table */}
-      <ScrollTable key={JSON.stringify([year, period, page, search, divFilter, gradeFilter, functionFilter, sortKey, sortAsc])} year={year}>
+      {/* Page and sort stay out of the key: a new table would drop keyboard focus from the header just used. */}
+      <ScrollTable
+        key={JSON.stringify([year, period, search, divFilter, gradeFilter, functionFilter])}
+        year={year}
+        container={scroller}
+      >
         <table
           className="w-full text-sm text-gray-700 tabular-nums table-fixed border-separate border-spacing-0 max-md:w-[calc(100%+var(--phone-extra))] md:max-xl:w-[calc(100%+var(--tablet-extra))]"
           style={{
@@ -309,25 +373,14 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
           </colgroup>
           <thead className="sticky top-0 z-[2] bg-slate-50 shadow-[0_1px_0_#e2e8f0]">
             <tr className="bg-slate-50 text-xs text-gray-600 uppercase tracking-wide whitespace-nowrap">
-              <th className="sticky left-0 bg-slate-50 px-2 py-3 text-left">#</th>
-              <th className="sticky left-10 bg-slate-50 px-2 py-3 text-left cursor-pointer hover:text-gray-900 max-xl:border-r" onClick={() => toggleSort('name')}>
-                Name <SortIcon k="name" />
-              </th>
-              {scores.map(col => (
-                <th key={col.key} aria-sort={sortKey === col.key ? (sortAsc ? 'ascending' : 'descending') : undefined} className="px-2 py-3 text-center cursor-pointer hover:text-gray-900 aria-[sort]:text-blue-700" onClick={() => toggleSort(col.key)}>
-                  {col.label} <SortIcon k={col.key} />
-                </th>
-              ))}
-              <th className="px-2 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('division')}>
-                Division <SortIcon k="division" />
-              </th>
-              <th className="px-2 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('team')}>
-                Team <SortIcon k="team" />
-              </th>
-              <th className="px-2 py-3 text-left">Position</th>
-              <th className="px-2 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('function')}>
-                Function <SortIcon k="function" />
-              </th>
+              <th scope="col" className="sticky left-0 bg-slate-50 px-2 py-3 text-left">#</th>
+              <SortHeader label="Name" {...sortProps('name')} className="sticky left-10 bg-slate-50 max-xl:border-r" />
+              {scores.map(col => <SortHeader key={col.key} label={col.label} {...sortProps(col.key)} center />)}
+              <SortHeader label="Division" {...sortProps('division')} />
+              <SortHeader label="Team" {...sortProps('team')} />
+              <th scope="col" className="px-2 py-3 text-left">Position</th>
+              {/* On a wide screen this header sits in the card's rounded corner, so its focus ring follows it. */}
+              <SortHeader label="Function" {...sortProps('function')} className="xl:[&>button]:rounded-tr-[11px]" />
             </tr>
           </thead>
           <tbody className="[&_td]:border-b [&_td]:border-gray-100 [&_td]:[overflow-wrap:anywhere]">
@@ -357,12 +410,12 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
         <span>Page {page} of {totalPages}</span>
         <div className="flex gap-2">
           <button
-            onClick={() => setPage(p => Math.max(1, p - 1))}
+            onClick={() => changePage(Math.max(1, page - 1))}
             disabled={page === 1}
             className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500"
           >Prev</button>
           <button
-            onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+            onClick={() => changePage(Math.min(totalPages, page + 1))}
             disabled={page === totalPages}
             className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500"
           >Next</button>
