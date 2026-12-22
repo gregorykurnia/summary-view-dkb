@@ -98,7 +98,8 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
 
   const article = period.startsWith('S') ? 'an' : 'a';
   const counter =
-    period === 'Year' || people.length === 0 ? `${filtered.length} of ${employees.length} employees`
+    people.length === 0 ? '0 employees'
+    : period === 'Year' ? `${filtered.length} of ${employees.length} employees`
     : gradeFilter === 'All' ? `${filtered.length} with ${article} ${period} score, of ${people.length}`
     : `${filtered.length} with grade ${gradeFilter} in ${period}, of ${scored.length} scored`;
   const emptyText =
@@ -175,7 +176,7 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
         <table className="w-full text-sm text-gray-700">
           <thead>
-            <tr className="border-b border-gray-100 text-xs text-gray-400 uppercase tracking-wide">
+            <tr className="border-b border-gray-100 text-xs text-gray-400 uppercase tracking-wide whitespace-nowrap">
               <th className="px-4 py-3 text-left w-8">#</th>
               <th className="px-4 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('name')}>
                 Name <SortIcon k="name" />
@@ -220,8 +221,8 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
                 <td className="px-4 py-3 text-gray-400">{(page - 1) * PAGE_SIZE + i + 1}</td>
                 <td className="px-4 py-3 font-medium text-gray-800">{e.name}</td>
                 <td className="px-4 py-3 text-gray-500">{e.division}</td>
-                <td className="px-4 py-3 text-gray-500 max-w-[180px] truncate">{e.team}</td>
-                <td className="px-4 py-3 text-gray-500 max-w-[200px] truncate">{e.position}</td>
+                <td className="px-4 py-3 text-gray-500 max-w-[180px]">{e.team}</td>
+                <td className="px-4 py-3 text-gray-500 max-w-[200px]">{e.position}</td>
                 <td className="px-4 py-3">
                   <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${e.isCore ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'}`}>
                     {e.isCore ? 'Core' : 'Support'}
