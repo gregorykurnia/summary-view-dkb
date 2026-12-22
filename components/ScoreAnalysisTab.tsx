@@ -4,15 +4,18 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
 } from 'recharts';
 import GradeBadge, { gradeColor } from './GradeBadge';
-import { formatScore } from '@/lib/grades';
+import { formatScore, scoreGrade } from '@/lib/grades';
 import type { Employee } from '@/lib/pa2026';
+import type { Year } from '@/lib/years';
 
-type EmployeeWithGrade = Employee;
-
-export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWithGrade[] }) {
+export default function ScoreAnalysisTab({ employees, year }: { employees: Employee[]; year: Year }) {
   const withScore = employees
     .filter(e => e.year !== null)
     .map(e => ({ ...e, finalScore: e.year as number }));
+
+  if (!withScore.length) {
+    return <p className="rounded-xl bg-white p-6 text-sm text-gray-600">No full-year scores for {year}.</p>;
+  }
 
   const sorted = [...withScore].sort((a, b) => b.finalScore - a.finalScore);
   const topPerformers = sorted.filter(e => e.grade === 'A');
@@ -26,7 +29,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
   }
   const divAvgData = Object.entries(divMap)
     .map(([div, scores]) => ({
-      div: div.replace(' Division', '').replace(' & ', ' & '),
+      div: div.replace(' Division', ''),
       avg: scores.reduce((a, b) => a + b, 0) / scores.length,
       count: scores.length,
     }))
@@ -40,49 +43,48 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
     : scores[Math.floor(scores.length / 2)];
   const stdDev = Math.sqrt(scores.reduce((sum, s) => sum + (s - mean) ** 2, 0) / scores.length);
 
-  const ScoreTable = ({ title, list }: { title: string; list: typeof topPerformers }) => {
+  const ScoreTable = ({ grade, list }: { grade: 'A' | 'D'; list: typeof topPerformers }) => {
+    const title = grade === 'A' ? 'Top Performers (Grade A)' : 'Needs Attention (Grade D)';
     const scrollable = list.length > 10;
+    if (!list.length) {
+      return (
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6">
+          <h2 className="text-base font-semibold text-gray-700">{title}</h2>
+          <p className="mt-1 text-sm text-gray-600">No one earned a full-year {grade} in {year}.</p>
+        </div>
+      );
+    }
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <div className="flex items-baseline justify-between mb-4">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 items-baseline justify-between mb-4">
           <h2 className="text-base font-semibold text-gray-700">{title}</h2>
           {scrollable && (
-            <span className="text-xs text-gray-400">{list.length} total · scroll for more ↓</span>
+            <span className="text-xs text-gray-500">{list.length} total</span>
           )}
         </div>
-        <div className="relative">
-          <div className={scrollable ? 'max-h-[440px] overflow-y-auto' : undefined}>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-xs text-gray-400 uppercase border-b border-gray-100 sticky top-0 bg-white">
-                  <th className="py-2 text-left">Name</th>
-                  <th className="py-2 text-left">Division</th>
-                  <th className="py-2 text-right">Score</th>
-                  <th className="py-2 text-left pl-3">Grade</th>
+        <div className={scrollable ? 'max-h-[440px] overflow-y-auto' : undefined}>
+          <table className="w-full text-sm tabular-nums">
+            <thead>
+              <tr className={`text-xs text-gray-500 uppercase border-b border-gray-100 bg-white ${scrollable ? 'sticky top-0' : ''}`}>
+                <th className="py-2 text-left">Name</th>
+                <th className="py-2 text-left">Division</th>
+                <th className="py-2 text-right">Score</th>
+                <th className="py-2 text-left pl-3">Grade</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-50">
+              {list.map(e => (
+                <tr key={e.id} className="hover:bg-gray-50">
+                  <td className="py-2.5 pr-2 font-medium text-gray-800 [overflow-wrap:anywhere]">{e.name}</td>
+                  <td className="py-2.5 pr-2 text-gray-500 text-xs [overflow-wrap:anywhere]">{e.division}</td>
+                  <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
+                    {formatScore(e.finalScore)}
+                  </td>
+                  <td className="py-2.5 pl-3"><GradeBadge grade={e.grade} short /></td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-50">
-                {list.map(e => (
-                  <tr key={e.id} className="hover:bg-gray-50">
-                    <td className="py-2.5 font-medium text-gray-800">{e.name}</td>
-                    <td className="py-2.5 text-gray-500 text-xs">{e.division}</td>
-                    <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
-                      {formatScore(e.finalScore)}
-                    </td>
-                    <td className="py-2.5 pl-3"><GradeBadge grade={e.grade} short /></td>
-                  </tr>
-                ))}
-                {list.length === 0 && (
-                  <tr>
-                    <td colSpan={4} className="py-6 text-center text-gray-400">No employees in this group</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-          {scrollable && (
-            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent rounded-b-xl" />
-          )}
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     );
@@ -91,26 +93,26 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
   return (
     <div className="space-y-6">
       {/* Score stats summary */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {[
-          { label: 'Average Score 2026', value: formatScore(mean) },
-          { label: 'Median Score 2026', value: formatScore(median) },
+          { label: `Average Score ${year}`, value: formatScore(mean) },
+          { label: `Median Score ${year}`, value: formatScore(median) },
         ].map(stat => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 text-center">
+          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-100 px-1 py-4 sm:p-5 text-center">
             <div className="text-2xl font-bold text-gray-800">{stat.value}</div>
-            <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
+            <div className="text-xs text-gray-600 mt-1 text-balance">{stat.label}</div>
           </div>
         ))}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 text-center relative">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 px-1 py-4 sm:p-5 text-center relative">
           <div className="text-2xl font-bold text-gray-800">{stdDev.toFixed(2)}</div>
-          <div className="text-xs text-gray-400 mt-1 flex items-center justify-center gap-1">
-            Std Deviation
+          <div className="text-xs text-gray-600 mt-1">
+            Std Deviation{'\u00a0'}
             <span
               className="relative group inline-flex shrink-0 items-center justify-center w-3.5 h-3.5 rounded-full bg-gray-200 text-gray-500 text-[9px] font-bold cursor-help"
               tabIndex={0}
             >
               i
-              <span className="pointer-events-none absolute bottom-full right-0 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left normal-case font-normal">
+              <span className="pointer-events-none absolute bottom-full right-0 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left whitespace-normal normal-case font-normal">
                 Standar deviasi mengukur seberapa tersebar skor akhir tahun dari rata-rata. Nilai yang lebih rendah berarti skor mengumpul dekat rata-rata; nilai yang lebih tinggi berarti variasi antar karyawan lebih besar.
               </span>
             </span>
@@ -119,20 +121,22 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
       </div>
 
       {/* Average score by division */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6">
         <h2 className="text-base font-semibold text-gray-700 mb-1">Average Score by Division</h2>
-        <p className="text-xs text-gray-400 mb-4">Full-year 2026 score (average of the semesters a person was scored in)</p>
-        <ResponsiveContainer width="100%" height={divAvgData.length * 40 + 20}>
-          <BarChart data={divAvgData} layout="vertical" margin={{ top: 4, right: 64, left: 8, bottom: 0 }}>
+        <p className="text-xs text-gray-500 mb-4">
+          {year === 2025 ? 'Full-year 2025 scores, as recorded' : 'Full-year 2026 score (average of the semesters a person was scored in)'}
+        </p>
+        <ResponsiveContainer width="100%" height={divAvgData.length * 36 + 20}>
+          <BarChart data={divAvgData} layout="vertical" margin={{ top: 4, right: 36, left: 12, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
             <XAxis type="number" domain={[0, 5]} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
-            <YAxis type="category" dataKey="div" width={150} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#374151' }} />
+            <YAxis type="category" dataKey="div" width={144} interval={0} axisLine={false} tickLine={false} tick={{ style: { fontSize: 11 }, fill: '#374151' }} />
             <Tooltip formatter={(v) => (typeof v === 'number' ? formatScore(v) : v)} />
-            <Bar dataKey="avg" radius={[0, 6, 6, 0]}>
+            <Bar dataKey="avg" radius={[0, 6, 6, 0]} maxBarSize={26}>
               {divAvgData.map(entry => (
                 <Cell
                   key={entry.div}
-                  fill={entry.avg >= 5 ? '#8B5CF6' : entry.avg >= 4 ? '#22C55E' : entry.avg >= 3 ? '#3B82F6' : entry.avg >= 2 ? '#F59E0B' : '#EF4444'}
+                  fill={gradeColor(scoreGrade(entry.avg))}
                 />
               ))}
               <LabelList dataKey="avg" position="right" formatter={(v: unknown) => typeof v === 'number' ? formatScore(v) : String(v)} style={{ fontSize: 11, fontWeight: 600, fill: '#374151' }} />
@@ -141,9 +145,9 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
         </ResponsiveContainer>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6">
-        <ScoreTable title="Top Performers (Grade A)" list={topPerformers} />
-        <ScoreTable title="Needs Attention (Grade D)" list={needsAttention} />
+      <div className={`grid gap-6 ${topPerformers.length && needsAttention.length ? 'lg:grid-cols-2' : ''}`}>
+        <ScoreTable grade="A" list={topPerformers} />
+        <ScoreTable grade="D" list={needsAttention} />
       </div>
     </div>
   );

@@ -15,9 +15,6 @@ import { fetchYear, type Year } from '@/lib/years';
 const TABS = ['Summary', 'Division Breakdown', 'Employee List', 'Score Analysis', 'Performance by Period', 'Talent Mapping'] as const;
 type Tab = (typeof TABS)[number];
 
-/** The tabs that can show either year. The others always show 2026. */
-const YEAR_TABS: readonly Tab[] = ['Summary', 'Division Breakdown', 'Performance by Period'];
-
 /** 2025's scores were recorded with everyone still in; 2026 gives people who resigned no year score. */
 const LEAVERS_NOTE = 'Includes people who have since left.';
 const NOTES_2025: Partial<Record<Tab, string>> = { Summary: LEAVERS_NOTE, 'Division Breakdown': LEAVERS_NOTE };
@@ -44,7 +41,7 @@ export default function Dashboard() {
   const [results, setResults] = useState<Partial<Record<Year, Result>>>({});
   const requested = useRef(new Set<Year>());
 
-  const hasSwitch = YEAR_TABS.includes(activeTab);
+  const hasSwitch = activeTab !== 'Talent Mapping';
   const year = hasSwitch ? chosenYear : 2026;
   const result = results[year] ?? { status: 'loading' };
 
@@ -145,14 +142,16 @@ export default function Dashboard() {
               </button>
             </div>
           ) : (
-            // Keyed by year, so nothing chosen inside a tab carries over to the other year.
             <Fragment key={year}>
               {activeTab === 'Summary' && <SummaryTab employees={result.employees} year={year} />}
               {activeTab === 'Division Breakdown' && <DivisionTab employees={result.employees} year={year} />}
-              {activeTab === 'Employee List' && <EmployeeTable employees={result.employees} />}
-              {activeTab === 'Score Analysis' && <ScoreAnalysisTab employees={result.employees} />}
+              {activeTab === 'Score Analysis' && <ScoreAnalysisTab employees={result.employees} year={year} />}
               {activeTab === 'Performance by Period' && <PeriodTab employees={result.employees} year={year} />}
             </Fragment>
+          )}
+          {/* Keep list controls mounted while another year's results load or retry. */}
+          {activeTab === 'Employee List' && (
+            <EmployeeTable employees={result.status === 'ready' ? result.employees : undefined} year={year} />
           )}
         </main>
       </div>
