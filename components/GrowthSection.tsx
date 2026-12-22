@@ -24,8 +24,7 @@ export default function GrowthSection({ from, to, onRetry }: {
   to: YearResult | undefined;
   onRetry: (year: Year) => void;
 }) {
-  // S1 has no missing ratings; once S2's company KPIs are in, the full year is the better opening.
-  const [period, setPeriod] = useState<GrowthPeriod>(s2CompanyKpiPending ? 's1' : 'year');
+  const [period, setPeriod] = useState<GrowthPeriod>('year');
   const [group, setGroup] = useState<Group>('all');
 
   const failed: Year[] = [];

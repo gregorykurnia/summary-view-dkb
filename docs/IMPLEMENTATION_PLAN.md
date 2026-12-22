@@ -89,8 +89,8 @@ Nobody has an S in either year. Headcount: 352 in 2025 (157 Core, 195 Support), 
    grades, not proof that the same people improved. Applies always.
 
 ## Decisions already defaulted (the owner can change them; no row waits)
-- **D1. Growth opens on S1** while the S2 company KPIs are empty, because S1 has no missing ratings. It opens on Full year by
-  itself once those ratings are filled in. Both are always one click away.
+- **D1. Growth opens on Full year** (owner, 22 Dec 2026), marked provisional while the S2 company KPIs are empty. S1 and S2 are
+  one click away.
 - **D2. Card names stay exactly as they are today** (owner, 22 Dec 2026), in both years: the plain division name, plus the
   chosen team filter as now. No row renames a card.
 - **D3. 2025 people without a year score** (8) show as "Partial Data". The file's active or resigned status is as of 2026,
@@ -319,7 +319,7 @@ figures or labels, measured in the browser and checked in a screenshot. Verify b
 
 ## Owner steps (gate the release, not the build)
 - [x] *owner* Row 1.3: `data/pa-2025-employees.csv` goes to GitHub, and the repository stays public (owner, 22 Dec 2026).
-- [ ] *owner* Confirm D1.
+- [x] *owner* Confirm D1: changed from S1 to Full year.
 - [x] *owner* Release: `history-2025` went to `main` on 22 Dec 2026 (8b1b258).
-- [ ] *owner* On 18 January 2027, fill in both ratings in `lib/company-kpi.ts` and release again; the notes and the default
-  period then change by themselves.
+- [ ] *owner* On 18 January 2027, fill in both ratings in `lib/company-kpi.ts` and release again; the notes then
+  change by themselves.
