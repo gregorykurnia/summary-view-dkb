@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee List · DELAMIBRANDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;display=swap">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light;
+  --ink:#0E212F;            /* text: the navy of the DEUS logo */
+  --body:#26394A;
+  --ink-2:#384A5A;
+  --ink-3:#556575;
+  --page:#F2F6FA;
+  --line:#E1E7ED;
+  --hair:#EDF1F5;
+  --edge:#CCD7E2;           /* edges of controls and quiet boxes */
+  --blue:#0A4DCB;           /* where you are, what is selected */
+  --deep:#0B3AA6;
+  --wash:#E4EEFE;           /* the explanation in words */
+  --steel:#7A94B2;          /* plain counts */
+  /* grades: bar / letter / tint */
+  --s:#8967D7; --s-ink:#5C2EAF; --s-tint:#EEE9FF;
+  --a:#2BA376; --a-ink:#005F40; --a-tint:#D5F6E5;
+  --b:#4080E4; --b-ink:#1649AE; --b-tint:#DEECFF;
+  --c:#E79E32; --c-ink:#844B07; --c-tint:#FFECC8;
+  --d:#DC4849; --d-ink:#A51E24; --d-tint:#FFE3E3;
+  --lift:0 0 0 1px rgb(14 33 47/.055),0 1px 2px rgb(14 33 47/.05),0 6px 16px -10px rgb(14 33 47/.1);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--page);color:var(--ink);
+  font:400 15px/1.45 "Instrument Sans",system-ui,sans-serif;
+  word-spacing:.04em;font-variant-ligatures:no-common-ligatures;
+  text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,p,ol,ul,fieldset{margin:0;padding:0;border:0;min-width:0}
+ol,ul{list-style:none}
+b,strong{font-weight:650}
+button,input,select{margin:0;font:inherit;color:inherit;word-spacing:inherit}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- Header: the name scrolls away, the tabs stay ---------- */
+.top{position:sticky;top:-70px;z-index:10;background:#fff;box-shadow:0 1px 0 var(--line)}
+.who{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px;padding-top:8px}
+.brand{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:.004em}
+.brand-line{margin-top:2px;font-size:13px;font-stretch:90%;color:var(--ink-3)}
+.nowrap{white-space:nowrap}
+.dot{word-spacing:.16em}
+.logo{display:block;width:50px;height:50px;border-radius:9px}
+
+.tabs-box{position:relative;margin-inline:-16px}
+.tabs-box::before,.tabs-box::after{content:"";position:absolute;z-index:1;top:0;bottom:3px;width:16px;pointer-events:none}
+.tabs-box::before{left:0;background:linear-gradient(270deg,rgb(255 255 255/0),#fff)}
+.tabs-box::after{right:0;width:36px;background:linear-gradient(90deg,rgb(255 255 255/0),#fff)}
+.tabs{display:flex;gap:14px;padding-inline:10px 30px;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:16px 42px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  position:relative;flex:none;display:inline-flex;align-items:center;height:48px;padding:0 6px;border:0;background:none;
+  font-size:15px;font-weight:550;color:var(--ink-3);text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .15s;
+}
+.tab::after{content:"";position:absolute;inset:auto 6px 0;height:3px;border-radius:3px 3px 0 0;transition:background-color .15s}
+.tab:hover{color:var(--ink)}
+.tab:hover::after{background:var(--edge)}
+.tab[aria-current]{color:var(--blue);font-weight:650}
+.tab[aria-current]::after{background:var(--blue)}
+.tab:focus-visible{outline-offset:-4px;border-radius:10px}
+
+/* On a phone, open the strip with the current tab in view (the app does this in code). */
+@media (max-width:899.98px){
+  .tabs{scroll-snap-type:x mandatory}
+  .tab[aria-current]{animation:open-here 10ms}
+}
+@keyframes open-here{from,to{scroll-snap-align:end}}
+
+/* ---------- Year switch ---------- */
+.years{display:flex;align-items:center;gap:14px;margin:20px 0}
+.years-k{font-weight:550;color:var(--ink-2)}
+.switch{display:inline-flex;gap:2px;padding:4px;border-radius:13px;background:#E1E9F1}
+.switch label{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:96px;height:40px;border-radius:9px;
+  font-weight:600;color:var(--ink-2);cursor:pointer;transition:background-color .15s,color .15s;
+}
+.switch label:hover{background:rgb(255 255 255/.7);color:var(--ink)}
+.switch input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.switch svg{display:none;width:16px;height:16px;stroke-width:2.2}
+.switch :checked + svg{display:block}
+.switch label:has(:checked){background:var(--blue);color:#fff;box-shadow:0 1px 3px rgb(11 58 166/.35)}
+.switch label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- Grade chip: the letter always sits in its colour ---------- */
+.g{
+  display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;border-radius:8px;
+  font-size:15px;line-height:1;font-weight:700;font-stretch:100%;
+}
+.g-s{background:var(--s-tint);color:var(--s-ink)}
+.g-a{background:var(--a-tint);color:var(--a-ink)}
+.g-b{background:var(--b-tint);color:var(--b-ink)}
+.g-c{background:var(--c-tint);color:var(--c-ink)}
+.g-d{background:var(--d-tint);color:var(--d-ink)}
+
+@media (min-width:640px){
+  .wrap{padding-inline:24px}
+  .top{top:-82px}
+  .who{height:82px;padding-top:6px}
+  .brand{font-size:23px}
+  .brand-line{font-size:15px;font-stretch:100%}
+  .logo{width:56px;height:56px;border-radius:10px}
+  .tabs-box{margin-inline:-24px}
+  .tabs-box::before{width:24px}
+  .tabs{gap:20px;padding-inline:18px 34px}
+  .years{margin:24px 0}
+}
+@media (min-width:900px){
+  .tabs-box::before,.tabs-box::after{display:none}
+}
+
+/* ---------- Search, filters and count: tools, so no box around them ---------- */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
+.f{position:relative;min-width:0}
+.f-search,.f-div,.f-period,.count{grid-column:1/-1}
+.f input,.f select{
+  appearance:none;-webkit-appearance:none;display:block;width:100%;height:46px;padding:0 38px 0 14px;border:1px solid var(--edge);border-radius:11px;
+  background:#fff;font-size:16px;font-stretch:90%;color:var(--ink);text-overflow:ellipsis;cursor:pointer;
+  box-shadow:0 1px 2px rgb(14 33 47/.04);transition:border-color .15s,box-shadow .15s;
+}
+.f input{padding:0 12px 2px 42px;cursor:text}
+.f input::placeholder{color:var(--ink-3);opacity:1}
+.f input:hover,.f select:hover{border-color:#9DB0C3;box-shadow:0 2px 6px rgb(14 33 47/.08)}
+.f input:focus-visible,.f select:focus-visible{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:1px}
+.f svg{position:absolute;top:50%;right:13px;width:16px;height:16px;margin-top:-8px;stroke-width:1.7;color:var(--ink-3);pointer-events:none}
+.f-search svg{left:14px;right:auto;width:18px;height:18px;margin-top:-9px}
+.count{padding-top:2px;color:var(--ink-2)}
+.count b{color:var(--ink)}
+
+/* ---------- Table ---------- */
+.sheet{--head:51px;position:relative;margin-top:14px;border-radius:16px;background:#fff;box-shadow:var(--lift);overflow:hidden;overflow:clip}
+.hint{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;font-size:14px;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.hint svg{width:16px;height:16px;stroke-width:1.7}
+.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#B7C4D1 transparent;overscroll-behavior-x:contain}
+.scroll:focus-visible{outline-offset:-2px;border-radius:0 0 16px 16px}
+table{
+  width:1166px;border-collapse:separate;border-spacing:0;table-layout:fixed;
+  font-size:14.5px;line-height:18px;font-stretch:90%;font-variant-numeric:tabular-nums;color:var(--ink-2);
+}
+th,td{padding:0 10px;text-align:left;font-weight:400}
+thead th{height:52px;padding:0;background:#F7FAFC;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;font-weight:600;color:var(--ink-2)}
+thead th > span{display:flex;align-items:center;height:51px;padding:0 10px}
+.sort{display:flex;align-items:center;gap:4px;width:100%;height:51px;padding:0 10px;border:0;background:none;font-weight:600;text-align:inherit;cursor:pointer;transition:background-color .15s,color .15s}
+.sort svg{width:12px;height:12px;stroke-width:1.5;color:#74879A}
+.sort:hover{background:#EBF0F6;color:var(--ink)}
+.sort:hover svg{color:var(--ink)}
+.sort:focus-visible{outline-offset:-3px;border-radius:9px}
+.mid{text-align:center}
+.mid .sort{justify-content:center}
+tbody > tr > *{height:64px;border-bottom:1px solid var(--hair);background:#fff;transition:background-color .12s}
+tbody > tr:last-child > *{border-bottom:0}
+tbody > tr:hover > *{background:#F6F9FC}
+.no{color:var(--ink-3)}
+thead .no span,tbody .no{padding:0 0 0 14px}
+tbody th{padding:0 8px 0 10px;font-size:15px;font-weight:600;color:var(--ink)}
+
+/* the sorted column runs down the page in a pale blue band */
+thead .on{background:#E3EDFE;color:var(--blue)}
+thead .on .sort:hover{background:#D5E4FD;color:var(--deep)}
+thead .on svg,thead .on .sort:hover svg{color:inherit;stroke-width:2}
+tbody > tr > .on{background:#F3F7FF;font-size:16px;font-weight:700;color:var(--ink)}
+tbody > tr:hover > .on{background:#EAF1FE}
+
+.fn{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:13px;font-weight:550;white-space:nowrap}
+.fn-core{background:#DDE6EF;color:var(--ink)}
+.fn-support{box-shadow:inset 0 0 0 1px var(--edge);color:var(--ink-2)}
+
+.w-no{width:36px}.w-name{width:148px}.w-year{width:70px}.w-grade{width:78px}.w-s{width:60px}
+.w-div{width:206px}.w-team{width:142px}.w-pos{width:246px}.w-fn{width:120px}
+
+/* On a phone the first four columns fill the card exactly, so no half-cut S1 figures show at the edge */
+@media (max-width:479.98px){.w-name{width:max(140px,calc(100vw - 218px))}table{width:calc(958px + max(140px,100vw - 218px))}}
+/* The table is wider than the screen: the name stays, the rest slides under it */
+@media (max-width:1279.98px){
+  .stay{position:sticky;left:0;z-index:1}
+  .stay{border-right:1px solid #D3DDE7}
+  .sheet::after{content:"";position:absolute;top:43px;right:0;bottom:0;width:36px;pointer-events:none;
+    background:linear-gradient(90deg,rgb(247 250 252/0),#F7FAFC 85%) 0 0/100% var(--head) no-repeat,linear-gradient(90deg,rgb(255 255 255/0),#fff 85%) 0 var(--head)/100% 100% no-repeat}
+}
+
+/* ---------- Pages ---------- */
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:var(--ink-2)}
+.pager div{display:flex;gap:8px}
+.page{
+  display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:11px;background:#fff;
+  font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgb(14 33 47/.04);transition:border-color .15s,box-shadow .15s,color .15s;
+}
+.page svg{width:16px;height:16px;stroke-width:1.8}
+.page.prev{padding-left:11px}.page.next{padding-right:11px}
+.page:enabled:hover{border-color:var(--blue);color:var(--blue);box-shadow:0 2px 6px rgb(14 33 47/.08)}
+.page:disabled{border-color:transparent;background:#E6ECF3;box-shadow:none;color:var(--ink-3);cursor:not-allowed}
+main{padding-bottom:32px}
+
+@media (min-width:768px){
+  .tools{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+  .f-search{grid-column:span 4}.f-div{grid-column:span 6}.f-period{grid-column:span 3}
+  .f-grade,.f-fn{grid-column:span 2}
+  .count{grid-column:span 3;padding:0;text-align:right}
+  .f input,.f select{height:44px;font-size:14.5px}
+  .sheet{margin-top:16px}
+  table{width:1256px}
+  tbody > tr > *{height:56px}
+  thead th{height:46px}
+  .sort,thead th > span{height:45px}
+  .sheet{--head:45px}
+  .hint{padding-inline:20px}
+  thead .no span,tbody .no{padding-left:20px}
+  .w-no{width:46px}.w-name{width:190px}.w-year{width:80px}.w-grade{width:108px}.w-s{width:60px}
+  .w-div{width:206px}.w-team{width:140px}.w-pos{width:240px}.w-fn{width:126px}
+  .page{height:42px}
+  main{padding-bottom:48px}
+}
+@media (min-width:1280px){
+  .tools{grid-template-columns:188px minmax(0,1fr) 204px 126px 142px auto}
+  .tools > *{grid-column:auto}
+  .count{padding-left:8px;white-space:nowrap}
+  .hint{display:none}
+  .scroll{overflow:visible}
+  table{width:100%}
+  thead th{position:sticky;top:49px;z-index:2}
+  thead th:first-child{border-top-left-radius:16px}
+  thead th:last-child{border-top-right-radius:16px}
+  .w-pos{width:auto}.w-fn{width:102px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+  <div class="who">
+    <div>
+      <h1 class="brand">DELAMIBRANDS</h1>
+      <p class="brand-line">Performance Appraisal 2026<span class="dot"> · </span><span class="nowrap">Year End Recap</span></p>
+    </div>
+    <img class="logo" src="../../logo.jpeg" width="56" height="56" alt="DEUS Human Capital and Business Solutions">
+  </div>
+  <div class="tabs-box">
+    <nav class="tabs">
+      <a class="tab" href="summary.html">Summary</a>
+      <button class="tab" type="button">Division Breakdown</button>
+      <a class="tab" href="employee-list.html" aria-current="page">Employee List</a>
+      <button class="tab" type="button">Score Analysis</button>
+      <button class="tab" type="button">Performance by Period</button>
+      <button class="tab" type="button">Talent Mapping</button>
+    </nav>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+<fieldset class="years">
+  <legend class="sr">Year of the results</legend>
+  <span class="years-k" aria-hidden="true">Results for</span>
+  <div class="switch">
+    <label><input type="radio" name="year" value="2026" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>2026</label>
+    <label><input type="radio" name="year" value="2025"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>2025</label>
+  </div>
+</fieldset>
+
+<div class="tools">
+  <div class="f f-search"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="m12 12 3.5 3.5"/></svg><input type="text" aria-label="Search by name" placeholder="Search by name..."></div>
+  <div class="f f-div"><select aria-label="Division"><option value="All">All Divisions</option><option value="Brand Management">Brand Management</option><option value="Business Development &amp; Project Management">Business Development &amp; Project Management</option><option value="Commercial">Commercial</option><option value="Creative &amp; Marketing">Creative &amp; Marketing</option><option value="E-Commerce">E-Commerce</option><option value="Finance, Accounting &amp; Tax">Finance, Accounting &amp; Tax</option><option value="Information Technology">Information Technology</option><option value="People &amp; Organization Division">People &amp; Organization Division</option><option value="Product Development">Product Development</option><option value="Supply Chain Management">Supply Chain Management</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div>
+  <div class="f f-period"><select aria-label="Grade period"><option value="Year">Grade by Year 2026</option><option value="S1">Grade by S1 2026</option><option value="S2">Grade by S2 2026</option><option value="Q1">Grade by Q1 2026 (Core)</option><option value="Q2">Grade by Q2 2026 (Core)</option><option value="Q3">Grade by Q3 2026 (Core)</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div>
+  <div class="f f-grade"><select aria-label="Grade"><option value="All">All Grades</option><option value="S">S</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="Partial">Partial Data</option><option value="Resigned">Resigned</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div>
+  <div class="f f-fn"><select aria-label="Function"><option value="All">All Functions</option><option value="Core">Core</option><option value="Support">Support</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div>
+  <p class="count"><b>360</b> of 360 employees</p>
+</div>
+
+<div class="sheet">
+  <p class="hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>Scroll right for more columns</p>
+  <div class="scroll" role="region" aria-label="Employee scores for 2026" tabindex="0">
+    <table>
+      <thead>
+      <tr>
+        <th scope="col" class="no w-no"><span>#</span></th>
+        <th scope="col" class="stay w-name"><button class="sort" type="button">Name <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3"/></svg></button></th>
+        <th scope="col" class="mid on w-year" aria-sort="descending"><button class="sort" type="button">2026 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></button></th>
+        <th scope="col" class="mid w-grade"><button class="sort" type="button">Grade 2026 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3"/></svg></button></th>
+        <th scope="col" class="mid w-s"><button class="sort" type="button">S1 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3"/></svg></button></th>
+        <th scope="col" class="mid w-s"><button class="sort" type="button">S2 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3"/></svg></button></th>
+        <th scope="col" class="w-div"><button class="sort" type="button">Division <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3"/></svg></button></th>
+        <th scope="col" class="w-team"><button class="sort" type="button">Team <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3"/></svg></button></th>
+        <th scope="col" class="w-pos"><span>Position</span></th>
+        <th scope="col" class="w-fn"><button class="sort" type="button">Function <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3"/></svg></button></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr><td class="no">1</td><th scope="row" class="stay">Dewi Siregar</th><td class="mid on">4.72</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.72</td><td class="mid">4.72</td><td>Finance, Accounting &amp; Tax</td><td>Accounting</td><td>Inventory Controller</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">2</td><th scope="row" class="stay">Tiara Firmansyah</th><td class="mid on">4.52</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.54</td><td class="mid">4.50</td><td>Supply Chain Management</td><td>Import</td><td>Quality Inspector</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">3</td><th scope="row" class="stay">Yunita Siregar</th><td class="mid on">4.44</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.69</td><td class="mid">4.18</td><td>People &amp; Organization Division</td><td>Learning</td><td>Learning Specialist</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">4</td><th scope="row" class="stay">Citra Maharani Wulandari Kusumaningtyas</th><td class="mid on">4.34</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.18</td><td class="mid">4.49</td><td>Commercial</td><td>Mono Brand Store</td><td>Store Supervisor</td><td><span class="fn fn-core">Core</span></td></tr>
+      <tr><td class="no">5</td><th scope="row" class="stay">Zaki Halim</th><td class="mid on">4.25</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.08</td><td class="mid">4.43</td><td>People &amp; Organization Division</td><td>People Operations</td><td>Learning Specialist</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">6</td><th scope="row" class="stay">Adinda Dewanti</th><td class="mid on">4.25</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.19</td><td class="mid">4.31</td><td>Finance, Accounting &amp; Tax</td><td>Tax</td><td>Senior Tax Reporting, Compliance &amp; Inventory Valuation Coordinator</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">7</td><th scope="row" class="stay">Joko Larasati</th><td class="mid on">4.21</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.41</td><td class="mid">4.01</td><td>Product Development</td><td>Design</td><td>Fashion Designer</td><td><span class="fn fn-core">Core</span></td></tr>
+      <tr><td class="no">8</td><th scope="row" class="stay">Wira Lestari</th><td class="mid on">4.13</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.04</td><td class="mid">4.22</td><td>People &amp; Organization Division</td><td>Learning</td><td>Recruiter</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">9</td><th scope="row" class="stay">Umar Kusuma</th><td class="mid on">4.12</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.04</td><td class="mid">4.20</td><td>People &amp; Organization Division</td><td>People Operations</td><td>Learning Specialist</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">10</td><th scope="row" class="stay">Kirana Mahendra</th><td class="mid on">4.04</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">3.87</td><td class="mid">4.21</td><td>Product Development</td><td>Pattern</td><td>Fashion Designer</td><td><span class="fn fn-core">Core</span></td></tr>
+      <tr><td class="no">11</td><th scope="row" class="stay">Farah Hartanto</th><td class="mid on">4.02</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.16</td><td class="mid">3.89</td><td>Creative &amp; Marketing</td><td>Creative</td><td>Marketing Executive</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">12</td><th scope="row" class="stay">Mega Ramadhan</th><td class="mid on">4.02</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.11</td><td class="mid">3.93</td><td>Creative &amp; Marketing</td><td>Creative</td><td>Marketing Executive</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">13</td><th scope="row" class="stay">Maya Larasati</th><td class="mid on">4.00</td><td class="mid"><span class="g g-a">A</span></td><td class="mid">4.05</td><td class="mid">3.96</td><td>Brand Management</td><td>Brand Management</td><td>Buyer</td><td><span class="fn fn-core">Core</span></td></tr>
+      <tr><td class="no">14</td><th scope="row" class="stay">Zahra Nugroho</th><td class="mid on">3.99</td><td class="mid"><span class="g g-b">B</span></td><td class="mid">3.80</td><td class="mid">4.17</td><td>Creative &amp; Marketing</td><td>Digital Marketing</td><td>Graphic Designer</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">15</td><th scope="row" class="stay">Galih Hartanto</th><td class="mid on">3.96</td><td class="mid"><span class="g g-b">B</span></td><td class="mid">3.83</td><td class="mid">4.10</td><td>Supply Chain Management</td><td>Sample Room</td><td>Quality Inspector</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">16</td><th scope="row" class="stay">Vera Wijaya</th><td class="mid on">3.95</td><td class="mid"><span class="g g-b">B</span></td><td class="mid">3.86</td><td class="mid">4.05</td><td>Information Technology</td><td>Infrastructure</td><td>IT Support Officer</td><td><span class="fn fn-support">Support</span></td></tr>
+      <tr><td class="no">17</td><th scope="row" class="stay">Galih Ramadhan</th><td class="mid on">3.94</td><td class="mid"><span class="g g-b">B</span></td><td class="mid">3.97</td><td class="mid">3.91</td><td>Product Development</td><td>Pattern</td><td>Fashion Designer</td><td><span class="fn fn-core">Core</span></td></tr>
+      <tr><td class="no">18</td><th scope="row" class="stay">Bayu Puspitasari</th><td class="mid on">3.94</td><td class="mid"><span class="g g-b">B</span></td><td class="mid">3.98</td><td class="mid">3.89</td><td>E-Commerce</td><td>Marketplace</td><td>Marketplace Specialist</td><td><span class="fn fn-core">Core</span></td></tr>
+      <tr><td class="no">19</td><th scope="row" class="stay">Dewi Hidayat</th><td class="mid on">3.94</td><td class="mid"><span class="g g-b">B</span></td><td class="mid">4.06</td><td class="mid">3.81</td><td>Brand Management</td><td>Brand Management</td><td>Jr. Buyer</td><td><span class="fn fn-core">Core</span></td></tr>
+      <tr><td class="no">20</td><th scope="row" class="stay">Farah Hidayat</th><td class="mid on">3.92</td><td class="mid"><span class="g g-b">B</span></td><td class="mid">3.81</td><td class="mid">4.04</td><td>Supply Chain Management</td><td>Import</td><td>Quality Inspector</td><td><span class="fn fn-support">Support</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="pager">
+  <span>Page 1 of 18</span>
+  <div>
+    <button class="page prev" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg>Prev</button>
+    <button class="page next" type="button">Next<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button>
+  </div>
+</div>
+</main>
+</body>
+</html>

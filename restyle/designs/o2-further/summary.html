@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary · DELAMIBRANDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root {
+  --page: #F1F4FA;  --panel: #FFFFFF;  --band: #F6F8FC;  --wash: #E8EFFE;
+  --line: #E3E8F1;  --edge: #C9D3E3;
+  --ink: #13203A;   --ink-2: #33415C;  --mute: #586681;
+  --blue: #1F57E0;  --blue-deep: #1845B4;          /* selected things only */
+  --s: #9572E7;  --s-tint: #EFEAFE;  --s-text: #6538C0;
+  --a: #2BB280;  --a-tint: #D9F5E8;  --a-text: #08714D;
+  --b: #4480F4;  --b-tint: #E3EDFF;  --b-text: #1C53CF;
+  --c: #F0A63C;  --c-tint: #FDEFD0;  --c-text: #855008;
+  --d: #E65A58;  --d-tint: #FDE6E4;  --d-text: #B02A2E;
+  --grey: #93A1B9;  --steel: #7C92BA;              /* people without a grade colour */
+}
+.S { --f: var(--s); --t: var(--s-tint); --x: var(--s-text); }
+.A { --f: var(--a); --t: var(--a-tint); --x: var(--a-text); }
+.B { --f: var(--b); --t: var(--b-tint); --x: var(--b-text); }
+.C { --f: var(--c); --t: var(--c-tint); --x: var(--c-text); }
+.D { --f: var(--d); --t: var(--d-tint); --x: var(--d-text); }
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-rendering: geometricPrecision; }
+body, h1, h2, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+body { background: var(--page); color: var(--ink); font: 400 16px/1.5 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; text-rendering: inherit; }   /* browsers reset it, which shifts labels by 1px */
+button { cursor: pointer; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nw { white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+h2 { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -.01em; }
+
+/* ---------- header: the name row scrolls away, the tabs stay ---------- */
+.top { position: sticky; top: -82px; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 82px; padding-top: 6px; }
+.co { font-size: 25px; line-height: 30px; font-weight: 800; letter-spacing: -.012em; }
+.sub { font-size: 15px; line-height: 22px; color: var(--mute); }
+.logo { flex: none; padding-left: 20px; border-left: 1px solid var(--line); }
+.logo img { display: block; width: 52px; height: 52px; border-radius: 10px; }
+.tabs { position: relative; }
+.tabs div { display: flex; max-width: 1280px; margin: 0 auto; padding: 0 10px; overflow-x: auto; scrollbar-width: none; }
+.tabs div::-webkit-scrollbar { display: none; }
+.tab { position: relative; flex: none; display: flex; align-items: center; height: 46px; padding: 0 14px; border: 0; background: none; font-size: 16px; font-weight: 500; color: var(--mute); text-decoration: none; transition: color .15s; }
+.tab::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; transition: background-color .15s; }
+.tab:hover { color: var(--ink); }
+.tab:hover::after { background: var(--edge); }
+.tab:focus-visible { outline-offset: -4px; border-radius: 10px; }
+.tab[aria-current] { color: var(--blue); font-weight: 600; }
+.tab[aria-current]::after { background: var(--blue); }
+
+/* ---------- year switch ---------- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px 0; }
+.year { display: flex; align-items: center; gap: 14px; border: 0; font-size: 15px; }
+.year > span { font-weight: 500; color: var(--ink-2); }
+.seg { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(19, 32, 58, .05); }
+.seg label { display: flex; align-items: center; justify-content: center; gap: 6px; width: 98px; height: 38px; border-radius: 10px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .15s; }
+.seg label:hover { background: var(--page); color: var(--ink); }
+.seg label.on { background: var(--blue); color: #fff; }
+.seg label.on:hover { background: var(--blue-deep); }
+.seg label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+.seg svg { width: 16px; height: 16px; }
+
+/* ---------- panels and grade letters ---------- */
+main.wrap { padding-bottom: 56px; }
+.panel { background: var(--panel); border-radius: 20px; }
+.tile { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--t); color: var(--x); font-size: 15px; line-height: 1; font-weight: 700; }
+
+@media (max-width: 839.98px) {                     /* the tabs run past the edge: fade it */
+  .tabs::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 26px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+  .tabs div { padding-right: 26px; }
+}
+@media (max-width: 699.98px) {
+  .wrap { padding: 0 16px; }
+  .top { top: -72px; }
+  .brand { height: 72px; padding-top: 4px; gap: 12px; }
+  .co { font-size: 22px; line-height: 26px; }
+  .sub { font-size: 13px; line-height: 18px; }
+  .logo { padding: 0; border: 0; }
+  .logo img { width: 48px; height: 48px; }
+  .tabs div { padding-left: 6px; }
+  .tab { padding: 0 10px; font-size: 15px; }
+  .tab::after { left: 10px; right: 10px; }
+  .bar { padding: 16px 0; gap: 12px 24px; }
+  h2 { font-size: 19px; line-height: 25px; }
+}
+@media (max-width: 379.98px) { .tab { font-size: 14px; } }
+
+/* ---------- period and review status, folded into one line ---------- */
+.meta { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 15px; }
+.meta div { display: flex; gap: 8px; }
+.meta div + div { margin-left: 24px; padding-left: 24px; border-left: 1px solid var(--edge); }
+.meta dt { color: var(--mute); }
+.meta dd { font-weight: 600; color: var(--ink-2); }
+
+/* ---------- three weights: lead, reading text, quiet list ---------- */
+.grid { display: grid; gap: 24px; }
+.lead { display: flex; flex-direction: column; padding: 28px 32px; box-shadow: 0 1px 2px rgba(19, 32, 58, .05), 0 20px 44px -28px rgba(19, 32, 58, .32); }
+.story { display: flex; flex-direction: column; padding: 28px 32px; background: var(--wash); }
+.heads { padding: 28px 32px 24px; }
+
+/* ---------- the two figures ---------- */
+.figs { display: grid; grid-template-columns: auto 1fr; margin-bottom: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.fig + .fig { margin-left: 36px; padding-left: 36px; border-left: 1px solid var(--line); }
+.fig p { font-size: 15px; line-height: 22px; color: var(--ink-2); }
+.fig p:first-child { font-weight: 500; color: var(--mute); }
+.fig .v { display: flex; align-items: center; gap: 14px; height: 78px; font-weight: 700; color: var(--ink); }
+.num { font-size: 80px; letter-spacing: -.045em; line-height: 1; margin-left: -4px; }
+.big { width: 58px; height: 58px; border-radius: 16px; background: var(--f); color: #fff; font-size: 32px; }
+.name { font-size: 25px; line-height: 30px; letter-spacing: -.015em; }
+
+/* ---------- one square = one employee ---------- */
+.sq { display: flex; gap: var(--g); }
+.sq i { flex: none; width: var(--u); height: var(--u); border-radius: calc(var(--u) * .24); background: var(--f); }
+.stack { flex-wrap: wrap-reverse; width: calc(var(--n) * (var(--u) + var(--g)) - var(--g) + .5px); }
+
+.hint { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--mute); }
+.chart { position: relative; margin: 22px 0 20px; --n: 10; --u: 9px; --g: 2px; }
+.axis { position: absolute; left: 0; font-size: 13px; line-height: 18px; color: var(--mute); }
+.plot { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; padding-bottom: 6px; border-bottom: 1px solid var(--edge); }
+.plot li { display: flex; flex-direction: column; align-items: center; }
+.plot span { margin-bottom: 9px; font-size: 26px; line-height: 26px; font-weight: 700; letter-spacing: -.02em; }
+.plot .tile { display: none; }
+.keys { position: relative; }
+.keys .axis { top: 18px; }
+.key { display: grid; grid-template-columns: repeat(5, 1fr); padding-top: 13px; font-size: 14px; line-height: 20px; text-align: center; }
+.key li { display: flex; flex-direction: column; align-items: center; }
+.key strong { max-width: 96px; margin-top: 8px; font-weight: 600; }
+.key span { color: var(--mute); }
+.rest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--ink-2); --u: 9px; --g: 2px; --f: var(--grey); }
+.rest .left { background: none; box-shadow: inset 0 0 0 1.5px var(--grey); }
+
+/* ---------- Ringkasan ---------- */
+.story h2 { margin-bottom: 14px; color: var(--blue-deep); text-wrap: balance; }
+.story p { color: #22304B; line-height: 1.6; text-wrap: pretty; }
+.story p + p { margin-top: 14px; }
+.story strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.story .note { margin-top: auto; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+.story .note::before { content: ""; display: block; height: 1px; margin: 20px 0 16px; background: #C3D3F6; }
+
+/* ---------- headcount ---------- */
+.heads ul { margin-top: 14px; --f: var(--steel); }
+.heads li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 14px; padding: 8px 0; font-size: 15px; line-height: 20px; }
+.heads b { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.heads li > span { text-wrap: balance; }
+.heads .sq { grid-column: 1 / -1; --u: 8px; --g: 2px; }
+.heads .sq i { height: var(--h, 13px); border-radius: 2.5px; }
+
+@media (min-width: 1160px) {
+  .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .heads { grid-column: 1 / -1; }
+  .heads li { grid-template-columns: 314px 32px minmax(0, 1fr); align-items: center; height: 34px; padding: 0; }
+  .heads .sq { grid-column: auto; --u: 9px; }
+}
+@media (min-width: 1160px) and (max-width: 1279.98px) {
+  .lead, .story, .heads { padding: 28px; }
+  .chart { --u: 8px; }  .rest { --u: 6px; }  .heads .sq { --u: 7px; }
+}
+@media (min-width: 900px) and (max-width: 1159.98px) { .chart { --u: 10px; } }
+@media (max-width: 899.98px) { .chart { --u: 8px; }  .rest { --u: 7px; }  .heads .sq { --u: 6px; } }
+@media (max-width: 699.98px) {
+  .meta { font-size: 14px; }
+  .meta div { gap: 6px; }
+  .meta div + div { margin-left: 14px; padding-left: 14px; }
+  .grid { gap: 16px; }
+  .lead, .story { padding: 20px; }
+  .heads { padding: 20px 20px 14px; }
+  .lead { box-shadow: 0 1px 2px rgba(19, 32, 58, .05), 0 12px 24px -20px rgba(19, 32, 58, .3); }
+  .figs { margin-bottom: 20px; padding-bottom: 18px; }
+  .fig:first-child { padding-right: 16px; }
+  .fig + .fig { margin-left: 0; padding-left: 16px; }
+  .fig p { font-size: 14px; }
+  .fig .v { height: 62px; gap: 10px; }
+  .num { font-size: 60px; margin-left: -3px; }
+  .big { width: 46px; height: 46px; border-radius: 13px; font-size: 26px; }
+  .name { font-size: 16px; line-height: 20px; letter-spacing: 0; }
+  .chart { --n: 5; --u: 7px; margin: 18px 0 16px; }      /* slimmer columns, five squares to a row */
+  .plot { padding-bottom: 0; border: 0; }
+  .plot span { font-size: 21px; line-height: 22px; margin-bottom: 7px; }
+  .plot .tile { display: grid; margin-top: 10px; }
+  .keys { margin-top: 20px; }
+  .keys .axis { position: static; display: block; margin-bottom: 6px; }
+  .key { display: flex; flex-direction: column-reverse; padding: 0; text-align: left; }
+  .key li { flex-direction: row; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .key strong { max-width: none; margin: 0; font-size: 15px; }
+  .key span { margin-left: auto; font-size: 15px; }
+  .rest { --u: 6px; padding-top: 18px; }
+  .rest .left { box-shadow: inset 0 0 0 1.25px var(--grey); }
+  .story h2 { margin-bottom: 12px; }
+  .heads ul { margin-top: 10px; }
+  .heads .sq { --u: 4px; --g: 1px; --h: 12px; }
+  .heads .sq i { border-radius: 1.5px; }
+}
+@media (max-width: 479.98px) { .heads .sq { --u: 3px; } }
+@media (max-width: 379.98px) {
+  .rest { --u: 5px; }
+  .fig .v { gap: 8px; }  .big { width: 40px; height: 40px; }  .name { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap brand">
+    <div>
+      <h1 class="co">DELAMIBRANDS</h1>
+      <p class="sub">Performance Appraisal 2026 · <span class="nw">Year End Recap</span></p>
+    </div>
+    <div class="logo"><img src="../../logo.jpeg" width="52" height="52" alt="DEUS Human Capital and Business Solutions"></div>
+  </div>
+  <nav class="tabs"><div>
+    <a class="tab" href="summary.html" aria-current="page">Summary</a>
+    <button class="tab" type="button">Division Breakdown</button>
+    <a class="tab" href="employee-list.html">Employee List</a>
+    <button class="tab" type="button">Score Analysis</button>
+    <button class="tab" type="button">Performance by Period</button>
+    <button class="tab" type="button">Talent Mapping</button>
+  </div></nav>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <fieldset class="year">
+      <legend class="sr">Year of the results</legend>
+      <span aria-hidden="true">Results for</span>
+      <div class="seg">
+        <label class="on"><input class="sr" type="radio" name="year" value="2026" checked><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>2026</label>
+        <label><input class="sr" type="radio" name="year" value="2025">2025</label>
+      </div>
+    </fieldset>
+    <dl class="meta">
+      <div><dt>Period</dt><dd>2026 · Full year</dd></div>
+      <div><dt>Review Status</dt><dd>Year End</dd></div>
+    </dl>
+  </div>
+
+  <div class="grid">
+    <section class="panel lead">
+      <div class="figs">
+        <div class="fig">
+          <p lang="id">Total Karyawan</p>
+          <div class="v"><span class="num">360</span></div>
+          <p lang="id">333 aktif · 27 resign</p>
+        </div>
+        <div class="fig B">
+          <p>Most common grade</p>
+          <div class="v"><b class="tile big">B</b><span class="sr"> · </span><span class="name">Meet Expectation</span></div>
+          <p>163 employees</p>
+        </div>
+      </div>
+
+      <h2>Grade Distribution 2026</h2>
+      <p class="hint">Full-year score: the average of the semesters a person was scored in</p>
+      <div class="chart">
+        <span class="axis">Count</span>
+        <ol class="plot">
+          <li class="D"><span><i class="sr">D </i>10</span><div class="sq stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="tile" aria-hidden="true">D</b></li>
+          <li class="C"><span><i class="sr">C </i>136</span><div class="sq stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="tile" aria-hidden="true">C</b></li>
+          <li class="B"><span><i class="sr">B </i>163</span><div class="sq stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="tile" aria-hidden="true">B</b></li>
+          <li class="A"><span><i class="sr">A </i>13</span><div class="sq stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="tile" aria-hidden="true">A</b></li>
+          <li class="S"><b class="tile" aria-hidden="true">S</b></li>
+        </ol>
+        <div class="keys">
+          <span class="axis">Grade</span>
+          <ol class="key">
+            <li class="D"><b class="tile">D</b><strong>Under Performance</strong> <span>(below 2)</span></li>
+            <li class="C"><b class="tile">C</b><strong>Need Improvement</strong> <span>(2 to below 3)</span></li>
+            <li class="B"><b class="tile">B</b><strong>Meet Expectation</strong> <span>(3 to below 4)</span></li>
+            <li class="A"><b class="tile">A</b><strong>Above Expectation</strong> <span>(4 to below 5)</span></li>
+            <li class="S"><b class="tile">S</b><strong>Outstanding</strong> <span>(5)</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="rest">
+        <div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i><i class="left"></i></div>
+        <p>Partial Data: 11 · Resigned: 27</p>
+      </div>
+    </section>
+
+    <section class="panel story" lang="id">
+      <h2>Ringkasan Performance Appraisal 2026</h2>
+      <p>Sepanjang 2026 tercatat <strong>360 karyawan</strong> dalam Performance Appraisal, dan <strong>322 karyawan</strong> memiliki skor akhir tahun (<span class="nw">rata-rata</span> semester yang dinilai). Mayoritas berada di grade <strong>B (Meet Expectation)</strong>, sebanyak <strong>163 orang (51%)</strong>. Selain itu, ada <strong>136 karyawan (42%)</strong> di grade C (Need Improvement), <strong>13 karyawan (4%)</strong> di grade A (Above Expectation), dan <strong>10 karyawan (3%)</strong> di grade D (Under Performance). Tidak ada karyawan di grade S (Outstanding). Skor akhir tahun <span class="nw">rata-rata</span> tercatat sebesar <strong>3.07</strong>, dan <strong>Commercial</strong> merupakan divisi dengan jumlah karyawan terbanyak (72 orang).</p>
+      <p>Proporsi karyawan dengan grade B atau lebih tinggi turun dari <strong>59.7% di S1</strong> (200 dari 335 orang) menjadi <strong>51.2% di S2</strong> (165 dari 322 orang).</p>
+      <p>Sebanyak <strong>27 karyawan</strong> telah mengundurkan diri dan tidak memiliki grade akhir tahun. Nilai S1 yang tersedia tetap dihitung dalam perbandingan semester. Sebanyak <strong>11 karyawan</strong> lainnya belum memiliki skor akhir tahun.</p>
+      <p class="note">Catatan: KPI perusahaan (Sales &amp; CM Selling) untuk Supporting Function pada S2 masih dihitung sebagai 0 karena nilainya belum tersedia. Angka final tersedia 18 Januari, dan skor S2 serta skor akhir tahun Supporting Function akan diperbarui setelahnya.</p>
+    </section>
+
+    <section class="panel heads">
+      <h2>Headcount by Division</h2>
+      <ul>
+        <li><span>Commercial</span><b>72</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>Supply Chain Management</span><b>71</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>Finance, Accounting &amp; Tax</span><b>54</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>Brand Management</span><b>36</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>Creative &amp; Marketing</span><b>33</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>Information Technology</span><b>29</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>E-Commerce</span><b>19</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>People &amp; Organization</span><b>19</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>Product Development</span><b>18</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+        <li><span>Business Development &amp; Project Management</span><b>9</b><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+      </ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

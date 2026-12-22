@@ -1,0 +1,10 @@
+# Step further
+**Idea:** the same report with one clear reading order and charts made of people: every employee is one small block, so grades, Partial Data and Resigned add up to the 360 at the top.
+**Font:** Figtree, tabular figures in columns. **Colours:** blue #1F57E0 marks what is selected; grades S #9572E7, A #2BB280, B #4480F4, C #F0A63C, D #E65A58; headcount is neutral steel #7C92BA; text #13203A on white and #F1F4FA.
+**Summary:** the two real figures and the grade chart form one lead panel, and the legend became the labels under the columns. Ringkasan and Headcount swapped places, so the text is read beside the chart, dark on pale blue. Period and Review Status are one line beside the year switch. Axis ticks went because every column and row carries its number.
+**Employee List:** filters, count, table and pages are one panel; every row is the same height, two lines at most; the sorted column is tinted; Core and Support are neutral. Under 1000px each person is a card with every column, and the column heads become a strip to sort by, so the "Scroll right" hint went.
+**To build:** the blocks are plain elements, or a custom `shape` on a Recharts `Bar`; the rest is ordinary Tailwind.
+**Division Breakdown:** each ring becomes that division's blocks, ten to a row, D to S, then solid grey for Partial Data and outlined for Resigned, so 4 people no longer look like 54; counts and the blue passing-rate bar stay below.
+**Score Analysis:** these are shares, not people, so bars stay solid: 2025 in the pale tint of its grade beside 2026 in full colour, letters as tiles below; average scores use the headcount rows; both name tables use the list's rows.
+**Performance by Period:** slim solid columns on one shared scale, letter tiles below, S1 beside S2; period and function badges turn neutral; Insight Periode takes the Ringkasan panel.
+**Talent Mapping:** the 2×2 and its four tints stay, with the big number on top and one block per person in each box, so Empower (127) visibly outweighs Direct (24).

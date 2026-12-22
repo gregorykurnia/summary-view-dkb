@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee List · DELAMIBRANDS · Performance Appraisal 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #13233f;
+      --text: #384b67;
+      --muted: #536682;
+      --blue: #1e56d8;
+      --line: #dce4f0;
+      --paper: #fff;
+      --canvas: #f4f7fc;
+      --shadow: 0 2px 3px rgb(31 58 106 / .025), 0 6px 16px rgb(31 58 106 / .025);
+      --gutter: clamp(14px, 4vw, 30px);
+      --a: #086948;
+      --a-wash: #def7ec;
+      --b: #1b51c6;
+      --b-wash: #e4eeff;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 400 15px/1.45 "DM Sans", Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, p, ol, dl, dd { margin: 0 }
+    h1, h2 { text-wrap: balance }
+    strong { font-weight: 700 }
+    /* Keep a fixed advance for each figure even if the font lacks a tabular set. */
+    data > span { display: inline-block; width: .635em; text-align: center }
+    a { text-decoration: none }
+    button, input, select {
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      letter-spacing: inherit;
+      border: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+    a, button, select { cursor: pointer }
+    :focus-visible { outline: 3px solid #245dda; outline-offset: 2px }
+    svg { flex: none; display: block }
+    .wrap {
+      width: min(1248px, 100% - 2 * var(--gutter));
+      margin-inline: auto;
+    }
+
+    /* Report masthead */
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 2px 6px rgb(31 58 106 / .025);
+    }
+    .brand { display: flex; align-items: center; justify-content: space-between; padding: 19px 0 10px }
+    h1 { font-size: 23px; line-height: 1.2; letter-spacing: -.043em; font-weight: 800 }
+    .brand p { color: var(--muted); font-size: 14.5px; margin-top: 3px; letter-spacing: -.008em }
+    .brand p span { white-space: nowrap }
+    .brand img { display: block; border-radius: 9px }
+    .logo { display: flex; align-items: center; gap: 18px }
+    .logo::before { content: ""; height: 38px; border-left: 1px solid var(--line) }
+    nav {
+      display: flex;
+      gap: clamp(24px, 2.4vw, 38px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 0 var(--gutter);
+      scroll-padding: var(--gutter);
+    }
+    nav :is(a,button) {
+      position: relative;
+      display: flex;
+      flex: none;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      font-size: 14.5px;
+      font-weight: 550;
+      letter-spacing: -.01em;
+      color: #4c5d77;
+      white-space: nowrap;
+    }
+    nav svg { color: #657894 }
+    nav [aria-current], nav :is(a,button):hover, nav :is(a,button):hover svg { color: var(--blue) }
+    nav [aria-current] { font-weight: 700 }
+    nav [aria-current] svg { color: inherit }
+    nav [aria-current]::after {
+      position: absolute;
+      content: "";
+      inset: auto 0 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: #2661e6;
+    }
+    nav :focus-visible { outline-offset: -3px; border-radius: 5px }
+    main { padding-block: 22px 32px; font-variant-numeric: tabular-nums }
+    .years {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 21px;
+      font-size: 14.5px;
+      font-weight: 550;
+      color: var(--text);
+    }
+    .switch {
+      display: flex;
+      padding: 4px;
+      gap: 3px;
+      border-radius: 12px;
+      border: 1px solid #d7e0ee;
+      background: white;
+      box-shadow: 0 2px 5px rgb(31 58 106 / .045);
+    }
+    .switch button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 90px;
+      height: 34px;
+      border-radius: 8px;
+      color: #465976;
+      font-weight: 600;
+    }
+    .switch button:hover { background: #eff4ff; color: var(--blue) }
+    .switch [aria-pressed="true"] {
+      font-weight: 700;
+      background: linear-gradient(175deg, #336ef0, #1e55d7);
+      color: white;
+      box-shadow: 0 1px 3px rgb(31 75 172 / .16), inset 0 0 0 1px rgb(7 52 173 / .07);
+    }
+    .switch [aria-pressed="true"]:hover { background: #164cc8; color: white }
+    .panel {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 1039px) {
+      nav { gap: 26px }
+      nav svg { display: none }
+    }
+    @media (max-width: 640px) {
+      .brand { padding-block: 16px 9px }
+      h1 { font-size: 20.5px }
+      .brand p { font-size: 13px; letter-spacing: -.016em }
+      .logo { gap: 9px }
+      .logo::before { height: 32px }
+      .brand img { width: 46px; height: 46px; border-radius: 8px }
+      nav {
+        gap: clamp(17px, 5.8vw, 26px);
+        mask-image: linear-gradient(90deg, black calc(100% - 18px), transparent);
+      }
+      nav :is(a,button) { font-size: 14px; height: 44px }
+      main { padding-block: 18px 22px }
+      .years { margin-bottom: 17px; gap: 12px; font-size: 14px }
+      .switch button { width: 82px; height: 34px }
+      .panel { border-radius: 14px }
+    }
+    @media (max-width: 385px) {
+      .brand img { width: 42px; height: 42px }
+      .brand p { letter-spacing: -.028em }
+      .logo::before { display: none }
+      nav { gap: 18px }
+    }
+
+    /* Search and filters */
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(185px,1.36fr) minmax(152px,1.22fr) minmax(181px,1fr)
+        minmax(116px,.68fr) minmax(135px,.78fr) max-content;
+      align-items: center;
+      gap: 11px;
+      padding: 17px 18px;
+      margin-bottom: 17px;
+      font-size: 14px;
+    }
+    .field { position: relative; min-width: 0 }
+    .field svg {
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+    .field input, .field select {
+      display: block;
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      border: 1px solid #cfd9e8;
+      border-radius: 9px;
+      box-shadow: 0 1px 2px rgb(35 65 110 / .025);
+      padding: 0 34px 0 13px;
+      background-color: white;
+      color: #243853;
+      font-weight: 500;
+      letter-spacing: -.008em;
+    }
+    .search svg { left: 13px }
+    .search input { padding-inline: 39px 10px; background: #f9fbfe; font-weight: 400 }
+    .search input::placeholder { color: #5f708b; opacity: 1 }
+    .field :is(input,select):hover { border-color: #8299bd }
+    .field :is(input,select):focus {
+      outline: none;
+      background-color: white;
+      border-color: #346bea;
+      box-shadow: 0 0 0 3px #dce8ff;
+    }
+    .total {
+      white-space: nowrap;
+      margin-left: 7px;
+      border-left: 1px solid var(--line);
+      padding: 4px 1px 4px 17px;
+      color: var(--muted);
+      font-weight: 450;
+      letter-spacing: -.01em;
+    }
+    .total strong { color: var(--ink) }
+    @media (max-width: 1119px) {
+      .filters { grid-template-columns: 1fr 1fr 1fr; padding: 15px }
+      .total { text-align: right; padding: 0; border: 0; margin: 0 }
+    }
+    @media (max-width: 640px) {
+      .filters {
+        margin-bottom: 14px;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 10px;
+        padding: 14px;
+      }
+      .field :is(input,select) { height: 40px }
+      .filters :is(.search,.division,.period,.total) { grid-column: 1 / -1 }
+      .total { margin: 2px 1px 0; text-align: left; font-size: 13.5px }
+      .search input { font-size: 16px }
+      .search input::placeholder { font-size: 14px }
+    }
+    @media (max-width: 385px) {
+      .filters { gap: 9px; padding: 13px }
+      .field select { padding-inline: 11px 27px }
+      .field select + svg { right: 9px }
+    }
+    /* Only the table scrolls. The header, row numbers and names stay in view. */
+    .employee-table { overflow: hidden; container-type: inline-size }
+    .hint {
+      display: none;
+      align-items: center;
+      padding: 9px 13px;
+      font-size: 13px;
+      gap: 7px;
+      color: var(--muted);
+      border-bottom: 1px solid #e2e9f4;
+    }
+    .hint svg { color: var(--blue) }
+    .scroll {
+      --row: 58px;
+      --heading: 46px;
+      --rows: 10;
+      --index: 42px;
+      --name: 205px;
+      --score: 73px;
+      --grade: 106px;
+      --semester: 58px;
+      --division: 185px;
+      --team: 147px;
+      --position: 238px;
+      --function: 98px;
+      --width: calc(var(--index) + var(--name) + var(--score) + var(--grade) +
+                    2 * var(--semester) + var(--division) + var(--team) + var(--position) + var(--function));
+      overflow: auto;
+      max-height: calc(var(--heading) + var(--rows) * var(--row));
+      scroll-padding: var(--heading) 0 0 calc(var(--index) + var(--name));
+      scrollbar-width: thin;
+      scrollbar-color: #bccce4 transparent;
+    }
+    .scroll:focus-visible { outline-offset: -3px }
+    table {
+      width: 100%;
+      min-width: var(--width);
+      table-layout: fixed;
+      border-spacing: 0;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.32;
+      letter-spacing: -.006em;
+    }
+    col.index { width: var(--index) }
+    col.name { width: var(--name) }
+    col.score { width: var(--score) }
+    col.grade { width: var(--grade) }
+    col.semester { width: var(--semester) }
+    col.division { width: var(--division) }
+    col.team { width: var(--team) }
+    col.function { width: var(--function) }
+    tr { background: white }
+    :is(th,td) {
+      padding: 0 8px;
+      text-align: left;
+      vertical-align: middle;
+      background: inherit;
+    }
+    tr > :nth-child(1) {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      text-align: center;
+      padding-inline: 0;
+      font-size: 13px;
+      color: #586b86;
+    }
+    tr > :nth-child(2) {
+      position: sticky;
+      left: var(--index);
+      z-index: 1;
+      padding-inline: 6px;
+    }
+    tr > :nth-child(n+3):nth-child(-n+6) { text-align: center; white-space: nowrap; padding-inline: 3px }
+    tr > :last-child { padding-inline: 3px 12px; text-align: center }
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      font-size: 13.5px;
+      color: #41536f;
+    }
+    thead tr { background: #f3f6fb }
+    thead th { height: var(--heading); border-bottom: 1px solid #d7e0ef; font-weight: 650 }
+    thead button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: calc(var(--heading) - 1px);
+      white-space: nowrap;
+      gap: 4px;
+    }
+    thead th:is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6),:last-child) button { justify-content: center }
+    thead svg { color: #74849f }
+    thead [aria-sort] { color: #164bc5; background: #e4edff; font-weight: 750 }
+    thead [aria-sort] svg { color: inherit }
+    thead button:hover, thead button:hover svg { color: var(--blue) }
+    thead button:focus-visible { outline-offset: -3px }
+    tbody :is(th,td) { height: var(--row); border-bottom: 1px solid #e5ebf4 }
+    tbody tr:last-child > * { border-bottom: none }
+    tbody tr:hover { background: #f3f7ff }
+    tbody th {
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -.012em;
+    }
+    tbody td:nth-child(3) {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--letter);
+      background: #f7faff;
+    }
+    tbody tr:hover td:nth-child(3) { background: #ebf2ff }
+    tbody td:nth-child(n+7) { font-size: 13.5px; color: #495c77; font-weight: 450; text-wrap: balance }
+    .grade-a { --letter: var(--a); --wash: var(--a-wash) }
+    .grade-b { --letter: var(--b); --wash: var(--b-wash) }
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      min-width: 31px;
+      height: 25px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--letter);
+      background: var(--wash);
+    }
+    .role {
+      display: inline-block;
+      min-width: 61px;
+      font-weight: 550;
+      font-size: 13px;
+      line-height: 22px;
+      background: #eef1f6;
+      color: #465770;
+      border: 1px solid transparent;
+      padding: 0 8px;
+      border-radius: 7px;
+    }
+    .role.core { background: white; color: #313f58; border-color: #cad4e4 }
+    .pages, .pages div, .pages button { display: flex; align-items: center }
+    .pages {
+      justify-content: space-between;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .pages strong { color: var(--text); font-weight: 650 }
+    .pages div { gap: 9px }
+    .pages button {
+      justify-content: center;
+      gap: 4px;
+      height: 38px;
+      min-width: 80px;
+      padding-inline: 12px;
+      font-weight: 600;
+      border-radius: 9px;
+      color: var(--blue);
+      border: 1px solid #c8d7f4;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .pages button:hover { background: #e6eeff; border-color: #a2bdea }
+    .pages button:disabled {
+      background: #eef2f8;
+      border-color: #dce3ef;
+      color: #5d6d86;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    @container (min-width: 1240px) {
+      .scroll { --division: 219px; --position: 234px }
+      tr > :nth-child(7) { padding-left: 12px }
+    }
+    @container (max-width: 1209px) {
+      .hint { display: flex }
+      tr > :nth-child(2) { box-shadow: 1px 0 #dae3f0, 5px 0 6px -4px rgb(30 62 119 / .12) }
+    }
+    @container (max-width: 575px) {
+      .scroll {
+        --index: 30px;
+        --name: clamp(131px, 100cqw - 196px, 199px);
+        --score: 64px;
+        --grade: 102px;
+        --semester: 83px;
+        --division: 166px;
+        --team: 166px;
+        --position: 166px;
+        --row: 64px;
+        --rows: 9;
+        --heading: 43px;
+      }
+      table { font-size: 14px; line-height: 17px }
+      thead { font-size: 13px }
+      thead button { gap: 2px }
+      tr > :nth-child(2) { padding-left: 5px; padding-right: 6px }
+      tbody th { font-size: 14px }
+      tbody td:nth-child(n+7) { font-size: 13px; padding-inline: 6px }
+      tbody td:nth-child(3) { font-size: 14.5px }
+      .mark { min-width: 30px; height: 24px; font-size: 13.5px }
+    }
+    @media (max-width: 640px) {
+      .pages { font-size: 13.5px; margin-top: 14px }
+      .pages button { min-width: 71px; padding-inline: 9px; height: 39px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div>
+          <h1>DELAMIBRANDS</h1>
+          <p>Performance Appraisal 2026 · <span>Year End Recap</span></p>
+        </div>
+        <div class="logo"><img src="../../logo.jpeg" width="52" height="52" alt="DEUS Human Capital and Business Solutions"></div>
+      </div>
+      <nav>
+        <a href="summary.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Summary</a>
+        <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="5.5" rx="1.1"/><path d="M12 8v4M5.5 16v-4h13v4"/><rect x="2.5" y="16" width="6" height="5.5" rx="1.1"/><rect x="15.5" y="16" width="6" height="5.5" rx="1.1"/></svg>Division Breakdown</button>
+        <a href="employee-list.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.3" r="3.7"/><path d="M2 20v-1.6A4.4 4.4 0 0 1 6.4 14h5.2a4.4 4.4 0 0 1 4.4 4.4V20M16 3.8a3.7 3.7 0 0 1 0 7M18 14.4c2.4.6 4 2 4 4.4V20"/></svg>Employee List</a>
+        <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5.5 16.5v-5M12 16.5v-13M18.5 16.5v-9"/></svg>Score Analysis</button>
+        <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M7.5 14h.2m4.2 0h.2m4.2 0h.2M7.5 17.5h.2m4.2 0h.2"/></svg>Performance by Period</button>
+        <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11A8.5 8.5 0 1 1 13 3.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 6-6V3.8l2-2V4h2.2L20 6h-2"/></svg>Talent Mapping</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="years" role="group" aria-label="Year of the results">
+      Results for
+      <div class="switch">
+        <button type="button" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>2026</button>
+        <button type="button" aria-pressed="false">2025</button>
+      </div>
+    </div>
+    <div class="panel filters">
+      <div class="field search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" aria-label="Search by name" placeholder="Search by name...">
+      </div>
+      <div class="field division">
+        <select aria-label="Division">
+          <option value="All">All Divisions</option>
+          <option value="Brand Management">Brand Management</option>
+          <option value="Business Development &amp; Project Management">Business Development &amp; Project Management</option>
+          <option value="Commercial">Commercial</option>
+          <option value="Creative &amp; Marketing">Creative &amp; Marketing</option>
+          <option value="E-Commerce">E-Commerce</option>
+          <option value="Finance, Accounting &amp; Tax">Finance, Accounting &amp; Tax</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="People &amp; Organization Division">People &amp; Organization Division</option>
+          <option value="Product Development">Product Development</option>
+          <option value="Supply Chain Management">Supply Chain Management</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="field period">
+        <select aria-label="Grade period">
+          <option value="Year">Grade by Year 2026</option>
+          <option value="S1">Grade by S1 2026</option>
+          <option value="S2">Grade by S2 2026</option>
+          <option value="Q1">Grade by Q1 2026 (Core)</option>
+          <option value="Q2">Grade by Q2 2026 (Core)</option>
+          <option value="Q3">Grade by Q3 2026 (Core)</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="field grade">
+        <select aria-label="Grade">
+          <option value="All">All Grades</option>
+          <option value="S">S</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+          <option value="Partial">Partial Data</option>
+          <option value="Resigned">Resigned</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="field function">
+        <select aria-label="Function">
+          <option value="All">All Functions</option>
+          <option value="Core">Core</option>
+          <option value="Support">Support</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <p class="total"><strong>360</strong> of 360 employees</p>
+    </div>
+
+    <div class="panel employee-table">
+      <p class="hint"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>Scroll right for more columns</p>
+      <div tabindex="0" role="region" aria-label="Employee scores for 2026" class="scroll">
+        <table>
+          <colgroup>
+            <col class="index"><col class="name"><col class="score"><col class="grade">
+            <col class="semester"><col class="semester"><col class="division"><col class="team">
+            <col class="position"><col class="function">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col"><button type="button">Name<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></th>
+              <th scope="col" aria-sort="descending"><button type="button">2026<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button></th>
+              <th scope="col"><button type="button">Grade 2026<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></th>
+              <th scope="col"><button type="button">S1<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></th>
+              <th scope="col"><button type="button">S2<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></th>
+              <th scope="col"><button type="button">Division<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></th>
+              <th scope="col"><button type="button">Team<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></th>
+              <th scope="col">Position</th>
+              <th scope="col"><button type="button">Function<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grade-a">
+              <td><data value="1"><span>1</span></data></td><th scope="row">Dewi Siregar</th>
+              <td><data value="4.72"><span>4</span>.<span>7</span><span>2</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.72"><span>4</span>.<span>7</span><span>2</span></data></td><td><data value="4.72"><span>4</span>.<span>7</span><span>2</span></data></td>
+              <td>Finance, Accounting &amp; Tax</td><td>Accounting</td>
+              <td>Inventory Controller</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="2"><span>2</span></data></td><th scope="row">Tiara Firmansyah</th>
+              <td><data value="4.52"><span>4</span>.<span>5</span><span>2</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.54"><span>4</span>.<span>5</span><span>4</span></data></td><td><data value="4.50"><span>4</span>.<span>5</span><span>0</span></data></td>
+              <td>Supply Chain Management</td><td>Import</td>
+              <td>Quality Inspector</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="3"><span>3</span></data></td><th scope="row">Yunita Siregar</th>
+              <td><data value="4.44"><span>4</span>.<span>4</span><span>4</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.69"><span>4</span>.<span>6</span><span>9</span></data></td><td><data value="4.18"><span>4</span>.<span>1</span><span>8</span></data></td>
+              <td>People &amp; Organization Division</td><td>Learning</td>
+              <td>Learning Specialist</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="4"><span>4</span></data></td><th scope="row">Citra Maharani Wulandari Kusumaningtyas</th>
+              <td><data value="4.34"><span>4</span>.<span>3</span><span>4</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.18"><span>4</span>.<span>1</span><span>8</span></data></td><td><data value="4.49"><span>4</span>.<span>4</span><span>9</span></data></td>
+              <td>Commercial</td><td>Mono Brand Store</td>
+              <td>Store Supervisor</td><td><span class="role core">Core</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="5"><span>5</span></data></td><th scope="row">Zaki Halim</th>
+              <td><data value="4.25"><span>4</span>.<span>2</span><span>5</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.08"><span>4</span>.<span>0</span><span>8</span></data></td><td><data value="4.43"><span>4</span>.<span>4</span><span>3</span></data></td>
+              <td>People &amp; Organization Division</td><td>People Operations</td>
+              <td>Learning Specialist</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="6"><span>6</span></data></td><th scope="row">Adinda Dewanti</th>
+              <td><data value="4.25"><span>4</span>.<span>2</span><span>5</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.19"><span>4</span>.<span>1</span><span>9</span></data></td><td><data value="4.31"><span>4</span>.<span>3</span><span>1</span></data></td>
+              <td>Finance, Accounting &amp; Tax</td><td>Tax</td>
+              <td>Senior Tax Reporting, Compliance &amp; Inventory Valuation Coordinator</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="7"><span>7</span></data></td><th scope="row">Joko Larasati</th>
+              <td><data value="4.21"><span>4</span>.<span>2</span><span>1</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.41"><span>4</span>.<span>4</span><span>1</span></data></td><td><data value="4.01"><span>4</span>.<span>0</span><span>1</span></data></td>
+              <td>Product Development</td><td>Design</td>
+              <td>Fashion Designer</td><td><span class="role core">Core</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="8"><span>8</span></data></td><th scope="row">Wira Lestari</th>
+              <td><data value="4.13"><span>4</span>.<span>1</span><span>3</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.04"><span>4</span>.<span>0</span><span>4</span></data></td><td><data value="4.22"><span>4</span>.<span>2</span><span>2</span></data></td>
+              <td>People &amp; Organization Division</td><td>Learning</td>
+              <td>Recruiter</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="9"><span>9</span></data></td><th scope="row">Umar Kusuma</th>
+              <td><data value="4.12"><span>4</span>.<span>1</span><span>2</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.04"><span>4</span>.<span>0</span><span>4</span></data></td><td><data value="4.20"><span>4</span>.<span>2</span><span>0</span></data></td>
+              <td>People &amp; Organization Division</td><td>People Operations</td>
+              <td>Learning Specialist</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="10"><span>1</span><span>0</span></data></td><th scope="row">Kirana Mahendra</th>
+              <td><data value="4.04"><span>4</span>.<span>0</span><span>4</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="3.87"><span>3</span>.<span>8</span><span>7</span></data></td><td><data value="4.21"><span>4</span>.<span>2</span><span>1</span></data></td>
+              <td>Product Development</td><td>Pattern</td>
+              <td>Fashion Designer</td><td><span class="role core">Core</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="11"><span>1</span><span>1</span></data></td><th scope="row">Farah Hartanto</th>
+              <td><data value="4.02"><span>4</span>.<span>0</span><span>2</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.16"><span>4</span>.<span>1</span><span>6</span></data></td><td><data value="3.89"><span>3</span>.<span>8</span><span>9</span></data></td>
+              <td>Creative &amp; Marketing</td><td>Creative</td>
+              <td>Marketing Executive</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="12"><span>1</span><span>2</span></data></td><th scope="row">Mega Ramadhan</th>
+              <td><data value="4.02"><span>4</span>.<span>0</span><span>2</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.11"><span>4</span>.<span>1</span><span>1</span></data></td><td><data value="3.93"><span>3</span>.<span>9</span><span>3</span></data></td>
+              <td>Creative &amp; Marketing</td><td>Creative</td>
+              <td>Marketing Executive</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-a">
+              <td><data value="13"><span>1</span><span>3</span></data></td><th scope="row">Maya Larasati</th>
+              <td><data value="4.00"><span>4</span>.<span>0</span><span>0</span></data></td><td><span class="mark">A</span></td>
+              <td><data value="4.05"><span>4</span>.<span>0</span><span>5</span></data></td><td><data value="3.96"><span>3</span>.<span>9</span><span>6</span></data></td>
+              <td>Brand Management</td><td>Brand Management</td>
+              <td>Buyer</td><td><span class="role core">Core</span></td>
+            </tr>
+            <tr class="grade-b">
+              <td><data value="14"><span>1</span><span>4</span></data></td><th scope="row">Zahra Nugroho</th>
+              <td><data value="3.99"><span>3</span>.<span>9</span><span>9</span></data></td><td><span class="mark">B</span></td>
+              <td><data value="3.80"><span>3</span>.<span>8</span><span>0</span></data></td><td><data value="4.17"><span>4</span>.<span>1</span><span>7</span></data></td>
+              <td>Creative &amp; Marketing</td><td>Digital Marketing</td>
+              <td>Graphic Designer</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-b">
+              <td><data value="15"><span>1</span><span>5</span></data></td><th scope="row">Galih Hartanto</th>
+              <td><data value="3.96"><span>3</span>.<span>9</span><span>6</span></data></td><td><span class="mark">B</span></td>
+              <td><data value="3.83"><span>3</span>.<span>8</span><span>3</span></data></td><td><data value="4.10"><span>4</span>.<span>1</span><span>0</span></data></td>
+              <td>Supply Chain Management</td><td>Sample Room</td>
+              <td>Quality Inspector</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-b">
+              <td><data value="16"><span>1</span><span>6</span></data></td><th scope="row">Vera Wijaya</th>
+              <td><data value="3.95"><span>3</span>.<span>9</span><span>5</span></data></td><td><span class="mark">B</span></td>
+              <td><data value="3.86"><span>3</span>.<span>8</span><span>6</span></data></td><td><data value="4.05"><span>4</span>.<span>0</span><span>5</span></data></td>
+              <td>Information Technology</td><td>Infrastructure</td>
+              <td>IT Support Officer</td><td><span class="role support">Support</span></td>
+            </tr>
+            <tr class="grade-b">
+              <td><data value="17"><span>1</span><span>7</span></data></td><th scope="row">Galih Ramadhan</th>
+              <td><data value="3.94"><span>3</span>.<span>9</span><span>4</span></data></td><td><span class="mark">B</span></td>
+              <td><data value="3.97"><span>3</span>.<span>9</span><span>7</span></data></td><td><data value="3.91"><span>3</span>.<span>9</span><span>1</span></data></td>
+              <td>Product Development</td><td>Pattern</td>
+              <td>Fashion Designer</td><td><span class="role core">Core</span></td>
+            </tr>
+            <tr class="grade-b">
+              <td><data value="18"><span>1</span><span>8</span></data></td><th scope="row">Bayu Puspitasari</th>
+              <td><data value="3.94"><span>3</span>.<span>9</span><span>4</span></data></td><td><span class="mark">B</span></td>
+              <td><data value="3.98"><span>3</span>.<span>9</span><span>8</span></data></td><td><data value="3.89"><span>3</span>.<span>8</span><span>9</span></data></td>
+              <td>E-Commerce</td><td>Marketplace</td>
+              <td>Marketplace Specialist</td><td><span class="role core">Core</span></td>
+            </tr>
+            <tr class="grade-b">
+              <td><data value="19"><span>1</span><span>9</span></data></td><th scope="row">Dewi Hidayat</th>
+              <td><data value="3.94"><span>3</span>.<span>9</span><span>4</span></data></td><td><span class="mark">B</span></td>
+              <td><data value="4.06"><span>4</span>.<span>0</span><span>6</span></data></td><td><data value="3.81"><span>3</span>.<span>8</span><span>1</span></data></td>
+              <td>Brand Management</td><td>Brand Management</td>
+              <td>Jr. Buyer</td><td><span class="role core">Core</span></td>
+            </tr>
+            <tr class="grade-b">
+              <td><data value="20"><span>2</span><span>0</span></data></td><th scope="row">Farah Hidayat</th>
+              <td><data value="3.92"><span>3</span>.<span>9</span><span>2</span></data></td><td><span class="mark">B</span></td>
+              <td><data value="3.81"><span>3</span>.<span>8</span><span>1</span></data></td><td><data value="4.04"><span>4</span>.<span>0</span><span>4</span></data></td>
+              <td>Supply Chain Management</td><td>Import</td>
+              <td>Quality Inspector</td><td><span class="role support">Support</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pages">
+      <p>Page <strong>1</strong> of <strong>18</strong></p>
+      <div>
+        <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>Prev</button>
+        <button type="button">Next<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

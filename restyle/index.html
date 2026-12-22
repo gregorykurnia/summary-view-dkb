@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appraisal report restyle</title>
+<meta name="claude:search" content="Four design directions for restyling a performance appraisal report, shown live beside today's version on laptop and phone. The reader switches between designs and screens, compares what each one changes, and picks one or a mix. All people and scores shown are invented.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: four pictures to choose from, then the chosen design drawn live beside today's, then the comparison. */
+:root{--page:#F6F6F4;--card:#FFFFFF;--ink:#1C1D21;--soft:#5A5C66;--line:#DCDCD8;--accent:#B4381F;--accent-ink:#FFFFFF;--tint:#FBEDE8;--font:"Hanken Grotesk",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#17181B;--card:#212226;--ink:#EFEFEC;--soft:#A9ABB3;--line:#3A3B41;--accent:#F08A6E;--accent-ink:#1C1D21;--tint:#3A2620;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#17181B;--card:#212226;--ink:#EFEFEC;--soft:#A9ABB3;--line:#3A3B41;--accent:#F08A6E;--accent-ink:#1C1D21;--tint:#3A2620;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--font)}
+.wrap{max-width:1560px;margin:0 auto;padding:44px 28px 80px}
+h1{margin:0;font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0;font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+p{margin:0;max-width:68ch}
+.lead{margin-top:12px;color:var(--soft)}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:32px 0 0;padding:0;border:0}
+.pick{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:10px;outline:1px solid var(--line)}
+.pick b{display:block;margin-top:12px;font-size:18px;line-height:1.3}
+.pick span{display:block;color:var(--soft);font-size:15px;line-height:1.45}
+.pick[aria-pressed="true"] img{outline:3px solid var(--accent)}
+.pick[aria-pressed="true"] b{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.mine{margin-top:36px;padding:20px 24px;background:var(--tint);border-radius:12px}
+.mine p{max-width:90ch}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:48px -28px 0;padding:14px 28px;background:var(--page);border-bottom:1px solid var(--line)}
+.bar h2{margin-right:auto}
+.set{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--card);outline:1px solid var(--line)}
+.set button{min-height:40px;padding:0 14px;border:0;border-radius:7px;background:none;color:var(--soft);font:500 15px/1 var(--font);cursor:pointer}
+.set button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.about{margin-top:20px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px;align-items:start}
+.pair.phone{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:48px}
+.pair.solo{grid-template-columns:minmax(0,1fr)}
+.pair.solo.phone{grid-template-columns:minmax(0,390px)}
+.pair.solo .now{display:none}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:10px;font-weight:600}
+.shot{position:relative;overflow:hidden;border-radius:10px;outline:1px solid var(--line);background:#fff}
+.shot img{display:block;width:100%}
+.shot iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.cmp{margin-top:72px}
+.scroll{overflow-x:auto;margin-top:20px}
+table{width:100%;min-width:900px;border-collapse:collapse;font-size:16px;line-height:1.5}
+th,td{padding:14px 20px 14px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead td{border-top:0}
+thead th{border-top:0;font-size:17px}
+tbody th{width:150px;font-weight:600}
+.foot{margin-top:40px;color:var(--soft);font-size:15px}
+@media (max-width:860px){
+ .wrap{padding:28px 16px 56px}h1{font-size:30px}.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+ .bar{position:static;margin-inline:-16px;padding-inline:16px}.bar h2{flex-basis:100%}
+ .pair,.pair.phone{grid-template-columns:minmax(0,1fr);gap:28px}.pair .now{order:2}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Four ways to restyle the appraisal report</h1>
+  <p class="lead">Every version keeps the six tabs, the words, the blue and the grade colours. Polish keeps today’s layout. Step further also rearranges sections. All people and scores here are invented.</p>
+
+  <div class="picks" role="group" aria-label="Design to view">
+    <button class="pick" type="button" data-d="a1" aria-pressed="false"><img src="designs/a1-polish/thumb.jpg" alt="A1 Summary on a laptop"><b>A1 Polish</b><span>Astra 6.3 Max</span></button>
+    <button class="pick" type="button" data-d="a2" aria-pressed="true"><img src="designs/a2-further/thumb.jpg" alt="A2 Summary on a laptop"><b>A2 Step further</b><span>Astra 6.3 Max</span></button>
+    <button class="pick" type="button" data-d="o1" aria-pressed="false"><img src="designs/o1-polish/thumb.jpg" alt="O1 Summary on a laptop"><b>O1 Polish</b><span>Opus 5.6 Max</span></button>
+    <button class="pick" type="button" data-d="o2" aria-pressed="false"><img src="designs/o2-further/thumb.jpg" alt="O2 Summary on a laptop"><b>O2 Step further</b><span>Opus 5.6 Max</span></button>
+  </div>
+
+  <div class="mine"><p><strong>Claude’s suggestion: A2’s Summary with O2’s Employee List.</strong> A2 puts the Ringkasan beside the chart it explains and keeps ordinary bars, which are quick to read. O2’s list is the shorter of the two card lists on a phone, and its sort buttons are clearer.</p></div>
+
+  <div class="bar">
+    <h2 id="name">A2 Step further</h2>
+    <div class="set" role="group" aria-label="Screen"><button type="button" data-s="summary" aria-pressed="true">Summary</button><button type="button" data-s="employee-list" aria-pressed="false">Employee List</button></div>
+    <div class="set" role="group" aria-label="Size"><button type="button" data-w="1440" aria-pressed="true">Laptop</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>
+    <div class="set" role="group" aria-label="View"><button type="button" data-v="pair" aria-pressed="true">Beside today’s</button><button type="button" data-v="solo" aria-pressed="false">Larger, on its own</button></div>
+  </div>
+  <p class="about" id="about"></p>
+  <div class="pair" id="pair">
+    <figure class="now"><figcaption>Today</figcaption><div class="shot"><img id="now" src="current/summary-laptop.png" alt="Today’s Summary on a laptop"></div></figure>
+    <figure><figcaption id="cap">A2</figcaption><div class="shot" id="live"><iframe id="frame" title="The chosen design" src="designs/a2-further/summary.html"></iframe></div></figure>
+  </div>
+
+  <section class="cmp">
+    <h2>How they differ</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+      <thead><tr><td></td><th scope="col">A1 Polish</th><th scope="col">A2 Step further</th><th scope="col">O1 Polish</th><th scope="col">O2 Step further</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Idea</th><td>Today’s layout, with the first two figures given more weight</td><td>The result and its explanation side by side</td><td>Strong colour is kept for grades; counts are grey-blue</td><td>Charts where every small block is one employee</td></tr>
+        <tr><th scope="row">Summary</th><td>Large icons on two cards; Ringkasan in two columns at the bottom</td><td>Ringkasan beside the grade chart; Period and Review Status become a small line</td><td>Period and Review Status become quiet outlines; Ringkasan stays in a blue panel</td><td>Same order as A2, with block charts and no axis numbers</td></tr>
+        <tr><th scope="row">List on a phone</th><td>Table that scrolls sideways, in a short scrolling box</td><td>One block per person with labelled details; the longest page</td><td>Table that scrolls sideways, all 20 people on the page</td><td>One compact card per person, with a row of sort buttons</td></tr>
+        <tr><th scope="row">Font</th><td>DM Sans</td><td>DM Sans</td><td>Instrument Sans</td><td>Figtree</td></tr>
+        <tr><th scope="row">Watch out for</th><td>The icons are the most decorative part of the four designs</td><td>On a phone, the second row of sort labels looks like column headings</td><td>On a phone, column headings scroll out of sight further down the list</td><td>On a phone, the headcount blocks are very thin and hard to tell apart</td></tr>
+      </tbody>
+    </table></div>
+    <p class="foot">Only Summary and Employee List are drawn. The other four tabs follow in the build, in the style you pick. Filters and the year switch are drawn but don’t work here.</p>
+  </section>
+</main>
+<script>
+const D={
+ a1:{n:"A1 Polish",p:"a1-polish",t:"Every section stays in place. Total Karyawan and the most common grade get icons and more weight, the chart key lines up with its bars, and list rows are all the same height.",h:{summary:{1440:1333,390:2577},"employee-list":{1440:1026,390:1195}}},
+ a2:{n:"A2 Step further",p:"a2-further",t:"The two real figures sit on top of the grade chart, with the Ringkasan beside it. Headcount gets a full row, so even the longest division name fits on a laptop. On a phone, each person becomes a block with every detail.",h:{summary:{1440:1493,390:2625},"employee-list":{1440:1699,390:3763}}},
+ o1:{n:"O1 Polish",p:"o1-polish",t:"Every section stays in place. Colour now means a grade, so the teal bars and the amber and blue function badges are gone. The Ringkasan keeps its blue panel, with larger, darker text.",h:{summary:{1440:1454,390:2762},"employee-list":{1440:1558,390:1934}}},
+ o2:{n:"O2 Step further",p:"o2-further",t:"One block is one employee, so the grades, Partial Data and Resigned visibly add up to 360. The Ringkasan sits beside the chart. On a phone, each person becomes a compact card.",h:{summary:{1440:1425,390:2815},"employee-list":{1440:1531,390:3217}}}};
+const st={d:"a2",s:"summary",w:innerWidth<700?390:1440,v:"pair"},$=i=>document.getElementById(i);
+function fit(){const h=D[st.d].h[st.s][st.w],box=$("live"),k=box.clientWidth/st.w,f=$("frame");f.style.width=st.w+"px";f.style.height=h+"px";f.style.transform="scale("+k+")";box.style.height=Math.round(h*k)+"px"}
+function draw(){const d=D[st.d],size=st.w===390?"phone":"laptop",src="designs/"+d.p+"/"+st.s+".html";
+ $("name").textContent=d.n;$("cap").textContent=d.n;$("about").textContent=d.t;
+ if($("frame").getAttribute("src")!==src)$("frame").src=src;
+ $("now").src="current/"+st.s+"-"+size+".png";$("now").alt="Today’s "+(st.s==="summary"?"Summary":"Employee List")+" on a "+size;
+ $("pair").className="pair"+(st.w===390?" phone":"")+(st.v==="solo"?" solo":"");
+ for(const k of["d","s","w","v"])document.querySelectorAll("[data-"+k+"]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[k]===String(st[k]))));fit()}
+document.querySelectorAll("[data-d],[data-s],[data-w],[data-v]").forEach(b=>b.addEventListener("click",()=>{for(const k of["d","s","w","v"])if(b.dataset[k])st[k]=k==="w"?+b.dataset[k]:b.dataset[k];draw()}));
+new ResizeObserver(fit).observe($("live"));draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Polish: the same report, with colour kept for the grades
+- **Idea:** every section stays where it is, but colour now means a grade, grey-blue means a count and deep blue means "selected", so the figures, the grades and the Ringkasan lead.
+- **Font:** Instrument Sans, one variable family: normal width for reading, 90% width in the table so long names fit. Figures line up in every column.
+- **Colours:** text #0E212F (the DEUS logo's navy), page #F2F6FA, blue #0A4DCB, Ringkasan panel #E4EEFE, counts #7A94B2. Grade bars: S #8967D7, A #2BA376, B #4080E4, C #E79E32, D #DC4849, each with a pale tint that holds its letter.
+- **Summary:** Period and Review Status became quiet outlines, so 360 and grade B lead. Grade names sit under their bars, which ends the wrapped legend and fills the empty band. Teal is gone, and the Ringkasan is dark text at 16 to 17px in two columns.
+- **Employee List:** all rows are the same height, the filters and the count share one line, the sorted column is a pale blue band, and Core and Support are neutral. All 20 people show without a second scroll box.
+- **While scrolling:** the company name moves away and the tabs stay. On a laptop the table's column headings stay too; on a phone the names stay when you scroll sideways.
+- **Division Breakdown:** rings in the new grade shades, with Partial Data and Resigned in two greys; letter chips replace the dots; the passing-rate bar turns grey-blue, because it is a rate and not a grade.
+- **Score Analysis:** 2025 bars in pale grey-blue beside 2026 in grade colours, with chip and name under each pair as on Summary; its tables follow the Employee List and its Indonesian note follows the Ringkasan.
+- **Performance by Period:** each period is the Summary chart made smaller, without its inner border; the S1, S2 and Q1 to Q3 labels turn neutral, so only grades have colour; Insight Periode follows the Ringkasan.
+- **Talent Mapping:** the four boxes keep their colours as pale tints, with a dark name and a 52px figure; the switches copy the year switch with a white selected part; "not mapped" uses the Ringkasan blue.
