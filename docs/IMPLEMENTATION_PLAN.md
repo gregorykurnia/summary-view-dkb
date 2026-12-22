@@ -104,7 +104,7 @@ Nobody has an S in either year. Headcount: 352 in 2025 (157 Core, 195 Support), 
 |---|---|---|---|---|
 | 1.1 | Make the 2026 scores and counts tally [look] | Opus 5.6 High | Ordinary screens, first of the alternation | 22 Dec 2026 |
 | 1.2 | Supply Chain team filter and the Talent Mapping division list [look] | GPT-6.3 Astra High | Ordinary screens, alternation | 22 Dec 2026 |
-| 1.3 | Import 2025 and the shared counting code [no look] | Opus 5.6 High | Import, first of the risky alternation | |
+| 1.3 | Import 2025 and the shared counting code [no look] | Opus 5.6 High | Import, first of the risky alternation | 22 Dec 2026 |
 | 1.4 | Year switch on Summary, Division Breakdown and Performance by Period [look] | Opus 5.6 High | Ordinary screens, alternation | 22 Dec 2026 |
 | 1.5 | 2025 on Employee List and Score Analysis [look] | GPT-6.3 Astra High | Ordinary screens, alternation | 22 Dec 2026 |
 | 1.6 | Growth per grade in Score Analysis [look] | Opus 5.6 High | Ordinary screens, alternation | 22 Dec 2026 |
@@ -318,8 +318,7 @@ keyboard. Done when the open explanation at 390, 768 and 1440 fits the viewport 
 figures or labels, measured in the browser and checked in a screenshot. Verify both years.
 
 ## Owner steps (gate the release, not the build)
-- [ ] *owner* Row 1.3: decide whether `data/pa-2025-employees.csv` goes to GitHub, given who can see the repository. It is only on the
-  build machine, left out of git by `.git/info/exclude`; a build anywhere else fails without it. Then commit it and tick 1.3.
+- [x] *owner* Row 1.3: `data/pa-2025-employees.csv` goes to GitHub, and the repository stays public (owner, 22 Dec 2026).
 - [ ] *owner* Confirm D1.
 - [ ] *owner* Release: merge `history-2025` into `main`, before the client's meeting on 8 January 2027.
 - [ ] *owner* On 18 January 2027, fill in both ratings in `lib/company-kpi.ts` and release again; the notes and the default
