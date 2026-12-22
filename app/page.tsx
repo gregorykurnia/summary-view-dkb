@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type FocusEvent } from 'react';
 import Image from 'next/image';
 import SummaryTab from '@/components/SummaryTab';
 import DivisionTab from '@/components/DivisionTab';
@@ -24,6 +24,18 @@ const NOTES_2025: Partial<Record<Tab, string>> = { Summary: LEAVERS_NOTE, 'Divis
 
 /** One year's results. Each year has its own, so one never waits for, fails with or shows the other. */
 type Result = { status: 'loading' } | { status: 'error' } | { status: 'ready'; employees: Employee[] };
+
+/** Tabbing past the tabs scrolls their row on narrow screens. On leaving it, bring the open tab back into view. */
+function showActiveTab(e: FocusEvent<HTMLElement>) {
+  if (e.currentTarget.contains(e.relatedTarget)) return;
+  const row = e.currentTarget.parentElement;
+  const tab = e.currentTarget.querySelector('[aria-current]');
+  if (!row || !tab) return;
+  const r = row.getBoundingClientRect();
+  const t = tab.getBoundingClientRect();
+  if (t.left < r.left) row.scrollLeft += t.left - r.left - 16;
+  else if (t.right > r.right) row.scrollLeft += t.right - r.right + 16;
+}
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<Tab>('Summary');
@@ -82,10 +94,11 @@ export default function Dashboard() {
             </div>
             {/* Tabs */}
             <div className="mt-3 -mb-4 -mx-4 sm:-mx-6 overflow-x-auto no-scrollbar">
-              <nav className="flex gap-0 px-4 sm:px-6 w-max sm:w-auto">
+              <nav className="flex gap-0 px-4 sm:px-6 w-max sm:w-auto" onBlur={showActiveTab}>
                 {TABS.map(tab => (
                   <button
                     key={tab}
+                    aria-current={activeTab === tab ? 'page' : undefined}
                     onClick={() => setActiveTab(tab)}
                     className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                       activeTab === tab

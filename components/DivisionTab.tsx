@@ -76,7 +76,7 @@ function DivisionCard({ division, employees, subgroups }: { division: string; em
     : [];
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
+    <div className="flex flex-col bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
       <div className="mb-3">
         <h3 className="text-sm font-semibold text-gray-800 leading-tight">
           {division}
@@ -134,13 +134,16 @@ function DivisionCard({ division, employees, subgroups }: { division: string; em
         ))}
       </div>
 
-      <div className="mt-4 pt-3 border-t border-gray-100">
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-gray-500">Passing rate (B & above, of {graded} graded)</span>
-          <span className="font-semibold text-blue-600">{passingRate}%</span>
-        </div>
-        <div className="mt-1.5 h-1.5 bg-gray-100 rounded-full overflow-hidden">
-          <div className="h-full bg-blue-500 rounded-full" style={{ width: `${passingRate}%` }} />
+      {/* At the bottom of the card, so the rates in a row line up. */}
+      <div className="mt-auto pt-4">
+        <div className="border-t border-gray-100 pt-3">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-gray-500">Passing rate (B & above, of {graded} graded)</span>
+            <span className="font-semibold text-blue-600">{passingRate}%</span>
+          </div>
+          <div className="mt-1.5 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-full bg-blue-500 rounded-full" style={{ width: `${passingRate}%` }} />
+          </div>
         </div>
       </div>
     </div>
