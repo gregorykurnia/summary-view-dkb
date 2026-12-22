@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Appraisal report restyle</title>
-<meta name="claude:search" content="Four design directions for restyling a performance appraisal report, shown live beside today's version on laptop and phone. The reader switches between designs and screens, compares what each one changes, and picks one or a mix. All people and scores shown are invented.">
+<meta name="claude:search" content="Four design directions and one mix for restyling a performance appraisal report, shown live beside today's version on laptop and phone. The reader switches between designs and screens, compares what each one changes, and picks one or a mix. All people and scores shown are invented.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: four pictures to choose from, then the chosen design drawn live beside today's, then the comparison. */
@@ -18,7 +18,7 @@ h1{margin:0;font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.02e
 h2{margin:0;font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 p{margin:0;max-width:68ch}
 .lead{margin-top:12px;color:var(--soft)}
-.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:32px 0 0;padding:0;border:0}
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin:32px 0 0;padding:0;border:0}
 .pick{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:10px;outline:1px solid var(--line)}
 .pick b{display:block;margin-top:12px;font-size:18px;line-height:1.3}
@@ -53,7 +53,7 @@ thead th{border-top:0;font-size:17px}
 tbody th{width:150px;font-weight:600}
 .foot{margin-top:40px;color:var(--soft);font-size:15px}
 @media (max-width:860px){
- .wrap{padding:28px 16px 56px}h1{font-size:30px}.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+ .wrap{padding:28px 16px 56px}h1{font-size:30px}.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.pick:first-child{grid-column:1/-1}
  .bar{position:static;margin-inline:-16px;padding-inline:16px}.bar h2{flex-basis:100%}
  .pair,.pair.phone{grid-template-columns:minmax(0,1fr);gap:28px}.pair .now{order:2}
 }
@@ -61,20 +61,21 @@ tbody th{width:150px;font-weight:600}
 </head>
 <body>
 <main class="wrap">
-  <h1>Four ways to restyle the appraisal report</h1>
-  <p class="lead">Every version keeps the six tabs, the words, the blue and the grade colours. Polish keeps today’s layout. Step further also rearranges sections. All people and scores here are invented.</p>
+  <h1>The mix, and the four designs it came from</h1>
+  <p class="lead">The mix is A2’s Summary with O2’s Employee List. Every version keeps the six tabs, the words, the blue and the grade colours. Polish keeps today’s layout. Step further also rearranges sections. All people and scores here are invented.</p>
 
   <div class="picks" role="group" aria-label="Design to view">
+    <button class="pick" type="button" data-d="m1" aria-pressed="true"><img src="designs/m1-mix/thumb.jpg" alt="Mix, Summary on a laptop"><b>Mix</b><span>A2 Summary, O2 list</span></button>
     <button class="pick" type="button" data-d="a1" aria-pressed="false"><img src="designs/a1-polish/thumb.jpg" alt="A1 Summary on a laptop"><b>A1 Polish</b><span>Astra 6.3 Max</span></button>
-    <button class="pick" type="button" data-d="a2" aria-pressed="true"><img src="designs/a2-further/thumb.jpg" alt="A2 Summary on a laptop"><b>A2 Step further</b><span>Astra 6.3 Max</span></button>
+    <button class="pick" type="button" data-d="a2" aria-pressed="false"><img src="designs/a2-further/thumb.jpg" alt="A2 Summary on a laptop"><b>A2 Step further</b><span>Astra 6.3 Max</span></button>
     <button class="pick" type="button" data-d="o1" aria-pressed="false"><img src="designs/o1-polish/thumb.jpg" alt="O1 Summary on a laptop"><b>O1 Polish</b><span>Opus 5.6 Max</span></button>
     <button class="pick" type="button" data-d="o2" aria-pressed="false"><img src="designs/o2-further/thumb.jpg" alt="O2 Summary on a laptop"><b>O2 Step further</b><span>Opus 5.6 Max</span></button>
   </div>
 
-  <div class="mine"><p><strong>Claude’s suggestion: A2’s Summary with O2’s Employee List.</strong> A2 puts the Ringkasan beside the chart it explains and keeps ordinary bars, which are quick to read. O2’s list is the shorter of the two card lists on a phone, and its sort buttons are clearer.</p></div>
+  <div class="mine"><p><strong>What changed to make the two fit.</strong> Both screens now share A2’s header and colours, and O2’s font, Figtree. The tabs stay in place while you scroll, with the list’s headings or sort buttons right under them.</p></div>
 
   <div class="bar">
-    <h2 id="name">A2 Step further</h2>
+    <h2 id="name">Mix</h2>
     <div class="set" role="group" aria-label="Screen"><button type="button" data-s="summary" aria-pressed="true">Summary</button><button type="button" data-s="employee-list" aria-pressed="false">Employee List</button></div>
     <div class="set" role="group" aria-label="Size"><button type="button" data-w="1440" aria-pressed="true">Laptop</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>
     <div class="set" role="group" aria-label="View"><button type="button" data-v="pair" aria-pressed="true">Beside today’s</button><button type="button" data-v="solo" aria-pressed="false">Larger, on its own</button></div>
@@ -82,11 +83,11 @@ tbody th{width:150px;font-weight:600}
   <p class="about" id="about"></p>
   <div class="pair" id="pair">
     <figure class="now"><figcaption>Today</figcaption><div class="shot"><img id="now" src="current/summary-laptop.png" alt="Today’s Summary on a laptop"></div></figure>
-    <figure><figcaption id="cap">A2</figcaption><div class="shot" id="live"><iframe id="frame" title="The chosen design" src="designs/a2-further/summary.html"></iframe></div></figure>
+    <figure><figcaption id="cap">Mix</figcaption><div class="shot" id="live"><iframe id="frame" title="The chosen design" src="designs/m1-mix/summary.html"></iframe></div></figure>
   </div>
 
   <section class="cmp">
-    <h2>How they differ</h2>
+    <h2>How the four originals differ</h2>
     <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
       <thead><tr><td></td><th scope="col">A1 Polish</th><th scope="col">A2 Step further</th><th scope="col">O1 Polish</th><th scope="col">O2 Step further</th></tr></thead>
       <tbody>
@@ -102,11 +103,12 @@ tbody th{width:150px;font-weight:600}
 </main>
 <script>
 const D={
+ m1:{n:"Mix",p:"m1-mix",t:"A2’s Summary puts the Ringkasan beside the grade chart and keeps ordinary bars. O2’s Employee List keeps filters, table and pages in one panel, and shows each person as a compact card on a phone.",h:{"summary": {"390": 2617, "1440": 1494}, "employee-list": {"390": 3179, "1440": 1522}}},
  a1:{n:"A1 Polish",p:"a1-polish",t:"Every section stays in place. Total Karyawan and the most common grade get icons and more weight, the chart key lines up with its bars, and list rows are all the same height.",h:{summary:{1440:1333,390:2577},"employee-list":{1440:1026,390:1195}}},
  a2:{n:"A2 Step further",p:"a2-further",t:"The two real figures sit on top of the grade chart, with the Ringkasan beside it. Headcount gets a full row, so even the longest division name fits on a laptop. On a phone, each person becomes a block with every detail.",h:{summary:{1440:1493,390:2625},"employee-list":{1440:1699,390:3763}}},
  o1:{n:"O1 Polish",p:"o1-polish",t:"Every section stays in place. Colour now means a grade, so the teal bars and the amber and blue function badges are gone. The Ringkasan keeps its blue panel, with larger, darker text.",h:{summary:{1440:1454,390:2762},"employee-list":{1440:1558,390:1934}}},
  o2:{n:"O2 Step further",p:"o2-further",t:"One block is one employee, so the grades, Partial Data and Resigned visibly add up to 360. The Ringkasan sits beside the chart. On a phone, each person becomes a compact card.",h:{summary:{1440:1425,390:2815},"employee-list":{1440:1531,390:3217}}}};
-const st={d:"a2",s:"summary",w:innerWidth<700?390:1440,v:"pair"},$=i=>document.getElementById(i);
+const st={d:"m1",s:"summary",w:innerWidth<700?390:1440,v:"pair"},$=i=>document.getElementById(i);
 function fit(){const h=D[st.d].h[st.s][st.w],box=$("live"),k=box.clientWidth/st.w,f=$("frame");f.style.width=st.w+"px";f.style.height=h+"px";f.style.transform="scale("+k+")";box.style.height=Math.round(h*k)+"px"}
 function draw(){const d=D[st.d],size=st.w===390?"phone":"laptop",src="designs/"+d.p+"/"+st.s+".html";
  $("name").textContent=d.n;$("cap").textContent=d.n;$("about").textContent=d.t;
