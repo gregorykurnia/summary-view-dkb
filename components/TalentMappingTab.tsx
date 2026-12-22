@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { Level, Semester, TalentRow } from '@/lib/talent2026';
+import { requestTalent, type TalentResult } from '@/lib/talent-request';
 
 type Box = 'Empower' | 'Guide' | 'Motivate' | 'Direct';
 type Selection = Box | 'Not mapped' | null;
@@ -65,18 +66,43 @@ function Segmented<T extends string>({ value, options, onChange, label }: {
 }
 
 export default function TalentMappingTab() {
-  const [rows, setRows] = useState<TalentRow[] | null>(null);
+  const [result, setResult] = useState<TalentResult>('loading');
+
+  useEffect(() => {
+    if (result === 'loading') return requestTalent(setResult);
+  }, [result]);
+
+  if (result === 'loading') {
+    return <div role="status" className="flex min-h-64 items-center justify-center text-sm text-gray-500">Loading talent mapping…</div>;
+  }
+  if (result === 'error') {
+    return (
+      <div role="alert" className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-xl border border-gray-100 bg-white p-6 text-center shadow-sm">
+        <div>
+          <p className="text-base font-semibold text-gray-900">Talent Mapping didn’t load</p>
+          <p className="mt-1 text-sm text-gray-600">Check your connection, then try again.</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setResult('loading')}
+          className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
+  return <TalentMapping rows={normalizeDivisions(result)} />;
+}
+
+function TalentMapping({ rows }: { rows: TalentRow[] }) {
   const [semester, setSemester] = useState<Semester>('S2');
   const [fn, setFn] = useState<FunctionFilter>('All');
   const [division, setDivision] = useState('All');
   const [selected, setSelected] = useState<Selection>(null);
 
-  useEffect(() => {
-    fetch('/api/talent-data').then(r => r.json()).then(normalizeDivisions).then(setRows);
-  }, []);
-
   const scoped = useMemo(
-    () => (rows ?? []).filter(r => inScope(r, semester, fn)),
+    () => rows.filter(r => inScope(r, semester, fn)),
     [rows, semester, fn],
   );
 
@@ -88,7 +114,7 @@ export default function TalentMappingTab() {
   function changeScope(nextSemester: Semester, nextFn: FunctionFilter) {
     setSemester(nextSemester);
     setFn(nextFn);
-    if (division !== 'All' && !rows?.some(r => r.division === division && inScope(r, nextSemester, nextFn))) {
+    if (division !== 'All' && !rows.some(r => r.division === division && inScope(r, nextSemester, nextFn))) {
       setDivision('All');
     }
   }
@@ -115,10 +141,6 @@ export default function TalentMappingTab() {
       .filter(r => (selected === 'Not mapped' ? boxOf(r) === null : boxOf(r) === selected))
       .sort((a, b) => a.division.localeCompare(b.division) || a.name.localeCompare(b.name));
   }, [filtered, selected]);
-
-  if (!rows) {
-    return <div className="flex items-center justify-center h-64 text-gray-400 text-sm">Loading talent mapping…</div>;
-  }
 
   const pct = (n: number) => (counts.mapped ? Math.round((n / counts.mapped) * 100) : 0);
   const toggle = (s: Selection) => setSelected(cur => (cur === s ? null : s));
