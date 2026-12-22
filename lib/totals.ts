@@ -34,8 +34,18 @@ export type Group = 'all' | 'core' | 'support';
 
 /** How many people of a group got each grade in a period. */
 export function countGrades(employees: Employee[], group: Group, period: Period): PeriodBucket {
+  return bucket(groupScores(employees, group, period));
+}
+
+/** The average of a group's scores in a period, unrounded; null when nobody was scored. */
+export function averageScore(employees: Employee[], group: Group, period: Period): number | null {
+  const scores = groupScores(employees, group, period).filter(s => s !== null);
+  return scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+}
+
+function groupScores(employees: Employee[], group: Group, period: Period): (number | null)[] {
   const people = group === 'all' ? employees : employees.filter(e => e.isCore === (group === 'core'));
-  return bucket(people.map(e => e[period]));
+  return people.map(e => e[period]);
 }
 
 export interface PeriodData {

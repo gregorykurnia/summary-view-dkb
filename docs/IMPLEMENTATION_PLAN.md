@@ -107,7 +107,7 @@ Nobody has an S in either year. Headcount: 352 in 2025 (157 Core, 195 Support), 
 | 1.3 | Import 2025 and the shared counting code [no look] | Opus 5.6 High | Import, first of the risky alternation | |
 | 1.4 | Year switch on Summary, Division Breakdown and Performance by Period [look] | Opus 5.6 High | Ordinary screens, alternation | 22 Dec 2026 |
 | 1.5 | 2025 on Employee List and Score Analysis [look] | GPT-6.3 Astra High | Ordinary screens, alternation | 22 Dec 2026 |
-| 1.6 | Growth per grade in Score Analysis [look] | Opus 5.6 High | Ordinary screens, alternation | |
+| 1.6 | Growth per grade in Score Analysis [look] | Opus 5.6 High | Ordinary screens, alternation | 22 Dec 2026 |
 | R1 | Phase 1 review [look] | GPT-6.3 Astra High | Mostly Claude-built, so reviewed across families | |
 
 ### 1.1 Make the 2026 scores and counts tally

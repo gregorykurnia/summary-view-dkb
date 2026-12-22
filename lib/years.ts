@@ -6,6 +6,9 @@ export type Year = 2026 | 2025;
 /** In the order the switch shows them; the first is the one a visit starts on. */
 export const YEARS: readonly Year[] = [2026, 2025];
 
+/** One year's results. Each year has its own, so one never waits for, fails with or shows the other. */
+export type YearResult = { status: 'loading' } | { status: 'error' } | { status: 'ready'; employees: Employee[] };
+
 const SOURCE: Record<Year, string> = { 2026: '/api/pa-data', 2025: '/api/pa-2025-data' };
 
 /** Without an answer after this long, the year counts as failed, so Try again appears. */

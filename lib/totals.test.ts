@@ -8,7 +8,7 @@ import { SCORED_GRADES } from './grades.ts';
 import { loadEmployees, type Employee } from './pa2026.ts';
 import { loadEmployees2025 } from './pa2025.ts';
 import { quarterText } from './ringkasan.ts';
-import { bucket, countGrades, growth, periodCounts, type Group, type Period, type PeriodBucket } from './totals.ts';
+import { averageScore, bucket, countGrades, growth, periodCounts, type Group, type Period, type PeriodBucket } from './totals.ts';
 
 // Failing checks print counts only: compare numbers here, never whole people.
 const NO_RATINGS = {};
@@ -41,11 +41,7 @@ const FACTS: [string, Employee[], Period, Group, number[], string][] = [
 for (const [year, people, period, group, expected, average] of FACTS) {
   test(`facts: ${year} ${period}, ${group}`, () => {
     assert.deepEqual(spread(countGrades(people, group, period)), expected);
-    const scores = people
-      .filter(e => group === 'all' || e.isCore === (group === 'core'))
-      .map(e => e[period])
-      .filter(s => s !== null);
-    assert.equal((scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2), average);
+    assert.equal(averageScore(people, group, period)?.toFixed(2), average);
   });
 }
 

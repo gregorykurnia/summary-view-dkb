@@ -5,12 +5,12 @@ import Image from 'next/image';
 import SummaryTab from '@/components/SummaryTab';
 import DivisionTab from '@/components/DivisionTab';
 import EmployeeTable from '@/components/EmployeeTable';
+import GrowthSection from '@/components/GrowthSection';
 import ScoreAnalysisTab from '@/components/ScoreAnalysisTab';
 import PeriodTab from '@/components/PeriodTab';
 import TalentMappingTab from '@/components/TalentMappingTab';
 import YearSwitch from '@/components/YearSwitch';
-import type { Employee } from '@/lib/pa2026';
-import { fetchYear, type Year } from '@/lib/years';
+import { fetchYear, YEARS, type Year, type YearResult } from '@/lib/years';
 
 const TABS = ['Summary', 'Division Breakdown', 'Employee List', 'Score Analysis', 'Performance by Period', 'Talent Mapping'] as const;
 type Tab = (typeof TABS)[number];
@@ -18,9 +18,6 @@ type Tab = (typeof TABS)[number];
 /** 2025's scores were recorded with everyone still in; 2026 gives people who resigned no year score. */
 const LEAVERS_NOTE = 'Includes people who have since left.';
 const NOTES_2025: Partial<Record<Tab, string>> = { Summary: LEAVERS_NOTE, 'Division Breakdown': LEAVERS_NOTE };
-
-/** One year's results. Each year has its own, so one never waits for, fails with or shows the other. */
-type Result = { status: 'loading' } | { status: 'error' } | { status: 'ready'; employees: Employee[] };
 
 /** Tabbing past the tabs scrolls their row on narrow screens. On leaving it, bring the open tab back into view. */
 function showActiveTab(e: FocusEvent<HTMLElement>) {
@@ -38,7 +35,7 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<Tab>('Summary');
   /** The choice in the switch. It is kept while a tab without the switch is open. */
   const [chosenYear, setChosenYear] = useState<Year>(2026);
-  const [results, setResults] = useState<Partial<Record<Year, Result>>>({});
+  const [results, setResults] = useState<Partial<Record<Year, YearResult>>>({});
   const requested = useRef(new Set<Year>());
 
   const hasSwitch = activeTab !== 'Talent Mapping';
@@ -48,7 +45,7 @@ export default function Dashboard() {
   const load = useCallback((y: Year) => {
     if (requested.current.has(y)) return;
     requested.current.add(y);
-    const set = (r: Result) => setResults(all => ({ ...all, [y]: r }));
+    const set = (r: YearResult) => setResults(all => ({ ...all, [y]: r }));
     set({ status: 'loading' });
     fetchYear(y).then(
       employees => set({ status: 'ready', employees }),
@@ -60,9 +57,11 @@ export default function Dashboard() {
   }, []);
 
   // A year is fetched the first time it is shown; after a failure, only by Try again.
+  // Score Analysis compares the two years, so it always needs both.
   useEffect(() => {
     if (!results[year]) load(year);
-  }, [year, results, load]);
+    if (activeTab === 'Score Analysis') YEARS.forEach(y => { if (!results[y]) load(y); });
+  }, [activeTab, year, results, load]);
 
   return (
     <>
@@ -119,6 +118,12 @@ export default function Dashboard() {
               {year === 2025 && result.status === 'ready' && NOTES_2025[activeTab] && (
                 <p className="text-sm text-gray-600">{NOTES_2025[activeTab]}</p>
               )}
+            </div>
+          )}
+          {/* Outside the chosen year's content, so changing or losing that year leaves the comparison alone. */}
+          {activeTab === 'Score Analysis' && (
+            <div className="mb-6">
+              <GrowthSection from={results[2025]} to={results[2026]} onRetry={load} />
             </div>
           )}
           {activeTab === 'Talent Mapping' ? (
