@@ -7,3 +7,4 @@
 - Division Breakdown: rings sit lower on cards with team filters. The filters belong above the ring they change, and cards without them get no blank band.
 - Percentages next to counts are rounded to whole numbers, so a list can add up to 99% or 101%.
 - Summary sentences in the blue boxes are in Indonesian while labels, notes and tables are in English, on every tab.
+- Employee List: rows scroll inside the card, so a row may be cut at the bottom of the screen or pass underneath the sticky header. Every row can be scrolled fully into view.
