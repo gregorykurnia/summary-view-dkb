@@ -3,3 +3,10 @@ One header, font (Figtree, real tabular figures) and set of colours for both scr
 The Employee List keeps O2's layout: filters, count, table and pages in one panel on a laptop, a compact card per person on a phone.
 The name row scrolls away and the tabs stay, so the list's headings or sort buttons stay in sight under them.
 On Summary, bold figures are all dark (two were blue, like links) and don't split over two lines on a laptop.
+
+## The other four tabs (GPT-6.3 Astra Max, brief: `../../brief-other-tabs.md`)
+- **Division Breakdown** replaces the rings with equal-width strips, sized by headcount within each division. Shared headings align grade counts, neutral status markers and passing rates. Team filters sit in their own division’s row.
+- **Score Analysis** pairs quieter 2025 bars with 2026 grade colours and highlights both 2026 table columns. The bars turn horizontal on phones to fit the percentages. A three-part results band includes the closed deviation explanation. Both employee lists run in full.
+- **Performance by Period** uses one panel per group. Thin dividers separate plots on a common 0–60% scale. Period headings pair with sample sizes. An outlined light bulb introduces the three Insight paragraphs, which stack on phones.
+- **Talent Mapping** keeps Will vertical and Skill horizontal with labelled rules. The filter row replaces the year switch. Tinted boxes use chevrons, with a check and outline for the selected box. The unmapped row stays closed.
+- **Empower** is a separate open view with the first ten S2 employees and a soft fade to show the list continues. Division and team stack under each name on phones.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Appraisal report restyle</title>
-<meta name="claude:search" content="Four design directions and one mix for restyling a performance appraisal report, shown live beside today's version on laptop and phone. The reader switches between designs and screens, compares what each one changes, and picks one or a mix. All people and scores shown are invented.">
+<meta name="claude:search" content="A restyle of a performance appraisal report, with all six tabs of the chosen mix and the four designs it came from, shown live beside today's version on laptop and phone. The reader switches between designs, tabs and screen sizes and compares each with today. All people and scores shown are invented.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: four pictures to choose from, then the chosen design drawn live beside today's, then the comparison. */
@@ -33,7 +33,8 @@ p{margin:0;max-width:68ch}
 .set{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--card);outline:1px solid var(--line)}
 .set button{min-height:40px;padding:0 14px;border:0;border-radius:7px;background:none;color:var(--soft);font:500 15px/1 var(--font);cursor:pointer}
 .set button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.about{margin-top:20px}
+.tabs{flex-wrap:wrap;width:fit-content;max-width:100%;margin-top:20px}.tabs button[hidden]{display:none}
+.about{margin-top:20px;min-height:3.1em}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px;align-items:start}
 .pair.phone{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:48px}
 .pair.solo{grid-template-columns:minmax(0,1fr)}
@@ -61,24 +62,27 @@ tbody th{width:150px;font-weight:600}
 </head>
 <body>
 <main class="wrap">
-  <h1>The mix, and the four designs it came from</h1>
-  <p class="lead">The mix is A2’s Summary with O2’s Employee List. Every version keeps the six tabs, the words, the blue and the grade colours. Polish keeps today’s layout. Step further also rearranges sections. All people and scores here are invented.</p>
+  <h1>The new look on all six tabs</h1>
+  <p class="lead">The mix is A2’s Summary with O2’s Employee List, and Astra 6.3 Max drew the other four tabs to match. The tabs inside the design work, so you can click through it. All people and scores here are invented.</p>
 
   <div class="picks" role="group" aria-label="Design to view">
-    <button class="pick" type="button" data-d="m1" aria-pressed="true"><img src="designs/m1-mix/thumb.jpg" alt="Mix, Summary on a laptop"><b>Mix</b><span>A2 Summary, O2 list</span></button>
+    <button class="pick" type="button" data-d="m1" aria-pressed="true"><img src="designs/m1-mix/thumb.jpg" alt="Mix, Summary on a laptop"><b>Mix</b><span>All six tabs</span></button>
     <button class="pick" type="button" data-d="a1" aria-pressed="false"><img src="designs/a1-polish/thumb.jpg" alt="A1 Summary on a laptop"><b>A1 Polish</b><span>Astra 6.3 Max</span></button>
     <button class="pick" type="button" data-d="a2" aria-pressed="false"><img src="designs/a2-further/thumb.jpg" alt="A2 Summary on a laptop"><b>A2 Step further</b><span>Astra 6.3 Max</span></button>
     <button class="pick" type="button" data-d="o1" aria-pressed="false"><img src="designs/o1-polish/thumb.jpg" alt="O1 Summary on a laptop"><b>O1 Polish</b><span>Opus 5.6 Max</span></button>
     <button class="pick" type="button" data-d="o2" aria-pressed="false"><img src="designs/o2-further/thumb.jpg" alt="O2 Summary on a laptop"><b>O2 Step further</b><span>Opus 5.6 Max</span></button>
   </div>
 
-  <div class="mine"><p><strong>What changed to make the two fit.</strong> Both screens now share A2’s header and colours, and O2’s font, Figtree. The tabs stay in place while you scroll, with the list’s headings or sort buttons right under them.</p></div>
+  <div class="mine"><p><strong>What stays the same as today:</strong> the tabs and their order, every number and note, the Indonesian summaries, and the colour family of each grade and talent box.</p></div>
 
   <div class="bar">
     <h2 id="name">Mix</h2>
-    <div class="set" role="group" aria-label="Screen"><button type="button" data-s="summary" aria-pressed="true">Summary</button><button type="button" data-s="employee-list" aria-pressed="false">Employee List</button></div>
+    
     <div class="set" role="group" aria-label="Size"><button type="button" data-w="1440" aria-pressed="true">Laptop</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>
     <div class="set" role="group" aria-label="View"><button type="button" data-v="pair" aria-pressed="true">Beside today’s</button><button type="button" data-v="solo" aria-pressed="false">Larger, on its own</button></div>
+  </div>
+  <div class="set tabs" role="group" aria-label="Tab">
+    <button type="button" data-s="summary" aria-pressed="true">Summary</button><button type="button" data-s="division-breakdown" aria-pressed="false">Division Breakdown</button><button type="button" data-s="employee-list" aria-pressed="false">Employee List</button><button type="button" data-s="score-analysis" aria-pressed="false">Score Analysis</button><button type="button" data-s="performance-by-period" aria-pressed="false">Performance by Period</button><button type="button" data-s="talent-mapping" aria-pressed="false">Talent Mapping</button><button type="button" data-s="talent-mapping-open" aria-pressed="false">Talent Mapping, box open</button>
   </div>
   <p class="about" id="about"></p>
   <div class="pair" id="pair">
@@ -98,25 +102,35 @@ tbody th{width:150px;font-weight:600}
         <tr><th scope="row">Watch out for</th><td>The icons are the most decorative part of the four designs</td><td>On a phone, the second row of sort labels looks like column headings</td><td>On a phone, column headings scroll out of sight further down the list</td><td>On a phone, the headcount blocks are very thin and hard to tell apart</td></tr>
       </tbody>
     </table></div>
-    <p class="foot">Only Summary and Employee List are drawn. The other four tabs follow in the build, in the style you pick. Filters and the year switch are drawn but don’t work here.</p>
+    <p class="foot">The four originals only have Summary and Employee List. Filters, team buttons and the year switch are drawn but don’t work here.</p>
   </section>
 </main>
 <script>
 const D={
- m1:{n:"Mix",p:"m1-mix",t:"A2’s Summary puts the Ringkasan beside the grade chart and keeps ordinary bars. O2’s Employee List keeps filters, table and pages in one panel, and shows each person as a compact card on a phone.",h:{"summary": {"390": 2617, "1440": 1494}, "employee-list": {"390": 3179, "1440": 1522}}},
+ m1:{n:"Mix",p:"m1-mix",t:{
+  summary:"The Ringkasan sits beside the grade chart. Period and Review Status become a small line next to the year switch.",
+  "division-breakdown":"The 13 cards with rings become two tables, so divisions can be compared straight down a column. Each strip shows a division’s grades, and the team filters sit under their own division.",
+  "employee-list":"Filters, table and pages share one panel. On a phone, each person becomes a compact card with sort buttons above.",
+  "score-analysis":"The growth chart and its table sit side by side, with 2025 in quiet grey-blue. All 13 top performers show without a second scroll bar.",
+  "performance-by-period":"The boxes inside boxes are gone. Every chart uses the same scale, so bars can be compared across periods.",
+  "talent-mapping":"The four boxes keep their places, names and colours. The axes are clearer, and each box shows that it opens.",
+  "talent-mapping-open":"What you see after choosing Empower: the box is marked and its people are listed below. The list has 127 people and is cut short here."},
+  h:{"summary":{"390":2617,"1440":1494},"division-breakdown":{"390":3776,"1440":1813},"employee-list":{"390":3179,"1440":1522},"score-analysis":{"390":4482,"1440":2444},"performance-by-period":{"390":3498,"1440":1934},"talent-mapping":{"390":801,"1440":879},"talent-mapping-open":{"390":1828,"1440":1563}}},
  a1:{n:"A1 Polish",p:"a1-polish",t:"Every section stays in place. Total Karyawan and the most common grade get icons and more weight, the chart key lines up with its bars, and list rows are all the same height.",h:{summary:{1440:1333,390:2577},"employee-list":{1440:1026,390:1195}}},
  a2:{n:"A2 Step further",p:"a2-further",t:"The two real figures sit on top of the grade chart, with the Ringkasan beside it. Headcount gets a full row, so even the longest division name fits on a laptop. On a phone, each person becomes a block with every detail.",h:{summary:{1440:1493,390:2625},"employee-list":{1440:1699,390:3763}}},
  o1:{n:"O1 Polish",p:"o1-polish",t:"Every section stays in place. Colour now means a grade, so the teal bars and the amber and blue function badges are gone. The Ringkasan keeps its blue panel, with larger, darker text.",h:{summary:{1440:1454,390:2762},"employee-list":{1440:1558,390:1934}}},
  o2:{n:"O2 Step further",p:"o2-further",t:"One block is one employee, so the grades, Partial Data and Resigned visibly add up to 360. The Ringkasan sits beside the chart. On a phone, each person becomes a compact card.",h:{summary:{1440:1425,390:2815},"employee-list":{1440:1531,390:3217}}}};
+let shown="designs/m1-mix/summary.html";
 const st={d:"m1",s:"summary",w:innerWidth<700?390:1440,v:"pair"},$=i=>document.getElementById(i);
 function fit(){const h=D[st.d].h[st.s][st.w],box=$("live"),k=box.clientWidth/st.w,f=$("frame");f.style.width=st.w+"px";f.style.height=h+"px";f.style.transform="scale("+k+")";box.style.height=Math.round(h*k)+"px"}
-function draw(){const d=D[st.d],size=st.w===390?"phone":"laptop",src="designs/"+d.p+"/"+st.s+".html";
- $("name").textContent=d.n;$("cap").textContent=d.n;$("about").textContent=d.t;
- if($("frame").getAttribute("src")!==src)$("frame").src=src;
- $("now").src="current/"+st.s+"-"+size+".png";$("now").alt="Today’s "+(st.s==="summary"?"Summary":"Employee List")+" on a "+size;
+function draw(){const d=D[st.d];if(!d.h[st.s])st.s="summary";const size=st.w===390?"phone":"laptop",src="designs/"+d.p+"/"+st.s+".html";
+ $("name").textContent=d.n;$("cap").textContent=d.n;$("about").textContent=typeof d.t==="string"?d.t:d.t[st.s];
+ if(shown!==src){shown=src;$("frame").src=src}
+ $("now").src="current/"+st.s+"-"+size+".png";$("now").alt="Today’s "+document.querySelector('[data-s="'+st.s+'"]').textContent+" on a "+size;document.querySelectorAll("[data-s]").forEach(b=>b.hidden=!d.h[b.dataset.s]);
  $("pair").className="pair"+(st.w===390?" phone":"")+(st.v==="solo"?" solo":"");
  for(const k of["d","s","w","v"])document.querySelectorAll("[data-"+k+"]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[k]===String(st[k]))));fit()}
 document.querySelectorAll("[data-d],[data-s],[data-w],[data-v]").forEach(b=>b.addEventListener("click",()=>{for(const k of["d","s","w","v"])if(b.dataset[k])st[k]=k==="w"?+b.dataset[k]:b.dataset[k];draw()}));
+addEventListener("message",e=>{const t=e.data&&e.data.tab;if(e.source!==$("frame").contentWindow||!D[st.d].h[t]||t===st.s)return;st.s=t;shown="designs/"+D[st.d].p+"/"+t+".html";draw()});
 new ResizeObserver(fit).observe($("live"));draw();
 </script>
 </body>

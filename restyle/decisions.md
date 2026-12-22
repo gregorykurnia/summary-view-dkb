@@ -5,3 +5,5 @@
 - For the build: Astra splits digits into separate elements because DM Sans didn't line them up. Use a font with real tabular figures instead.
 - 2026-12-22: Owner asked to see A2's Summary with O2's Employee List. Built as `designs/m1-mix/` (Opus 5.6 High), first on the same page. Font is Figtree, whose figures line up. Owner's yes: pending.
 - 2026-12-22: Owner said go ahead with the other four tabs in the mix's style. Designer: GPT-6.3 Astra Max, one call for all four (brief: `brief-other-tabs.md`).
+- 2026-12-22: The other four tabs are drawn in `designs/m1-mix/` and on the same page. Owner's yes to all six: pending. Fixed after the fresh look check: missing grey colour key at 1100px, tab row touching the edge at 768px, headings whose second line began with a dash on phones.
+- For the build: Division Breakdown shows no S column because nobody has an S; add it when somebody does. Tab names shift 1 to 3px because the open one is bolder; reserve the bold width. The small script at the end of each design file is only for the comparison page.

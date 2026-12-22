@@ -165,7 +165,7 @@
       border-radius: 7px;
     }
     @media (max-width: 1020px) {
-      nav { gap: 26px; }
+      nav { gap: clamp(20px, 2.6vw, 26px); }
       nav > * { font-size: 14px; }
       nav svg { display: none; }
     }
@@ -454,11 +454,11 @@
       </div>
       <nav>
         <a href="summary.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Summary</a>
-        <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M2 21h20M7 7h.5M10.5 7H11m-4 4h.5m3 0h.5M8 21v-5h2v5"/></svg>Division Breakdown</button>
+        <a href="division-breakdown.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M2 21h20M7 7h.5M10.5 7H11m-4 4h.5m3 0h.5M8 21v-5h2v5"/></svg>Division Breakdown</a>
         <a href="employee-list.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="10" r="2.1"/><path d="M5.5 16c.7-3 5.3-3 6 0M15 10h4m-4 4h3"/></svg>Employee List</a>
-        <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-6m7 6V9m7 11v-8M3 9l7-6 5 3 6-4"/></svg>Score Analysis</button>
-        <button><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13.5 4h1m3.5 0h4.5m-9 3.5h5"/></svg>Performance by Period</button>
-        <button><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M3 20v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2zm11 0v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2zM12 8v4M6.5 16v-4h11v4"/></svg>Talent Mapping</button>
+        <a href="score-analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-6m7 6V9m7 11v-8M3 9l7-6 5 3 6-4"/></svg>Score Analysis</a>
+        <a href="performance-by-period.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13.5 4h1m3.5 0h4.5m-9 3.5h5"/></svg>Performance by Period</a>
+        <a href="talent-mapping.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M3 20v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2zm11 0v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2zM12 8v4M6.5 16v-4h11v4"/></svg>Talent Mapping</a>
       </nav>
     </div>
   </header>
@@ -584,5 +584,6 @@
       </figure>
     </div>
   </main>
+<script>/* preview only: tells the comparison page which tab is open */if(parent!==self)parent.postMessage({tab:"summary"},"*")</script>
 </body>
 </html>
