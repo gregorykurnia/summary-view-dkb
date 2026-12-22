@@ -1,10 +1,11 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, LabelList,
 } from 'recharts';
-import GradeBadge, { gradeColor } from './GradeBadge';
-import { formatScore, scoreGrade } from '@/lib/grades';
+import GradeBadge, { GRADE_GUIDE, gradeColor } from './GradeBadge';
+import { formatScore, scoreGrade, type Grade } from '@/lib/grades';
 import type { Employee } from '@/lib/pa2026';
 import type { Year } from '@/lib/years';
 
@@ -46,6 +47,25 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
   const ScoreTable = ({ grade, list }: { grade: 'A' | 'D'; list: typeof topPerformers }) => {
     const title = grade === 'A' ? 'Top Performers (Grade A)' : 'Needs Attention (Grade D)';
     const scrollable = list.length > 10;
+    const table = useRef<HTMLTableElement>(null);
+    // At the bottom, stop at a row boundary even when names wrap to different heights.
+    useEffect(() => {
+      const el = table.current;
+      if (!el || !scrollable) return;
+      const viewport = el.parentElement!;
+      const observer = new ResizeObserver(() => {
+        let height = el.tHead!.offsetHeight;
+        const rows = el.tBodies[0].rows;
+        for (let i = rows.length - 1; i >= 0; i--) {
+          if (height + rows[i].offsetHeight > 448 && i < rows.length - 1) break;
+          height += rows[i].offsetHeight;
+        }
+        viewport.style.maxHeight = `${height}px`;
+      });
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, [scrollable]);
+
     if (!list.length) {
       return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6">
@@ -59,24 +79,29 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
         <div className="flex flex-wrap gap-x-3 gap-y-1 items-baseline justify-between mb-4">
           <h2 className="text-base font-semibold text-gray-700">{title}</h2>
           {scrollable && (
-            <span className="text-xs text-gray-500">{list.length} total</span>
+            <span className="text-xs text-gray-600">{list.length} total</span>
           )}
         </div>
-        <div className={scrollable ? 'max-h-[440px] overflow-y-auto' : undefined}>
-          <table className="w-full text-sm tabular-nums">
+        <div className={scrollable ? 'max-h-[28rem] overflow-y-auto' : undefined}>
+          <table ref={table} className="w-full border-separate border-spacing-0 text-sm tabular-nums">
             <thead>
-              <tr className={`text-xs text-gray-500 uppercase border-b border-gray-100 bg-white ${scrollable ? 'sticky top-0' : ''}`}>
-                <th className="py-2 text-left">Name</th>
-                <th className="py-2 text-left">Division</th>
+              <tr className={`text-xs text-gray-600 uppercase bg-white shadow-[0_1px_0_#cbd5e1] ${scrollable ? 'sticky top-0' : ''}`}>
+                <th className="py-2.5 pr-2 text-left">#</th>
+                <th className="py-2.5 text-left">Name<span className="sm:hidden"> / Division</span></th>
+                <th className="hidden py-2 text-left sm:table-cell">Division</th>
                 <th className="py-2 text-right">Score</th>
                 <th className="py-2 text-left pl-3">Grade</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
-              {list.map(e => (
+            <tbody className="[&_td]:border-b [&_td]:border-gray-100">
+              {list.map((e, i) => (
                 <tr key={e.id} className="hover:bg-gray-50">
-                  <td className="py-2.5 pr-2 font-medium text-gray-800 [overflow-wrap:anywhere]">{e.name}</td>
-                  <td className="py-2.5 pr-2 text-gray-500 text-xs [overflow-wrap:anywhere]">{e.division}</td>
+                  <td className="w-8 py-2.5 pr-2 text-xs text-gray-500">{i + 1}</td>
+                  <td className="py-2.5 pr-2 font-medium text-gray-800 [overflow-wrap:anywhere]">
+                    {e.name}
+                    <span className="block text-xs font-normal text-gray-500 sm:hidden">{e.division}</span>
+                  </td>
+                  <td className="hidden py-2.5 pr-2 text-gray-500 text-xs [overflow-wrap:anywhere] sm:table-cell">{e.division}</td>
                   <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>
                     {formatScore(e.finalScore)}
                   </td>
@@ -123,26 +148,10 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
       {/* Average score by division */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6">
         <h2 className="text-base font-semibold text-gray-700 mb-1">Average Score by Division</h2>
-        <p className="text-xs text-gray-500 mb-4">
+        <p className="text-xs text-gray-500 mb-2">
           {year === 2025 ? 'Full-year 2025 scores, as recorded' : 'Full-year 2026 score (average of the semesters a person was scored in)'}
         </p>
-        <ResponsiveContainer width="100%" height={divAvgData.length * 36 + 20}>
-          <BarChart data={divAvgData} layout="vertical" margin={{ top: 4, right: 36, left: 12, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
-            <XAxis type="number" domain={[0, 5]} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
-            <YAxis type="category" dataKey="div" width={144} interval={0} axisLine={false} tickLine={false} tick={{ style: { fontSize: 11 }, fill: '#374151' }} />
-            <Tooltip formatter={(v) => (typeof v === 'number' ? formatScore(v) : v)} />
-            <Bar dataKey="avg" radius={[0, 6, 6, 0]} maxBarSize={26}>
-              {divAvgData.map(entry => (
-                <Cell
-                  key={entry.div}
-                  fill={gradeColor(scoreGrade(entry.avg))}
-                />
-              ))}
-              <LabelList dataKey="avg" position="right" formatter={(v: unknown) => typeof v === 'number' ? formatScore(v) : String(v)} style={{ fontSize: 11, fontWeight: 600, fill: '#374151' }} />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+        <DivisionChart data={divAvgData} />
       </div>
 
       <div className={`grid gap-6 ${topPerformers.length && needsAttention.length ? 'lg:grid-cols-2' : ''}`}>
@@ -150,5 +159,56 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
         <ScoreTable grade="D" list={needsAttention} />
       </div>
     </div>
+  );
+}
+
+// Keep short words with their neighbours when the left axis only has phone width.
+const COMPACT_LABELS: Record<string, string[]> = {
+  'Finance, Accounting & Tax': ['Finance,', 'Accounting & Tax'],
+  'Business Development & Project Management': ['Business Development', '& Project Management'],
+  'Supply Chain Management': ['Supply Chain', 'Management'],
+};
+
+function DivisionChart({ data }: { data: { div: string; avg: number }[] }) {
+  const [wide, setWide] = useState(false);
+  const grades = new Set<Grade>(data.map(entry => scoreGrade(entry.avg)));
+  return (
+    <>
+      <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600">
+        {GRADE_GUIDE.map(([grade, label]) => grades.has(grade) && (
+          <span key={grade} className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm" style={{ background: gradeColor(grade) }} />
+            Grade {grade} {label.slice(label.lastIndexOf('('))}
+          </span>
+        ))}
+      </div>
+      <ResponsiveContainer width="100%" height={data.length * 34 + 30} onResize={width => setWide(width >= 600)}>
+        <BarChart data={data} layout="vertical" margin={{ top: 4, right: 36, left: 12, bottom: 0 }}>
+          <XAxis type="number" domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} interval={0} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} />
+          <YAxis
+            type="category" dataKey="div" width={wide ? 280 : 144} interval={0} axisLine={false} tickLine={false}
+            tick={({ x, y, payload }) => {
+              const name = payload.value;
+              const lines = wide ? [name] : COMPACT_LABELS[name] ?? [name];
+              return (
+                <text x={x} y={y} fontSize={wide ? 12 : 11} fill="#374151" textAnchor="end">
+                  {lines.map((line: string, i: number) => (
+                    <tspan key={line} x={x} dy={i ? 14 : lines.length > 1 ? -3 : 4}>{line}</tspan>
+                  ))}
+                </text>
+              );
+            }}
+          />
+          <Tooltip formatter={(v) => (typeof v === 'number' ? formatScore(v) : v)} />
+          <Bar dataKey="avg" radius={[0, 6, 6, 0]} maxBarSize={26}>
+            {data.map(entry => <Cell key={entry.div} fill={gradeColor(scoreGrade(entry.avg))} />)}
+            <LabelList dataKey="avg" position="right"
+              formatter={(v: unknown) => typeof v === 'number' ? formatScore(v) : String(v)}
+              style={{ fontSize: 11, fontWeight: 600, fill: '#374151' }}
+            />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </>
   );
 }

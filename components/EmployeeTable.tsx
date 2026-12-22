@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type SelectHTMLAttributes } from 'react';
 import GradeBadge, { gradeColor } from './GradeBadge';
 import { formatScore, scoreGrade, type Grade } from '@/lib/grades';
 import type { Employee } from '@/lib/pa2026';
@@ -35,6 +35,65 @@ function periodGrade(e: Employee, period: Period): Grade | null {
   if (period === 'Year') return e.grade;
   const score = periodScore(e, period);
   return score !== null ? scoreGrade(score) : null;
+}
+
+function scoreKey(period: Period): SortKey {
+  if (period === 'Year') return 'year';
+  if (period === 'S1') return 's1';
+  if (period === 'S2') return 's2';
+  return 'period';
+}
+
+function FilterSelect({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <div className={`relative ${className}`}>
+      <select
+        {...props}
+        className="w-full appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-200"
+      />
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500">
+        <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+}
+
+function ScrollTable({ year, children }: { year: Year; children: ReactNode }) {
+  const container = useRef<HTMLDivElement>(null);
+  const [hint, setHint] = useState('');
+
+  useEffect(() => {
+    const el = container.current!;
+    function updateHint() {
+      const left = el.scrollLeft > 1;
+      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+      setHint(left && right ? '↔  Scroll both ways for more columns'
+        : left ? '←  Scroll left for earlier columns'
+        : right ? '→  Scroll right for more columns' : '');
+    }
+    const observer = new ResizeObserver(updateHint);
+    observer.observe(el);
+    el.addEventListener('scroll', updateHint);
+    return () => {
+      el.removeEventListener('scroll', updateHint);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+      {hint && <p className="border-b border-gray-100 bg-slate-50 px-3 py-2 text-xs text-gray-600">{hint}</p>}
+      <div
+        ref={container}
+        role="region"
+        aria-label={`Employee scores for ${year}`}
+        tabIndex={0}
+        className="max-h-[max(16rem,calc(100dvh-17rem))] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+      >
+        {children}
+      </div>
+    </div>
+  );
 }
 
 export default function EmployeeTable({ employees = [], year }: { employees?: Employee[]; year: Year }) {
@@ -111,8 +170,9 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
   function changePeriod(p: Period) {
     setPeriod(p);
     if (p !== 'Year' && (gradeFilter === 'Partial' || gradeFilter === 'Resigned')) setGradeFilter('All');
-    if ((sortKey === 'period' && !(p in QUARTER_KEY)) || (sortKey === 'periodGrade' && p === 'Year')) {
-      setSortKey('year');
+    // Follow the selected score unless the user sorted by a different column.
+    if (sortKey === scoreKey(period) || (sortKey === 'periodGrade' && p === 'Year')) {
+      setSortKey(scoreKey(p));
       setSortAsc(false);
     }
     setPage(1);
@@ -140,7 +200,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
 
   function SortIcon({ k }: { k: SortKey }) {
     if (sortKey !== k) return <span className="ml-1 text-gray-300">↕</span>;
-    return <span className="ml-1 text-blue-500">{sortAsc ? '↑' : '↓'}</span>;
+    return <span className="ml-1 font-bold text-blue-700">{sortAsc ? '↑' : '↓'}</span>;
   }
 
   // Keep the selected score and its badge beside the name, even on a phone.
@@ -148,7 +208,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
   if (period !== 'Year') {
     scores.push(
       {
-        key: period === 'S1' ? 's1' : period === 'S2' ? 's2' : 'period',
+        key: scoreKey(period),
         label: period,
         cell: e => fmt(periodScore(e, period)),
       },
@@ -172,7 +232,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
   // On narrow screens let Name fill the space left by whole columns.
   // A phone shows the selected pair; a tablet also shows the other scores.
   const scoreWidths = scores.map(col => col.key === 'grade' || col.key === 'periodGrade' ? 7.25 : 4.5);
-  const detailWidths = [12, 10, 15, 7]; // Division, team, position and function in rem.
+  const detailWidths = [11.75, 11, 14.5, 7]; // Division, team, position and function in rem.
   const extraWidth = (columns: number[]) => `${columns.reduce((sum, width) => sum + width, 0)}rem`;
 
   return (
@@ -186,38 +246,38 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
           value={search}
           onChange={e => { setSearch(e.target.value); setPage(1); }}
         />
-        <select
+        <FilterSelect
           aria-label="Division"
-          className="col-span-2 border border-gray-200 rounded-lg px-3 py-2 text-sm max-w-full sm:flex-1 sm:min-w-[19rem] text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="col-span-2 min-w-0 sm:flex-1 sm:min-w-[22.5rem] max-sm:[&_select]:text-xs"
           value={divFilter}
           onChange={e => { setDivFilter(e.target.value); setPage(1); }}
         >
           {divisions.map(d => <option key={d} value={d}>{d === 'All' ? 'All Divisions' : d}</option>)}
-        </select>
-        <select
+        </FilterSelect>
+        <FilterSelect
           aria-label="Grade period"
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm col-span-2 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="col-span-2 sm:w-56"
           value={period}
           onChange={e => changePeriod(e.target.value as Period)}
         >
           {periods.map(p => <option key={p} value={p}>Grade by {periodLabel(p, year)}</option>)}
-        </select>
-        <select
+        </FilterSelect>
+        <FilterSelect
           aria-label="Grade"
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm sm:w-36 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="sm:w-36"
           value={gradeFilter}
           onChange={e => { setGradeFilter(e.target.value as Grade | 'All'); setPage(1); }}
         >
           {gradeOptions.map(g => <option key={g} value={g}>{g === 'All' ? 'All Grades' : g === 'Partial' ? 'Partial Data' : g}</option>)}
-        </select>
-        <select
+        </FilterSelect>
+        <FilterSelect
           aria-label="Function"
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm sm:w-36 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="sm:w-36"
           value={functionFilter}
           onChange={e => { setFunctionFilter(e.target.value as (typeof FUNCTIONS)[number]); setPage(1); }}
         >
           {FUNCTIONS.map(f => <option key={f} value={f}>{f === 'All' ? 'All Functions' : f}</option>)}
-        </select>
+        </FilterSelect>
         <span className="col-span-2 sm:ml-auto self-center text-sm text-gray-600 tabular-nums">
           {counter}
         </span>
@@ -231,39 +291,30 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
 
       {filtered.length > 0 && <>
       {/* Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <p className="flex items-center gap-2 border-b border-gray-100 bg-slate-50 px-3 py-2 text-xs text-gray-600 xl:hidden">
-          <span aria-hidden="true" className="text-base leading-none text-blue-600">↔</span>
-          Scroll sideways for more columns
-        </p>
-        <div
-          key={`${year}-${period}`}
-          role="region"
-          aria-label={`Employee scores for ${year}`}
-          tabIndex={0}
-          className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
-        >
+      <ScrollTable key={JSON.stringify([year, period, page, search, divFilter, gradeFilter, functionFilter, sortKey, sortAsc])} year={year}>
         <table
-          className="w-full text-sm text-gray-700 tabular-nums max-xl:table-fixed max-md:w-[calc(100%+var(--phone-extra))] md:max-xl:w-[calc(100%+var(--tablet-extra))]"
+          className="w-full text-sm text-gray-700 tabular-nums table-fixed border-separate border-spacing-0 max-md:w-[calc(100%+var(--phone-extra))] md:max-xl:w-[calc(100%+var(--tablet-extra))]"
           style={{
-            '--phone-extra': extraWidth([...scoreWidths.slice(2), ...detailWidths]),
+            '--phone-extra': extraWidth([...scoreWidths.slice(2), ...detailWidths.map(() => 11.75)]),
             '--tablet-extra': extraWidth(period === 'Year' ? detailWidths.slice(1) : detailWidths),
           } as React.CSSProperties}
         >
-          <colgroup className="xl:hidden">
+          <colgroup>
             <col className="w-10" />
             <col />
             {scores.map((col, i) => <col key={col.key} style={{ width: `${scoreWidths[i]}rem` }} />)}
-            {detailWidths.map((width, i) => <col key={i} style={{ width: `${width}rem` }} />)}
+            {detailWidths.map((width, i) => (
+              <col key={i} className="max-md:w-[11.75rem] md:max-xl:w-[var(--detail-width)] last:xl:w-28" style={{ '--detail-width': `${width}rem` } as React.CSSProperties} />
+            ))}
           </colgroup>
-          <thead>
-            <tr className="border-b border-gray-100 text-xs text-gray-500 uppercase tracking-wide whitespace-nowrap">
-              <th className="px-2 py-3 text-left xl:w-8">#</th>
-              <th className="px-2 py-3 text-left cursor-pointer hover:text-gray-600" onClick={() => toggleSort('name')}>
+          <thead className="sticky top-0 z-[2] bg-slate-50 shadow-[0_1px_0_#e2e8f0]">
+            <tr className="bg-slate-50 text-xs text-gray-600 uppercase tracking-wide whitespace-nowrap">
+              <th className="sticky left-0 bg-slate-50 px-2 py-3 text-left">#</th>
+              <th className="sticky left-10 bg-slate-50 px-2 py-3 text-left cursor-pointer hover:text-gray-900 max-xl:border-r" onClick={() => toggleSort('name')}>
                 Name <SortIcon k="name" />
               </th>
               {scores.map(col => (
-                <th key={col.key} className="px-2 py-3 text-center cursor-pointer hover:text-gray-600" onClick={() => toggleSort(col.key)}>
+                <th key={col.key} aria-sort={sortKey === col.key ? (sortAsc ? 'ascending' : 'descending') : undefined} className="px-2 py-3 text-center cursor-pointer hover:text-gray-900 aria-[sort]:text-blue-700" onClick={() => toggleSort(col.key)}>
                   {col.label} <SortIcon k={col.key} />
                 </th>
               ))}
@@ -279,17 +330,17 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-50">
+          <tbody className="[&_td]:border-b [&_td]:border-gray-100 [&_td]:[overflow-wrap:anywhere]">
             {paginated.map((e, i) => (
-              <tr key={e.id} className="hover:bg-gray-50 transition-colors">
-                <td className="px-2 py-3 text-gray-400">{(page - 1) * PAGE_SIZE + i + 1}</td>
-                <td className="px-2 py-3 font-medium text-gray-800 xl:min-w-32 [overflow-wrap:anywhere]">{e.name}</td>
+              <tr key={e.id} className="bg-white hover:bg-gray-50 transition-colors">
+                <td className="sticky left-0 bg-inherit px-2 py-3 text-gray-500">{(page - 1) * PAGE_SIZE + i + 1}</td>
+                <td className="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">{e.name}</td>
                 {scores.map(col => (
                   <td key={col.key} className="px-2 py-3 text-center text-gray-600">{col.cell(e)}</td>
                 ))}
                 <td className="px-2 py-3 text-gray-500">{e.division}</td>
-                <td className="px-2 py-3 text-gray-500 max-w-[180px]">{e.team}</td>
-                <td className="px-2 py-3 text-gray-500 min-w-32 max-w-[200px] [overflow-wrap:anywhere]">{e.position || '—'}</td>
+                <td className="px-2 py-3 text-gray-500">{e.team}</td>
+                <td className="px-2 py-3 text-gray-500">{e.position || '—'}</td>
                 <td className="px-2 py-3">
                   <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${e.isCore ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'}`}>
                     {e.isCore ? 'Core' : 'Support'}
@@ -299,8 +350,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
             ))}
           </tbody>
         </table>
-        </div>
-      </div>
+      </ScrollTable>
 
       {/* Pagination */}
       <div className="flex items-center justify-between text-sm text-gray-500">
@@ -309,12 +359,12 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
           <button
             onClick={() => setPage(p => Math.max(1, p - 1))}
             disabled={page === 1}
-            className="px-3 py-1.5 rounded-lg border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
+            className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500"
           >Prev</button>
           <button
             onClick={() => setPage(p => Math.min(totalPages, p + 1))}
             disabled={page === totalPages}
-            className="px-3 py-1.5 rounded-lg border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
+            className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500"
           >Next</button>
         </div>
       </div>
