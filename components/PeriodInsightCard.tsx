@@ -1,7 +1,6 @@
 'use client';
 
-import type { PeriodBucket } from '@/lib/pa2026';
-import type { PeriodData } from './PeriodTab';
+import type { PeriodBucket, PeriodData } from '@/lib/totals';
 
 function bOrAbove(b: PeriodBucket) {
   const count = b.grades.B + b.grades.A + b.grades.S;

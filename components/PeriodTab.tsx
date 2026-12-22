@@ -4,13 +4,7 @@ import { useEffect, useState } from 'react';
 import PeriodBarChart from './PeriodBarChart';
 import PeriodInsightCard from './PeriodInsightCard';
 import { GradeGuide } from './GradeBadge';
-import type { PeriodBucket } from '@/lib/pa2026';
-
-export interface PeriodData {
-  all: { S1: PeriodBucket; S2: PeriodBucket };
-  core: { Q1: PeriodBucket; Q2: PeriodBucket; Q3: PeriodBucket };
-  supporting: { S1: PeriodBucket; S2: PeriodBucket };
-}
+import type { PeriodBucket, PeriodData } from '@/lib/totals';
 
 function Section({ title, badge, badgeClass, note, children }: {
   title: string; badge: string; badgeClass: string; note: string; children: React.ReactNode;

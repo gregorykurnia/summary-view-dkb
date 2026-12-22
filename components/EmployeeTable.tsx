@@ -217,7 +217,7 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
           </thead>
           <tbody className="divide-y divide-gray-50">
             {paginated.map((e, i) => (
-              <tr key={e.nik} className="hover:bg-gray-50 transition-colors">
+              <tr key={e.id} className="hover:bg-gray-50 transition-colors">
                 <td className="px-4 py-3 text-gray-400">{(page - 1) * PAGE_SIZE + i + 1}</td>
                 <td className="px-4 py-3 font-medium text-gray-800">{e.name}</td>
                 <td className="px-4 py-3 text-gray-500">{e.division}</td>

@@ -294,6 +294,8 @@ Done when: each check above has a result in the commit body saying what was comp
   only, never just "ok"), and `npm test` and `npm run build` pass.
 
 ## Owner steps (gate the release, not the build)
+- [ ] *owner* Row 1.3: decide whether `data/pa-2025-employees.csv` goes to GitHub, given who can see the repository. It is only on the
+  build machine, left out of git by `.git/info/exclude`; a build anywhere else fails without it. Then commit it and tick 1.3.
 - [ ] *owner* Confirm D1.
 - [ ] *owner* Release: merge `history-2025` into `main`, before the client's meeting on 8 January 2027.
 - [ ] *owner* On 18 January 2027, fill in both ratings in `lib/company-kpi.ts` and release again; the notes and the default

@@ -63,7 +63,7 @@ export default function ScoreAnalysisTab({ employees }: { employees: EmployeeWit
               </thead>
               <tbody className="divide-y divide-gray-50">
                 {list.map(e => (
-                  <tr key={e.nik} className="hover:bg-gray-50">
+                  <tr key={e.id} className="hover:bg-gray-50">
                     <td className="py-2.5 font-medium text-gray-800">{e.name}</td>
                     <td className="py-2.5 text-gray-500 text-xs">{e.division}</td>
                     <td className="py-2.5 text-right font-bold" style={{ color: gradeColor(e.grade) }}>

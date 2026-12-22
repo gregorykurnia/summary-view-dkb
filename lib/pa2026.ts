@@ -1,18 +1,10 @@
 import path from 'path';
 import fs from 'fs';
 
-import { scoreGrade, type Grade, type ScoredGrade } from './grades';
+import { COMPANY_KPI_S2, isCompanyKpiPending } from './company-kpi.ts';
+import { scoreGrade, type Grade, type ScoredGrade } from './grades.ts';
 
-export { scoreGrade };
-export type { Grade, ScoredGrade } from './grades';
-
-/**
- * Support staff's company KPIs for S2 (Sales, CM Selling). The client asked to leave them
- * empty, counted as 0 as in the export, until the real S2 figures arrive on 18 January 2027
- * (Bu Lida, 19 Dec 2026). Put the real ratings here then, e.g. { Sales: 3.1, 'CM Selling': 3.6 }:
- * every S2 score, year score and grade follows.
- */
-export const COMPANY_KPI_S2: Record<string, number> = {};
+export type { Grade, ScoredGrade } from './grades.ts';
 
 /**
  * S1 company KPI ratings, the same for every Support employee (team, 19 Dec 2026).
@@ -26,24 +18,25 @@ export const COMPANY_KPI_S1: Record<string, number> = {
 /** Semester final score = 80% KPI + 20% competency, never below 1 (as in the source file). */
 const S2_KPI_WEIGHT = 0.8;
 
+/** One person's results in one year, 2025 or 2026: only what the screens use. */
 export interface Employee {
-  nik: string;
+  /** Unique within its year: the NIK in 2026, made from the row number in 2025. */
+  id: string;
   name: string;
   isCore: boolean;
   division: string;
   team: string;
   position: string;
-  active: boolean;
-  endDate: string;
+  /** Null for 2025: its file has today's status, not that year's. */
+  active: boolean | null;
   s1: number | null;
   s2: number | null;
-  s2Kpi: number | null;
-  s2Competency: number | null;
   year: number | null;
-  /** Core only: quarter KPI score (sum of calibrated weighted items). */
+  /** Core only: quarter KPI score (in 2026 the sum of calibrated weighted items). 2026 has no Q4. */
   q1: number | null;
   q2: number | null;
   q3: number | null;
+  q4: number | null;
   s1Grade: ScoredGrade | null;
   s2Grade: ScoredGrade | null;
   grade: Grade;
@@ -78,7 +71,7 @@ export function parseCsv(text: string): Record<string, string>[] {
     .map(r => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])));
 }
 
-const num = (v: string | undefined): number | null => {
+export const num = (v: string | undefined): number | null => {
   if (v === undefined || v === '' || v === 'Null') return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
@@ -86,10 +79,12 @@ const num = (v: string | undefined): number | null => {
 
 const round4 = (n: number) => Math.round(n * 10000) / 10000;
 
-let cache: Employee[] | null = null;
-
-export function loadEmployees(dataDir = path.join(process.cwd(), 'data')): Employee[] {
-  if (cache) return cache;
+/** The 2026 results. Tests give their own company KPI ratings, so they don't depend on the real ones. */
+export function loadEmployees(
+  companyKpiS2 = COMPANY_KPI_S2,
+  dataDir = path.join(process.cwd(), 'data'),
+): Employee[] {
+  const companyKpiPending = isCompanyKpiPending(companyKpiS2);
 
   const people = parseCsv(fs.readFileSync(path.join(dataDir, 'pa-2026-employees.csv'), 'utf8'));
   const items = parseCsv(fs.readFileSync(path.join(dataDir, 'pa-2026-kpi-items.csv'), 'utf8'));
@@ -100,9 +95,9 @@ export function loadEmployees(dataDir = path.join(process.cwd(), 'data')): Emplo
   const quarter: Record<string, { sum: number; n: number }> = {};
   for (const r of items) {
     if (r.Semester === 'S2' && r.Note.startsWith('Company KPI left empty')) {
-      // While COMPANY_KPI_S2 is empty the items count as 0, as in the export.
-      if (Object.keys(COMPANY_KPI_S2).length === 0) continue;
-      const rating = COMPANY_KPI_S2[r.Item];
+      // While the ratings are pending the items count as 0, as in the export.
+      if (companyKpiPending) continue;
+      const rating = companyKpiS2[r.Item];
       if (rating === undefined) throw new Error(`No S2 company KPI rating for item "${r.Item}"`);
       companyAdd[r.NIK] = (companyAdd[r.NIK] ?? 0) + (num(r.Weight) ?? 0) * rating;
     }
@@ -125,7 +120,7 @@ export function loadEmployees(dataDir = path.join(process.cwd(), 'data')): Emplo
     return v ? round4(v.sum) : null;
   };
 
-  cache = people.map(p => {
+  return people.map(p => {
     let s1 = num(p['S1 Calibrated']);
     if (s1 !== null && s1CompanyFix[p.NIK] !== undefined) {
       s1 = round4(Math.max(1, s1 + S2_KPI_WEIGHT * s1CompanyFix[p.NIK]));
@@ -146,46 +141,23 @@ export function loadEmployees(dataDir = path.join(process.cwd(), 'data')): Emplo
     const isCore = p.Function === 'Core';
 
     return {
-      nik: p.NIK,
+      id: p.NIK,
       name: p.Name,
       isCore,
       division: p.Division,
       team: p.Team,
       position: p['Job Position'],
       active,
-      endDate: p['DEUS End Date'],
       s1,
       s2,
-      s2Kpi,
-      s2Competency,
       year,
       q1: isCore ? q(p.NIK, 'Q1') : null,
       q2: isCore ? q(p.NIK, 'Q2') : null,
       q3: isCore ? q(p.NIK, 'Q3') : null,
+      q4: null,
       s1Grade: s1 !== null ? scoreGrade(s1) : null,
       s2Grade: s2 !== null ? scoreGrade(s2) : null,
       grade: year !== null ? scoreGrade(year) : active ? 'Partial' : 'Resigned',
     };
   });
-  return cache;
-}
-
-export interface PeriodBucket {
-  total: number;
-  grades: Record<ScoredGrade, number>;
-  pct: Record<ScoredGrade, number>;
-}
-
-export function bucket(scores: (number | null)[]): PeriodBucket {
-  const grades: Record<ScoredGrade, number> = { S: 0, A: 0, B: 0, C: 0, D: 0 };
-  let total = 0;
-  for (const s of scores) {
-    if (s === null) continue;
-    grades[scoreGrade(s)]++;
-    total++;
-  }
-  const pct = Object.fromEntries(
-    Object.entries(grades).map(([g, n]) => [g, total ? Math.round((n / total) * 1000) / 10 : 0]),
-  ) as Record<ScoredGrade, number>;
-  return { total, grades, pct };
 }
