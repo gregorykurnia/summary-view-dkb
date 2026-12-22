@@ -134,21 +134,7 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
             <div className="text-xs text-gray-600 mt-1 text-balance">{stat.label}</div>
           </div>
         ))}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 px-1 py-4 sm:p-5 text-center relative">
-          <div className="text-2xl font-bold text-gray-800">{stdDev.toFixed(2)}</div>
-          <div className="text-xs text-gray-600 mt-1">
-            Std Deviation{'\u00a0'}
-            <span
-              className="relative group inline-flex shrink-0 items-center justify-center w-3.5 h-3.5 rounded-full bg-gray-200 text-gray-500 text-[9px] font-bold cursor-help"
-              tabIndex={0}
-            >
-              i
-              <span className="pointer-events-none absolute bottom-full right-0 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left whitespace-normal normal-case font-normal">
-                Simpangan baku mengukur sebaran skor akhir tahun. Makin kecil nilainya, makin dekat skor karyawan dengan rata-rata.
-              </span>
-            </span>
-          </div>
-        </div>
+        <StandardDeviation value={stdDev} />
       </div>
 
       {/* Average score by division */}
@@ -165,6 +151,44 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
         <ScoreTable grade="D" list={needsAttention} />
       </div>
     </div>
+  );
+}
+
+function StandardDeviation({ value }: { value: number }) {
+  const [open, setOpen] = useState(false);
+  const help = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (open) help.current?.scrollIntoView({ block: 'nearest' });
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="std-deviation-help"
+        onClick={() => setOpen(!open)}
+        className="flex flex-col items-center rounded-xl border border-gray-100 bg-white px-1 py-4 shadow-sm hover:border-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-expanded:border-blue-300 sm:p-5"
+      >
+        <span className="text-2xl font-bold text-gray-800">{value.toFixed(2)}</span>
+        <span className="mt-1 text-xs font-medium text-blue-700">
+          Standard Deviation{'\u00a0'}
+          <svg aria-hidden="true" viewBox="0 0 16 16" className={`inline-block h-3.5 w-3.5 ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m4 6 4 4 4-4" />
+          </svg>
+        </span>
+      </button>
+      <p
+        ref={help}
+        id="std-deviation-help"
+        hidden={!open}
+        lang="id"
+        className="col-span-full scroll-mb-4 rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm leading-relaxed text-blue-900 [text-wrap:pretty]"
+      >
+        Simpangan baku mengukur sebaran skor akhir tahun. Makin kecil nilainya, makin dekat skor karyawan dengan rata-rata.
+      </p>
+    </>
   );
 }
 
