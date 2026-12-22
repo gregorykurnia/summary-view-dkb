@@ -38,7 +38,7 @@ export default function GrowthSection({ from, to, onRetry }: {
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
         <div>
           <h2 id="growth-title" className="text-lg font-semibold text-gray-900">Growth by Grade: 2025 vs 2026</h2>
-          <p className="mt-0.5 text-sm text-gray-600">Share of scored people at each grade. Always shows both years.</p>
+          <p className="mt-0.5 text-sm text-gray-600">Share of scored people at each grade.{ready && ' Always shows both years.'}</p>
         </div>
         {ready && (
           <div className="flex flex-wrap gap-2 sm:gap-3">
@@ -132,6 +132,9 @@ function Comparison({ from, to, period, group }: { from: Employee[]; to: Employe
       </div>
 
       <GrowthChart rows={rows} />
+      {!hasS(rows) && (
+        <p className="mt-3 text-xs text-gray-600">Nobody got an S (Outstanding) in either year, so the chart leaves it out.</p>
+      )}
       <GrowthTable rows={rows} />
 
       <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-gray-600">
@@ -149,6 +152,9 @@ function Comparison({ from, to, period, group }: { from: Employee[]; to: Employe
 /** Least height in px: a tiny share stays visible. Nobody gets no visible bar, but recharts drops the 0% label at exactly 0. */
 const barFloor = (share: unknown) => (share ? 2 : 0.01);
 
+/** The chart shows S only once somebody has it; the table always does. */
+const hasS = (rows: GradeGrowth[]) => rows.some(r => r.grade === 'S' && (r.from || r.to));
+
 const gradeName = (grade: ScoredGrade) => {
   const label = GRADE_GUIDE.find(([g]) => g === grade)?.[1] ?? '';
   return label.slice(0, label.indexOf(' ('));
@@ -156,8 +162,8 @@ const gradeName = (grade: ScoredGrade) => {
 
 function GrowthChart({ rows }: { rows: GradeGrowth[] }) {
   const [width, setWidth] = useState(0);
-  // Lowest grade first, as in the other charts. S only once somebody has it.
-  const data = [...rows].reverse().filter(r => r.grade !== 'S' || r.from || r.to);
+  // Lowest grade first, as in the other charts.
+  const data = [...rows].reverse().filter(r => r.grade !== 'S' || hasS(rows));
   const top = axisTop(rows.map(r => ({ pct: { from: r.fromShare ?? 0, to: r.toShare ?? 0 } })));
   const wide = width >= 600;
   const roomy = width / data.length >= 72;

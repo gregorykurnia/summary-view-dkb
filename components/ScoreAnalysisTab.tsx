@@ -117,6 +117,12 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
 
   return (
     <div className="space-y-6">
+      {/* Growth by Grade above can show another period or function, so say what these cover. */}
+      <div className="pt-2">
+        <h2 className="text-lg font-semibold text-gray-900">Full-year {year} results</h2>
+        <p className="mt-0.5 text-sm text-gray-600">Everyone with a full-year score, Core and Support together.</p>
+      </div>
+
       {/* Score stats summary */}
       <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {[
