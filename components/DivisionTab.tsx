@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import { gradeColor, GradeGuide } from './GradeBadge';
 import type { Employee, Grade } from '@/lib/pa2026';
+import type { Year } from '@/lib/years';
 
 type EmployeeWithGrade = Pick<Employee, 'division' | 'team' | 'grade' | 'isCore'>;
 
@@ -19,26 +20,32 @@ interface SubGroup {
 
 const sameTeam = (name: string) => (team: string) => team?.trim().toLowerCase() === name.toLowerCase();
 
-const scmTeams = ['Quality Management', 'Material Management', 'Sample Room']
-  .map(label => ({ label, match: sameTeam(label) }));
+/** The named teams, then one group with everyone else in the division, so nobody is left out. */
+function namedTeams(names: string[], rest: string): SubGroup[] {
+  const teams = names.map(label => ({ label, match: sameTeam(label) }));
+  return [...teams, { label: rest, match: team => !teams.some(group => group.match(team)) }];
+}
 
 /**
  * Sub-filters on a division card, by Team (Supporting Function only). "All" is always first.
  * Team names are matched ignoring case: the export has both "Sample Room" and "sample room".
  */
-export const SUPPORT_SUBGROUPS: Record<string, SubGroup[]> = {
+const SUPPORT_SUBGROUPS: Record<string, SubGroup[]> = {
   Commercial: [
     { label: 'Support staff', match: team => !sameTeam('Distribution Centre')(team) },
     { label: 'Distribution Centre', match: sameTeam('Distribution Centre') },
   ],
-  'Supply Chain Management': [
-    ...scmTeams,
-    { label: 'SCM staff', match: team => !scmTeams.some(group => group.match(team)) },
-  ],
+  'Supply Chain Management': namedTeams(['Quality Management', 'Material Management', 'Sample Room'], 'SCM staff'),
   'Finance, Accounting & Tax': [
     { label: 'Finance staff', match: team => !sameTeam('Inventory Control')(team) },
     { label: 'Inventory Control', match: sameTeam('Inventory Control') },
   ],
+};
+
+/** The Supply Chain teams had other names in 2025; the other divisions' teams are the same in both years. */
+const SUPPORT_SUBGROUPS_2025: Record<string, SubGroup[]> = {
+  ...SUPPORT_SUBGROUPS,
+  'Supply Chain Management': namedTeams(['Quality Assurance', 'Procurement'], 'SCM staff'),
 };
 
 const emptyCounts = (): Counts => ({ S: 0, A: 0, B: 0, C: 0, D: 0, Partial: 0, Resigned: 0 });
@@ -147,7 +154,7 @@ function DivisionGrid({ title, subtitle, employees, subgroups }: { title: string
     <div>
       <div className="mb-3">
         <h2 className="text-base font-semibold text-gray-900">{title}</h2>
-        <p className="text-xs text-gray-400">{subtitle}</p>
+        <p className="text-xs text-gray-500">{subtitle}</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {divisions.map(([division, people]) => (
@@ -158,7 +165,8 @@ function DivisionGrid({ title, subtitle, employees, subgroups }: { title: string
   );
 }
 
-export default function DivisionTab({ employees }: { employees: EmployeeWithGrade[] }) {
+export default function DivisionTab({ employees, year }: { employees: EmployeeWithGrade[]; year: Year }) {
+  const is2025 = year === 2025;
   const coreEmployees = employees.filter(e => e.isCore);
   const supportEmployees = employees.filter(e => !e.isCore);
 
@@ -166,20 +174,20 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
     <div className="space-y-6">
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
         <GradeGuide />
-        <p className="mt-2 text-xs text-gray-400">Grades use the full-year 2026 score (average of the semesters a person was scored in).</p>
+        <p className="mt-2 text-xs text-gray-500">Grades use the full-year {year} score{is2025 ? ', as recorded' : ' (average of the semesters a person was scored in)'}.</p>
       </div>
 
       <DivisionGrid
-        title="Core Function"
-        subtitle="KPI per quarter (Q1, Q2, Q3) plus competency"
+        title={is2025 ? 'Core Function 2025' : 'Core Function'}
+        subtitle={`KPI per quarter (Q1, Q2, Q3${is2025 ? ', Q4' : ''}) plus competency`}
         employees={coreEmployees}
       />
 
       <DivisionGrid
-        title="Supporting Function"
+        title={is2025 ? 'Supporting Function 2025' : 'Supporting Function'}
         subtitle="KPI and competency per semester (S1, S2)"
         employees={supportEmployees}
-        subgroups={SUPPORT_SUBGROUPS}
+        subgroups={is2025 ? SUPPORT_SUBGROUPS_2025 : SUPPORT_SUBGROUPS}
       />
     </div>
   );

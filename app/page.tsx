@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import SummaryTab from '@/components/SummaryTab';
 import DivisionTab from '@/components/DivisionTab';
@@ -8,23 +8,52 @@ import EmployeeTable from '@/components/EmployeeTable';
 import ScoreAnalysisTab from '@/components/ScoreAnalysisTab';
 import PeriodTab from '@/components/PeriodTab';
 import TalentMappingTab from '@/components/TalentMappingTab';
+import YearSwitch from '@/components/YearSwitch';
 import type { Employee } from '@/lib/pa2026';
+import { fetchYear, type Year } from '@/lib/years';
 
 const TABS = ['Summary', 'Division Breakdown', 'Employee List', 'Score Analysis', 'Performance by Period', 'Talent Mapping'] as const;
+type Tab = (typeof TABS)[number];
+
+/** The tabs that can show either year. The others always show 2026. */
+const YEAR_TABS: readonly Tab[] = ['Summary', 'Division Breakdown', 'Performance by Period'];
+
+/** 2025's scores were recorded with everyone still in; 2026 gives people who resigned no year score. */
+const LEAVERS_NOTE = 'Includes people who have since left.';
+const NOTES_2025: Partial<Record<Tab, string>> = { Summary: LEAVERS_NOTE, 'Division Breakdown': LEAVERS_NOTE };
+
+/** One year's results. Each year has its own, so one never waits for, fails with or shows the other. */
+type Result = { status: 'loading' } | { status: 'error' } | { status: 'ready'; employees: Employee[] };
 
 export default function Dashboard() {
-  const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>('Summary');
-  const [employees, setEmployees] = useState<Employee[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<Tab>('Summary');
+  /** The choice in the switch. It is kept while a tab without the switch is open. */
+  const [chosenYear, setChosenYear] = useState<Year>(2026);
+  const [results, setResults] = useState<Partial<Record<Year, Result>>>({});
+  const requested = useRef(new Set<Year>());
 
-  useEffect(() => {
-    fetch('/api/pa-data')
-      .then(r => r.json())
-      .then((emps: Employee[]) => {
-        setEmployees(emps);
-        setLoading(false);
-      });
+  const hasSwitch = YEAR_TABS.includes(activeTab);
+  const year = hasSwitch ? chosenYear : 2026;
+  const result = results[year] ?? { status: 'loading' };
+
+  const load = useCallback((y: Year) => {
+    if (requested.current.has(y)) return;
+    requested.current.add(y);
+    const set = (r: Result) => setResults(all => ({ ...all, [y]: r }));
+    set({ status: 'loading' });
+    fetchYear(y).then(
+      employees => set({ status: 'ready', employees }),
+      () => {
+        requested.current.delete(y);
+        set({ status: 'error' });
+      },
+    );
   }, []);
+
+  // A year is fetched the first time it is shown; after a failure, only by Try again.
+  useEffect(() => {
+    if (!results[year]) load(year);
+  }, [year, results, load]);
 
   return (
     <>
@@ -37,7 +66,7 @@ export default function Dashboard() {
               <div className="flex flex-col">
                 <span className="text-xl font-bold text-gray-900 tracking-tight">DELAMIBRANDS</span>
                 <span className="text-xs text-gray-500 sm:text-sm">
-                  Performance Appraisal 2026 · <span className="whitespace-nowrap">Year End Recap</span>
+                  Performance Appraisal {year} · <span className="whitespace-nowrap">Year End Recap</span>
                 </span>
               </div>
               <div className="flex items-center gap-4">
@@ -74,19 +103,43 @@ export default function Dashboard() {
 
         {/* Content */}
         <main className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6">
-          {loading ? (
-            <div className="flex items-center justify-center h-64 text-gray-400 text-sm">
-              Loading performance data…
+          {hasSwitch && (
+            <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <YearSwitch year={chosenYear} onChange={setChosenYear} />
+              {year === 2025 && result.status === 'ready' && NOTES_2025[activeTab] && (
+                <p className="text-sm text-gray-600">{NOTES_2025[activeTab]}</p>
+              )}
+            </div>
+          )}
+          {activeTab === 'Talent Mapping' ? (
+            <TalentMappingTab />
+          ) : result.status === 'loading' ? (
+            <div role="status" className="flex h-64 items-center justify-center text-sm text-gray-500">
+              Loading {year} results…
+            </div>
+          ) : result.status === 'error' ? (
+            <div role="alert" className="flex h-64 flex-col items-center justify-center gap-4 rounded-xl border border-gray-100 bg-white p-6 text-center shadow-sm">
+              <div>
+                <p className="text-base font-semibold text-gray-900">The {year} results didn’t load</p>
+                <p className="mt-1 text-sm text-gray-600">Check your connection, then try again.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => load(year)}
+                className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                Try again
+              </button>
             </div>
           ) : (
-            <>
-              {activeTab === 'Summary' && <SummaryTab employees={employees} />}
-              {activeTab === 'Division Breakdown' && <DivisionTab employees={employees} />}
-              {activeTab === 'Employee List' && <EmployeeTable employees={employees} />}
-              {activeTab === 'Score Analysis' && <ScoreAnalysisTab employees={employees} />}
-              {activeTab === 'Performance by Period' && <PeriodTab />}
-              {activeTab === 'Talent Mapping' && <TalentMappingTab />}
-            </>
+            // Keyed by year, so nothing chosen inside a tab carries over to the other year.
+            <Fragment key={year}>
+              {activeTab === 'Summary' && <SummaryTab employees={result.employees} year={year} />}
+              {activeTab === 'Division Breakdown' && <DivisionTab employees={result.employees} year={year} />}
+              {activeTab === 'Employee List' && <EmployeeTable employees={result.employees} />}
+              {activeTab === 'Score Analysis' && <ScoreAnalysisTab employees={result.employees} />}
+              {activeTab === 'Performance by Period' && <PeriodTab employees={result.employees} year={year} />}
+            </Fragment>
           )}
         </main>
       </div>

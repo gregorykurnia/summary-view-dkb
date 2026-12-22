@@ -1,4 +1,5 @@
 import { largestGrades, SCORED_GRADES, type ScoredGrade } from './grades.ts';
+import { bOrAbove, type PeriodData } from './totals.ts';
 
 const GRADE_NAME: Record<ScoredGrade, string> = {
   S: 'S (Outstanding)',
@@ -41,4 +42,21 @@ export function gradeSpreadText(counts: Record<ScoredGrade, number>): string {
   const none = SCORED_GRADES.filter(g => counts[g] === 0);
   if (none.length) sentences.push(`Tidak ada karyawan di grade ${joinId(none.map(g => GRADE_NAME[g]), 'atau')}.`);
   return sentences.join(' ');
+}
+
+const ALL_OF: Record<number, string> = { 2: 'kedua ', 3: 'ketiga ', 4: 'keempat ' };
+
+/** The Insight's sentences on Core's quarters, for as many quarters as have scores. Text between ** is bold. */
+export function quarterText(core: PeriodData['core']): string {
+  const quarters = Object.entries(core).filter(([, q]) => q.total > 0);
+  if (quarters.length === 0) return 'Karyawan Core: belum ada KPI kuartal yang dinilai.';
+
+  // "a, b dan c", without the comma before "dan" that the Ringkasan uses.
+  const list = (parts: string[]) => [parts.slice(0, -1).join(', '), parts[parts.length - 1]].filter(Boolean).join(' dan ');
+  const shares = quarters.map(([name, q]) => `**${bOrAbove(q).pct}% di ${name}** (${bOrAbove(q).count} dari ${q.total})`);
+  const lowest = quarters.map(([, q]) => `${q.pct.D}%`);
+  return (
+    `Karyawan Core: proporsi grade B atau lebih tinggi pada KPI kuartal tercatat ${list(shares)}. ` +
+    `Grade D tercatat ${list(lowest)} pada ${ALL_OF[quarters.length] ?? ''}kuartal tersebut.`
+  );
 }

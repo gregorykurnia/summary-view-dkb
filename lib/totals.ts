@@ -23,6 +23,12 @@ export function bucket(scores: (number | null)[]): PeriodBucket {
   return { total, grades, pct };
 }
 
+/** People at B or above, and their share rounded to one decimal, for showing. */
+export function bOrAbove({ grades, total }: PeriodBucket): { count: number; pct: number } {
+  const count = grades.B + grades.A + grades.S;
+  return { count, pct: total ? Math.round((count / total) * 1000) / 10 : 0 };
+}
+
 export type Period = 'year' | 's1' | 's2' | 'q1' | 'q2' | 'q3' | 'q4';
 export type Group = 'all' | 'core' | 'support';
 

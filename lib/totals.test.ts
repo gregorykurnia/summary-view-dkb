@@ -7,6 +7,7 @@ import { isCompanyKpiPending, type CompanyKpiRatings } from './company-kpi.ts';
 import { SCORED_GRADES } from './grades.ts';
 import { loadEmployees, type Employee } from './pa2026.ts';
 import { loadEmployees2025 } from './pa2025.ts';
+import { quarterText } from './ringkasan.ts';
 import { bucket, countGrades, growth, periodCounts, type Group, type Period, type PeriodBucket } from './totals.ts';
 
 // Failing checks print counts only: compare numbers here, never whole people.
@@ -211,4 +212,28 @@ test('company KPI ratings: Core and every S1 stay the same, Support S2 moves', (
   assert.equal(changed(e => JSON.stringify(e), e => e.isCore), 0);
   assert.equal(changed(e => e.s1, () => true), 0);
   assert.ok(changed(e => e.s2, e => !e.isCore) > 150);
+});
+
+test('the Core quarter text covers the quarters that have scores', () => {
+  assert.equal(
+    quarterText(periodCounts(y2025).core),
+    'Karyawan Core: proporsi grade B atau lebih tinggi pada KPI kuartal tercatat **76.3% di Q1** (100 dari 131), ' +
+      '**7.7% di Q2** (10 dari 130), **5.6% di Q3** (8 dari 142) dan **32.6% di Q4** (47 dari 144). ' +
+      'Grade D tercatat 7.6%, 57.7%, 49.3% dan 13.2% pada keempat kuartal tersebut.',
+  );
+  const text2026 = quarterText(periodCounts(y2026).core);
+  assert.match(text2026, /di Q2\*\* \(\d+ dari \d+\) dan \*\*[\d.]+% di Q3\*\*/);
+  assert.match(text2026, /pada ketiga kuartal tersebut\.$/);
+  assert.doesNotMatch(text2026, /Q4/);
+});
+
+test('the Core quarter text reads well with one quarter or none', () => {
+  const none = bucket([]);
+  const core = { Q1: bucket([3, 1]), Q2: none, Q3: none, Q4: none };
+  assert.equal(
+    quarterText(core),
+    'Karyawan Core: proporsi grade B atau lebih tinggi pada KPI kuartal tercatat **50% di Q1** (1 dari 2). ' +
+      'Grade D tercatat 50% pada kuartal tersebut.',
+  );
+  assert.equal(quarterText({ ...core, Q1: none }), 'Karyawan Core: belum ada KPI kuartal yang dinilai.');
 });

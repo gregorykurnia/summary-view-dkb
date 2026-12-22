@@ -27,6 +27,7 @@ const PERIOD_COLOR: Record<string, string> = {
   Q1: '#1D4ED8',
   Q2: '#1D4ED8',
   Q3: '#1D4ED8',
+  Q4: '#1D4ED8',
   S1: '#0369A1',
   S2: '#0369A1',
 };
@@ -43,7 +44,9 @@ export default function PeriodBarChart({ periodLabel, total, grades, pct }: Peri
   const bOrAbove = (grades['B'] ?? 0) + (grades['A'] ?? 0) + (grades['S'] ?? 0);
   const bOrAbovePct = total > 0 ? Math.round((bOrAbove / total) * 1000) / 10 : 0;
 
-  const yMax = Math.ceil((Math.max(...data.map(d => d.pct)) + 5) / 10) * 10;
+  // Grid lines every 20%, up to the first one that leaves room for the tallest bar's label.
+  const steps = Math.ceil((Math.max(...data.map(d => d.pct)) + 5) / 20);
+  const yTicks = Array.from({ length: steps + 1 }, (_, i) => i * 20);
 
   return (
     <div className="flex flex-col gap-3">
@@ -55,12 +58,12 @@ export default function PeriodBarChart({ periodLabel, total, grades, pct }: Peri
         >
           {periodLabel}
         </span>
-        <div className="text-xs text-gray-400 mb-3">n = {total}</div>
+        <div className="text-xs text-gray-500 mb-3">n = {total}</div>
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={data} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
             <XAxis dataKey="grade" tick={{ fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} />
-            <YAxis domain={[0, yMax]} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `${v}%`} />
+            <YAxis domain={[0, steps * 20]} ticks={yTicks} interval={0} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `${v}%`} />
             <Tooltip
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
               formatter={(value: any, _name: any, props: any) => [

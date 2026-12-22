@@ -5,8 +5,8 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Performance Appraisal S1 2026 — Delamibrands',
-  description: 'Internal HR dashboard for Delamibrands S1 2026 appraisal cycle',
+  title: 'Performance Appraisal — Delamibrands',
+  description: 'Internal HR dashboard for the Delamibrands performance appraisal',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
