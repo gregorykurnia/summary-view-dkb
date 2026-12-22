@@ -231,7 +231,18 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
 
       {filtered.length > 0 && <>
       {/* Table */}
-      <div key={`${year}-${period}`} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <p className="flex items-center gap-2 border-b border-gray-100 bg-slate-50 px-3 py-2 text-xs text-gray-600 xl:hidden">
+          <span aria-hidden="true" className="text-base leading-none text-blue-600">↔</span>
+          Scroll sideways for more columns
+        </p>
+        <div
+          key={`${year}-${period}`}
+          role="region"
+          aria-label={`Employee scores for ${year}`}
+          tabIndex={0}
+          className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+        >
         <table
           className="w-full text-sm text-gray-700 tabular-nums max-xl:table-fixed max-md:w-[calc(100%+var(--phone-extra))] md:max-xl:w-[calc(100%+var(--tablet-extra))]"
           style={{
@@ -288,6 +299,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Pagination */}
