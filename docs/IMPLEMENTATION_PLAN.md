@@ -102,7 +102,7 @@ Nobody has an S in either year. Headcount: 352 in 2025 (157 Core, 195 Support), 
 
 | # | Task | Pick | Why | Done |
 |---|---|---|---|---|
-| 1.1 | Make the 2026 scores and counts tally [look] | Opus 5.6 High | Ordinary screens, first of the alternation | |
+| 1.1 | Make the 2026 scores and counts tally [look] | Opus 5.6 High | Ordinary screens, first of the alternation | 22 Dec 2026 |
 | 1.2 | Supply Chain team filter and the Talent Mapping division list [look] | GPT-6.3 Astra High | Ordinary screens, alternation | |
 | 1.3 | Import 2025 and the shared counting code [no look] | Opus 5.6 High | Import, first of the risky alternation | |
 | 1.4 | Year switch on Summary, Division Breakdown and Performance by Period [look] | Opus 5.6 High | Ordinary screens, alternation | |

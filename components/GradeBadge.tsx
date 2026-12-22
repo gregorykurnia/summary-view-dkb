@@ -36,11 +36,11 @@ export default function GradeBadge({ grade, short }: { grade: Grade; short?: boo
 }
 
 export const GRADE_GUIDE: [Grade, string][] = [
-  ['S', 'Outstanding (≥5.0)'],
-  ['A', 'Above Expectation (4.0–4.99)'],
-  ['B', 'Meet Expectation (3.0–3.99)'],
-  ['C', 'Need Improvement (2.0–2.99)'],
-  ['D', 'Under Performance (1.0–1.99)'],
+  ['S', 'Outstanding (5)'],
+  ['A', 'Above Expectation (4 to below 5)'],
+  ['B', 'Meet Expectation (3 to below 4)'],
+  ['C', 'Need Improvement (2 to below 3)'],
+  ['D', 'Under Performance (below 2)'],
 ];
 
 export function GradeGuide({ className = '' }: { className?: string }) {

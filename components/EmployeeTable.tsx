@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import GradeBadge, { gradeColor } from './GradeBadge';
-import { scoreGrade, type Grade } from '@/lib/grades';
+import { formatScore, scoreGrade, type Grade } from '@/lib/grades';
 import type { Employee } from '@/lib/pa2026';
 
 type SortKey = 'name' | 'division' | 'team' | 'function' | 's1' | 's2' | 'year' | 'grade' | 'period' | 'periodGrade';
@@ -10,7 +10,7 @@ type SortKey = 'name' | 'division' | 'team' | 'function' | 's1' | 's2' | 'year' 
 const PAGE_SIZE = 20;
 const GRADES: (Grade | 'All')[] = ['All', 'S', 'A', 'B', 'C', 'D', 'Partial', 'Resigned'];
 const GRADE_RANK: Record<Grade, number> = { S: 5, A: 4, B: 3, C: 2, D: 1, Partial: 0, Resigned: -1 };
-const fmt = (n: number | null) => (n !== null ? n.toFixed(2) : '—');
+const fmt = (n: number | null) => (n !== null ? formatScore(n) : '—');
 const FUNCTIONS = ['All', 'Core', 'Support'] as const;
 
 /** Which score the Grade filter and Grade column use. Q1–Q3 are Core quarter KPI scores. */
@@ -47,14 +47,24 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
 
   const divisions = useMemo(() => ['All', ...Array.from(new Set(employees.map(e => e.division))).sort()], [employees]);
 
-  const filtered = useMemo(() => {
+  /** Everyone the search, division and function filters leave, before the period and grade are looked at. */
+  const people = useMemo(() => {
     let list = employees;
     if (search) list = list.filter(e => e.name.toLowerCase().includes(search.toLowerCase()));
     if (divFilter !== 'All') list = list.filter(e => e.division === divFilter);
-    if (gradeFilter !== 'All') list = list.filter(e => periodGrade(e, period) === gradeFilter);
     if (functionFilter !== 'All') list = list.filter(e => (e.isCore ? 'Core' : 'Support') === functionFilter);
+    return list;
+  }, [employees, search, divFilter, functionFilter]);
 
-    list = [...list].sort((a, b) => {
+  /** In a single period, only the people with a score in it. The year keeps Partial and Resigned. */
+  const scored = useMemo(
+    () => (period === 'Year' ? people : people.filter(e => periodScore(e, period) !== null)),
+    [people, period],
+  );
+
+  const filtered = useMemo(() => {
+    const list = gradeFilter === 'All' ? scored : scored.filter(e => periodGrade(e, period) === gradeFilter);
+    return [...list].sort((a, b) => {
       let av: string | number, bv: string | number;
       if (sortKey === 'name') { av = a.name; bv = b.name; }
       else if (sortKey === 'division') { av = a.division; bv = b.division; }
@@ -73,8 +83,7 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
       if (av > bv) return sortAsc ? 1 : -1;
       return 0;
     });
-    return list;
-  }, [employees, search, divFilter, gradeFilter, functionFilter, period, sortKey, sortAsc]);
+  }, [scored, gradeFilter, period, sortKey, sortAsc]);
 
   const isQuarter = period === 'Q1' || period === 'Q2' || period === 'Q3';
   const gradeOptions = period === 'Year' ? GRADES : GRADES.filter(g => g !== 'Partial' && g !== 'Resigned');
@@ -86,6 +95,16 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
     if (sortKey === 'periodGrade' && p === 'Year') setSortKey('grade');
     setPage(1);
   }
+
+  const article = period.startsWith('S') ? 'an' : 'a';
+  const counter =
+    period === 'Year' || people.length === 0 ? `${filtered.length} of ${employees.length} employees`
+    : gradeFilter === 'All' ? `${filtered.length} with ${article} ${period} score, of ${people.length}`
+    : `${filtered.length} with grade ${gradeFilter} in ${period}, of ${scored.length} scored`;
+  const emptyText =
+    isQuarter && functionFilter === 'Support'
+      ? 'Quarter scores exist for Core employees only.'
+      : 'No employees match these filters.';
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -112,7 +131,7 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
           onChange={e => { setSearch(e.target.value); setPage(1); }}
         />
         <select
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm max-w-full text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
           value={divFilter}
           onChange={e => { setDivFilter(e.target.value); setPage(1); }}
         >
@@ -141,10 +160,17 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
           {FUNCTIONS.map(f => <option key={f} value={f}>{f === 'All' ? 'All Functions' : f}</option>)}
         </select>
         <span className="ml-auto self-center text-sm text-gray-400">
-          {filtered.length} of {employees.length} employees
+          {counter}
         </span>
       </div>
 
+      {filtered.length === 0 && (
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-12 text-center text-sm text-gray-500">
+          {emptyText}
+        </div>
+      )}
+
+      {filtered.length > 0 && <>
       {/* Table */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
         <table className="w-full text-sm text-gray-700">
@@ -236,6 +262,7 @@ export default function EmployeeTable({ employees }: { employees: Employee[] }) 
           >Next</button>
         </div>
       </div>
+      </>}
     </div>
   );
 }

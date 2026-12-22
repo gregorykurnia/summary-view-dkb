@@ -158,7 +158,7 @@ export default function DivisionTab({ employees }: { employees: EmployeeWithGrad
     <div className="space-y-6">
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
         <GradeGuide />
-        <p className="mt-2 text-xs text-gray-400">Grades use the full-year 2026 score (average of S1 and S2).</p>
+        <p className="mt-2 text-xs text-gray-400">Grades use the full-year 2026 score (average of the semesters a person was scored in).</p>
       </div>
 
       <DivisionGrid

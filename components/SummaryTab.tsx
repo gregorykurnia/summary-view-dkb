@@ -5,6 +5,8 @@ import {
 } from 'recharts';
 import StatCard from './StatCard';
 import GradeBadge, { gradeColor, GradeGuide } from './GradeBadge';
+import { formatScore, largestGrades } from '@/lib/grades';
+import { gradeSpreadText } from '@/lib/ringkasan';
 import type { Employee, ScoredGrade } from '@/lib/pa2026';
 
 const GRADES: ScoredGrade[] = ['D', 'C', 'B', 'A', 'S'];
@@ -13,6 +15,11 @@ function bOrAbovePct(list: (ScoredGrade | null)[]) {
   const graded = list.filter((g): g is ScoredGrade => g !== null);
   const n = graded.filter(g => g === 'B' || g === 'A' || g === 'S').length;
   return { n, total: graded.length, pct: graded.length ? Math.round((n / graded.length) * 1000) / 10 : 0 };
+}
+
+/** Text with **bold** parts. */
+function Bold({ text }: { text: string }) {
+  return <>{text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
 }
 
 export default function SummaryTab({ employees }: { employees: Employee[] }) {
@@ -28,7 +35,7 @@ export default function SummaryTab({ employees }: { employees: Employee[] }) {
   const active = employees.filter(e => e.active).length;
 
   const gradeChartData = GRADES.map(g => ({ grade: g, count: gradeCounts[g] }));
-  const dominantGrade = GRADES.reduce((best, g) => (gradeCounts[g] > gradeCounts[best] ? g : best), GRADES[0]);
+  const mostGrades = largestGrades(gradeCounts);
 
   const divisionCounts: Record<string, number> = {};
   for (const e of employees) divisionCounts[e.division] = (divisionCounts[e.division] ?? 0) + 1;
@@ -37,7 +44,6 @@ export default function SummaryTab({ employees }: { employees: Employee[] }) {
     .map(([div, total]) => ({ div: div.replace(' Division', ''), total }));
   const largestDivision = divisionData[0];
 
-  const pct = (n: number) => (graded ? Math.round((n / graded) * 100) : 0);
   const withYear = employees.filter(e => e.year !== null);
   const avgScore = withYear.length ? withYear.reduce((s, e) => s + (e.year as number), 0) / withYear.length : 0;
 
@@ -50,8 +56,14 @@ export default function SummaryTab({ employees }: { employees: Employee[] }) {
         <StatCard title="Total Karyawan" value={employees.length} sub={`${active} aktif · ${resigned} resign`} />
         <StatCard
           title="Most Grades"
-          value={<GradeBadge grade={dominantGrade} />}
-          sub={`${gradeCounts[dominantGrade]} employees`}
+          value={mostGrades.length ? (
+            <>
+              {/* The full label is wider than the card on a phone. */}
+              <div className="flex flex-wrap gap-1 sm:hidden">{mostGrades.map(g => <GradeBadge key={g} grade={g} short />)}</div>
+              <div className="hidden sm:flex flex-wrap gap-1">{mostGrades.map(g => <GradeBadge key={g} grade={g} />)}</div>
+            </>
+          ) : '—'}
+          sub={`${gradeCounts[mostGrades[0]] ?? 0} employees${mostGrades.length > 1 ? ' each' : ''}`}
         />
         <StatCard title="Period" value="2026" sub="Full year: S1 + S2" />
         <StatCard title="Review Status" value={<span className="text-2xl">Year End</span>} sub="Performance Appraisal 2026" />
@@ -60,7 +72,7 @@ export default function SummaryTab({ employees }: { employees: Employee[] }) {
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
           <h2 className="text-base font-semibold text-gray-700 mb-1">Grade Distribution 2026</h2>
-          <p className="text-xs text-gray-400 mb-4">Full-year score: the average of S1 and S2</p>
+          <p className="text-xs text-gray-400 mb-4">Full-year score: the average of the semesters a person was scored in</p>
           <GradeGuide className="mb-4" />
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={gradeChartData} margin={{ top: 20, right: 16, left: 8, bottom: 12 }}>
@@ -109,7 +121,7 @@ export default function SummaryTab({ employees }: { employees: Employee[] }) {
       <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 text-sm text-blue-900 leading-relaxed space-y-3">
         <span className="font-semibold block text-blue-700">Ringkasan Performance Appraisal 2026</span>
         <p>
-          Sepanjang 2026 tercatat <strong>{employees.length} karyawan</strong> dalam Performance Appraisal, dan <strong>{graded} karyawan</strong> memiliki skor akhir tahun (rata-rata S1 dan S2). Mayoritas berada di grade <strong>B (Meet Expectation)</strong> sebanyak <strong>{gradeCounts.B} orang ({pct(gradeCounts.B)}%)</strong>. Sebanyak <strong>{gradeCounts.A} karyawan ({pct(gradeCounts.A)}%)</strong> mencapai grade <strong>A (Above Expectation)</strong>, sementara <strong>{gradeCounts.C} karyawan ({pct(gradeCounts.C)}%)</strong> berada di grade C (Need Improvement) dan <strong>{gradeCounts.D} karyawan ({pct(gradeCounts.D)}%)</strong> di grade D (Under Performance). Skor akhir tahun rata-rata tercatat sebesar <strong>{avgScore.toFixed(2)}</strong>, dan <strong>{largestDivision?.div}</strong> merupakan divisi dengan jumlah karyawan terbanyak ({largestDivision?.total} orang).
+          Sepanjang 2026 tercatat <strong>{employees.length} karyawan</strong> dalam Performance Appraisal, dan <strong>{graded} karyawan</strong> memiliki skor akhir tahun (rata-rata semester yang dinilai). <Bold text={gradeSpreadText(gradeCounts)} /> Skor akhir tahun rata-rata tercatat sebesar <strong>{formatScore(avgScore)}</strong>, dan <strong>{largestDivision?.div}</strong> merupakan divisi dengan jumlah karyawan terbanyak ({largestDivision?.total} orang).
         </p>
         <p>
           Dibandingkan per semester, proporsi grade B atau lebih tinggi {s2.pct > s1.pct ? 'naik' : s2.pct < s1.pct ? 'turun' : 'tetap'} dari <strong>{s1.pct}% di S1</strong> ({s1.n} dari {s1.total} orang) menjadi <strong>{s2.pct}% di S2</strong> ({s2.n} dari {s2.total} orang).
