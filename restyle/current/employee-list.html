@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Employee List today</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+.__className_7c7bf3 { font-family: __Inter_7c7bf3, __Inter_Fallback_7c7bf3; font-style: normal; }
+*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+*, ::before, ::after { box-sizing: border-box; border-width: 0px; border-style: solid; border-color: rgb(229, 231, 235); }
+::before, ::after { --tw-content: ''; }
+html, :host { line-height: 1.5; text-size-adjust: 100%; tab-size: 4; font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; }
+body { margin: 0px; line-height: inherit; }
+hr { height: 0px; color: inherit; border-top-width: 1px; }
+abbr:where([title]) { text-decoration: underline dotted; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+code, kbd, samp, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-feature-settings: normal; font-variation-settings: normal; font-size: 1em; }
+small { font-size: 80%; }
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+sub { bottom: -0.25em; }
+sup { top: -0.5em; }
+table { text-indent: 0px; border-color: inherit; border-collapse: collapse; }
+button, input, optgroup, select, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0px; padding: 0px; }
+button, select { text-transform: none; }
+button, input:where([type="button"]), input:where([type="reset"]), input:where([type="submit"]) { appearance: button; background-color: transparent; background-image: none; }
+progress { vertical-align: baseline; }
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+[type="search"] { appearance: textfield; outline-offset: -2px; }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+summary { display: list-item; }
+blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0px; }
+fieldset { margin: 0px; padding: 0px; }
+legend { padding: 0px; }
+ol, ul, menu { list-style: none; margin: 0px; padding: 0px; }
+dialog { padding: 0px; }
+textarea { resize: vertical; }
+input::placeholder, textarea::placeholder { opacity: 1; color: rgb(156, 163, 175); }
+button, [role="button"] { cursor: pointer; }
+:disabled { cursor: default; }
+img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+[hidden]:where(:not([hidden="until-found"])) { display: none; }
+.container { width: 100%; }
+@media (min-width: 640px) {
+  .container { max-width: 640px; }
+}
+@media (min-width: 768px) {
+  .container { max-width: 768px; }
+}
+@media (min-width: 1024px) {
+  .container { max-width: 1024px; }
+}
+@media (min-width: 1280px) {
+  .container { max-width: 1280px; }
+}
+@media (min-width: 1536px) {
+  .container { max-width: 1536px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; }
+.pointer-events-none { pointer-events: none; }
+.visible { visibility: visible; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+.left-0 { left: 0px; }
+.left-10 { left: 2.5rem; }
+.right-3 { right: 0.75rem; }
+.top-0 { top: 0px; }
+.top-1\/2 { top: 50%; }
+.top-3 { top: 0.75rem; }
+.z-10 { z-index: 10; }
+.z-\[2\] { z-index: 2; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.col-span-full { grid-column: 1 / -1; }
+.-mx-4 { margin-left: -1rem; margin-right: -1rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.-mb-4 { margin-bottom: -1rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.ml-3 { margin-left: 0.75rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-auto { margin-top: auto; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.table { display: table; }
+.grid { display: grid; }
+.hidden { display: none; }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-2 { height: 0.5rem; }
+.h-2\.5 { height: 0.625rem; }
+.h-3 { height: 0.75rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-64 { height: 16rem; }
+.h-9 { height: 2.25rem; }
+.h-full { height: 100%; }
+.max-h-\[28rem\] { max-height: 28rem; }
+.max-h-\[max\(16rem\,calc\(100dvh-17rem\)\)\] { max-height: max(16rem, 100dvh - 17rem); }
+.min-h-11 { min-height: 2.75rem; }
+.min-h-28 { min-height: 7rem; }
+.min-h-64 { min-height: 16rem; }
+.min-h-9 { min-height: 2.25rem; }
+.min-h-\[1lh\] { min-height: 1lh; }
+.min-h-screen { min-height: 100vh; }
+.\!w-auto { width: auto !important; }
+.w-1\.5 { width: 0.375rem; }
+.w-10 { width: 2.5rem; }
+.w-2 { width: 0.5rem; }
+.w-2\.5 { width: 0.625rem; }
+.w-24 { width: 6rem; }
+.w-3 { width: 0.75rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-4 { width: 1rem; }
+.w-5 { width: 1.25rem; }
+.w-8 { width: 2rem; }
+.w-full { width: 100%; }
+.w-max { width: max-content; }
+.w-px { width: 1px; }
+.min-w-0 { min-width: 0px; }
+.min-w-\[min\(100\%\,22rem\)\] { min-width: min(100%, 22rem); }
+.min-w-full { min-width: 100%; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-\[1280px\] { max-width: 1280px; }
+.flex-1 { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
+.table-fixed { table-layout: fixed; }
+.border-separate { border-collapse: separate; }
+.border-spacing-0 { --tw-border-spacing-x: 0px; --tw-border-spacing-y: 0px; border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y); }
+.-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.cursor-pointer { cursor: pointer; }
+.scroll-mb-4 { scroll-margin-bottom: 1rem; }
+.scroll-px-4 { scroll-padding-left: 1rem; scroll-padding-right: 1rem; }
+.appearance-none { appearance: none; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-baseline { align-items: baseline; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-0 { gap: 0px; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-x-3 { column-gap: 0.75rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-x-6 { column-gap: 1.5rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.gap-y-2 { row-gap: 0.5rem; }
+.gap-y-4 { row-gap: 1rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.25rem * var(--tw-space-y-reverse)); }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.375rem * var(--tw-space-y-reverse)); }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.75rem * var(--tw-space-y-reverse)); }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1rem * var(--tw-space-y-reverse)); }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.5rem * var(--tw-space-y-reverse)); }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(2rem * var(--tw-space-y-reverse)); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse: 0; border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width: calc(1px * var(--tw-divide-y-reverse)); }
+.divide-gray-100 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 1; border-color: rgb(243 244 246 / var(--tw-divide-opacity, 1)); }
+.self-center { align-self: center; }
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.whitespace-nowrap { white-space: nowrap; }
+.text-balance { text-wrap: balance; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-sm { border-radius: 0.125rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.border { border-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-b-2 { border-bottom-width: 2px; }
+.border-t { border-top-width: 1px; }
+.border-blue-100 { --tw-border-opacity: 1; border-color: rgb(219 234 254 / var(--tw-border-opacity, 1)); }
+.border-blue-200 { --tw-border-opacity: 1; border-color: rgb(191 219 254 / var(--tw-border-opacity, 1)); }
+.border-blue-500 { --tw-border-opacity: 1; border-color: rgb(59 130 246 / var(--tw-border-opacity, 1)); }
+.border-blue-600 { --tw-border-opacity: 1; border-color: rgb(37 99 235 / var(--tw-border-opacity, 1)); }
+.border-gray-100 { --tw-border-opacity: 1; border-color: rgb(243 244 246 / var(--tw-border-opacity, 1)); }
+.border-gray-200 { --tw-border-opacity: 1; border-color: rgb(229 231 235 / var(--tw-border-opacity, 1)); }
+.border-gray-300 { --tw-border-opacity: 1; border-color: rgb(209 213 219 / var(--tw-border-opacity, 1)); }
+.border-transparent { border-color: transparent; }
+.bg-\[\#EFF6FF\] { --tw-bg-opacity: 1; background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1)); }
+.bg-\[\#F8FAFC\] { --tw-bg-opacity: 1; background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1)); }
+.bg-amber-100 { --tw-bg-opacity: 1; background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1)); }
+.bg-amber-50 { --tw-bg-opacity: 1; background-color: rgb(255 251 235 / var(--tw-bg-opacity, 1)); }
+.bg-amber-500 { --tw-bg-opacity: 1; background-color: rgb(245 158 11 / var(--tw-bg-opacity, 1)); }
+.bg-blue-100 { --tw-bg-opacity: 1; background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1)); }
+.bg-blue-50 { --tw-bg-opacity: 1; background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1)); }
+.bg-blue-500 { --tw-bg-opacity: 1; background-color: rgb(59 130 246 / var(--tw-bg-opacity, 1)); }
+.bg-blue-600 { --tw-bg-opacity: 1; background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1)); }
+.bg-emerald-100 { --tw-bg-opacity: 1; background-color: rgb(209 250 229 / var(--tw-bg-opacity, 1)); }
+.bg-emerald-50 { --tw-bg-opacity: 1; background-color: rgb(236 253 245 / var(--tw-bg-opacity, 1)); }
+.bg-emerald-500 { --tw-bg-opacity: 1; background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1)); }
+.bg-gray-100 { --tw-bg-opacity: 1; background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1)); }
+.bg-gray-200 { --tw-bg-opacity: 1; background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1)); }
+.bg-gray-50 { --tw-bg-opacity: 1; background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1)); }
+.bg-inherit { background-color: inherit; }
+.bg-red-100 { --tw-bg-opacity: 1; background-color: rgb(254 226 226 / var(--tw-bg-opacity, 1)); }
+.bg-rose-50 { --tw-bg-opacity: 1; background-color: rgb(255 241 242 / var(--tw-bg-opacity, 1)); }
+.bg-rose-500 { --tw-bg-opacity: 1; background-color: rgb(244 63 94 / var(--tw-bg-opacity, 1)); }
+.bg-sky-100 { --tw-bg-opacity: 1; background-color: rgb(224 242 254 / var(--tw-bg-opacity, 1)); }
+.bg-sky-50 { --tw-bg-opacity: 1; background-color: rgb(240 249 255 / var(--tw-bg-opacity, 1)); }
+.bg-sky-500 { --tw-bg-opacity: 1; background-color: rgb(14 165 233 / var(--tw-bg-opacity, 1)); }
+.bg-slate-50 { --tw-bg-opacity: 1; background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1)); }
+.bg-violet-100 { --tw-bg-opacity: 1; background-color: rgb(237 233 254 / var(--tw-bg-opacity, 1)); }
+.bg-white { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
+.p-0 { padding: 0px; }
+.p-0\.5 { padding: 0.125rem; }
+.p-1 { padding: 0.25rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pl-2 { padding-left: 0.5rem; }
+.pl-3 { padding-left: 0.75rem; }
+.pr-2 { padding-right: 0.5rem; }
+.pr-8 { padding-right: 2rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.\!text-left { text-align: left !important; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.text-\[11px\] { font-size: 11px; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 500; }
+.font-normal { font-weight: 400; }
+.font-semibold { font-weight: 600; }
+.uppercase { text-transform: uppercase; }
+.tabular-nums { --tw-numeric-spacing: tabular-nums; font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction); }
+.leading-5 { line-height: 1.25rem; }
+.leading-relaxed { line-height: 1.625; }
+.leading-tight { line-height: 1.25; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wide { letter-spacing: 0.025em; }
+.text-amber-600 { --tw-text-opacity: 1; color: rgb(217 119 6 / var(--tw-text-opacity, 1)); }
+.text-amber-700 { --tw-text-opacity: 1; color: rgb(180 83 9 / var(--tw-text-opacity, 1)); }
+.text-blue-100 { --tw-text-opacity: 1; color: rgb(219 234 254 / var(--tw-text-opacity, 1)); }
+.text-blue-600 { --tw-text-opacity: 1; color: rgb(37 99 235 / var(--tw-text-opacity, 1)); }
+.text-blue-700 { --tw-text-opacity: 1; color: rgb(29 78 216 / var(--tw-text-opacity, 1)); }
+.text-blue-800 { --tw-text-opacity: 1; color: rgb(30 64 175 / var(--tw-text-opacity, 1)); }
+.text-blue-900 { --tw-text-opacity: 1; color: rgb(30 58 138 / var(--tw-text-opacity, 1)); }
+.text-emerald-700 { --tw-text-opacity: 1; color: rgb(4 120 87 / var(--tw-text-opacity, 1)); }
+.text-gray-400 { --tw-text-opacity: 1; color: rgb(156 163 175 / var(--tw-text-opacity, 1)); }
+.text-gray-500 { --tw-text-opacity: 1; color: rgb(107 114 128 / var(--tw-text-opacity, 1)); }
+.text-gray-600 { --tw-text-opacity: 1; color: rgb(75 85 99 / var(--tw-text-opacity, 1)); }
+.text-gray-700 { --tw-text-opacity: 1; color: rgb(55 65 81 / var(--tw-text-opacity, 1)); }
+.text-gray-800 { --tw-text-opacity: 1; color: rgb(31 41 55 / var(--tw-text-opacity, 1)); }
+.text-gray-900 { --tw-text-opacity: 1; color: rgb(17 24 39 / var(--tw-text-opacity, 1)); }
+.text-red-700 { --tw-text-opacity: 1; color: rgb(185 28 28 / var(--tw-text-opacity, 1)); }
+.text-rose-700 { --tw-text-opacity: 1; color: rgb(190 18 60 / var(--tw-text-opacity, 1)); }
+.text-sky-700 { --tw-text-opacity: 1; color: rgb(3 105 161 / var(--tw-text-opacity, 1)); }
+.text-violet-700 { --tw-text-opacity: 1; color: rgb(109 40 217 / var(--tw-text-opacity, 1)); }
+.text-white { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+.placeholder-gray-400::placeholder { --tw-placeholder-opacity: 1; color: rgb(156 163 175 / var(--tw-placeholder-opacity, 1)); }
+.shadow-\[0_1px_0_\#cbd5e1\] { --tw-shadow: 0 1px 0 #cbd5e1; --tw-shadow-colored: 0 1px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+.shadow-\[0_1px_0_\#e2e8f0\] { --tw-shadow: 0 1px 0 #e2e8f0; --tw-shadow-colored: 0 1px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+.shadow-sm { --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+.ring { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.ring-1 { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.ring-2 { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.ring-amber-500 { --tw-ring-opacity: 1; --tw-ring-color: rgb(245 158 11 / var(--tw-ring-opacity, 1)); }
+.ring-black\/5 { --tw-ring-color: rgb(0 0 0 / 0.05); }
+.ring-emerald-500 { --tw-ring-opacity: 1; --tw-ring-color: rgb(16 185 129 / var(--tw-ring-opacity, 1)); }
+.ring-rose-500 { --tw-ring-opacity: 1; --tw-ring-color: rgb(244 63 94 / var(--tw-ring-opacity, 1)); }
+.ring-sky-500 { --tw-ring-opacity: 1; --tw-ring-color: rgb(14 165 233 / var(--tw-ring-opacity, 1)); }
+.filter { filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-shadow { transition-property: box-shadow; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.text-balance { text-wrap: balance; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.\[overflow-wrap\:anywhere\] { overflow-wrap: anywhere; }
+.\[text-wrap\:pretty\] { text-wrap: pretty; }
+.\[writing-mode\:vertical-rl\] { writing-mode: vertical-rl; }
+:root { --background: #ffffff; --foreground: #171717; }
+@media (prefers-color-scheme: dark) {
+  :root { --background: #0a0a0a; --foreground: #ededed; }
+}
+body { color: var(--foreground); background: var(--background); font-family: Arial, Helvetica, sans-serif; }
+.before\:absolute::before { content: var(--tw-content); position: absolute; }
+.before\:inset-x-0::before { content: var(--tw-content); left: 0px; right: 0px; }
+.before\:-top-px::before { content: var(--tw-content); top: -1px; }
+.before\:h-px::before { content: var(--tw-content); height: 1px; }
+.before\:bg-white::before { content: var(--tw-content); --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
+.hover\:border-blue-300:hover { --tw-border-opacity: 1; border-color: rgb(147 197 253 / var(--tw-border-opacity, 1)); }
+.hover\:border-gray-200:hover { --tw-border-opacity: 1; border-color: rgb(229 231 235 / var(--tw-border-opacity, 1)); }
+.hover\:border-gray-300:hover { --tw-border-opacity: 1; border-color: rgb(209 213 219 / var(--tw-border-opacity, 1)); }
+.hover\:bg-blue-100:hover { --tw-bg-opacity: 1; background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1)); }
+.hover\:bg-blue-700:hover { --tw-bg-opacity: 1; background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1)); }
+.hover\:bg-gray-100:hover { --tw-bg-opacity: 1; background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1)); }
+.hover\:bg-gray-50:hover { --tw-bg-opacity: 1; background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1)); }
+.hover\:text-gray-700:hover { --tw-text-opacity: 1; color: rgb(55 65 81 / var(--tw-text-opacity, 1)); }
+.hover\:text-gray-800:hover { --tw-text-opacity: 1; color: rgb(31 41 55 / var(--tw-text-opacity, 1)); }
+.hover\:text-gray-900:hover { --tw-text-opacity: 1; color: rgb(17 24 39 / var(--tw-text-opacity, 1)); }
+.hover\:shadow-md:hover { --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus\:ring-2:focus { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.focus\:ring-blue-200:focus { --tw-ring-opacity: 1; --tw-ring-color: rgb(191 219 254 / var(--tw-ring-opacity, 1)); }
+.focus\:ring-blue-500:focus { --tw-ring-opacity: 1; --tw-ring-color: rgb(59 130 246 / var(--tw-ring-opacity, 1)); }
+.focus-visible\:outline-none:focus-visible { outline: 2px solid transparent; outline-offset: 2px; }
+.focus-visible\:outline:focus-visible { outline-style: solid; }
+.focus-visible\:outline-2:focus-visible { outline-width: 2px; }
+.focus-visible\:outline-offset-2:focus-visible { outline-offset: 2px; }
+.focus-visible\:outline-blue-600:focus-visible { outline-color: rgb(37, 99, 235); }
+.focus-visible\:ring-2:focus-visible { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.focus-visible\:ring-inset:focus-visible { --tw-ring-inset: inset; }
+.focus-visible\:ring-blue-500:focus-visible { --tw-ring-opacity: 1; --tw-ring-color: rgb(59 130 246 / var(--tw-ring-opacity, 1)); }
+.focus-visible\:ring-blue-600:focus-visible { --tw-ring-opacity: 1; --tw-ring-color: rgb(37 99 235 / var(--tw-ring-opacity, 1)); }
+.enabled\:hover\:bg-gray-50:hover:enabled { --tw-bg-opacity: 1; background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1)); }
+.disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+.disabled\:bg-gray-100:disabled { --tw-bg-opacity: 1; background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1)); }
+.disabled\:text-gray-500:disabled { --tw-text-opacity: 1; color: rgb(107 114 128 / var(--tw-text-opacity, 1)); }
+.has-\[\:focus-visible\]\:ring-2:has(:focus-visible) { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.has-\[\:focus-visible\]\:ring-blue-600:has(:focus-visible) { --tw-ring-opacity: 1; --tw-ring-color: rgb(37 99 235 / var(--tw-ring-opacity, 1)); }
+.has-\[\:focus-visible\]\:ring-offset-1:has(:focus-visible) { --tw-ring-offset-width: 1px; }
+.has-\[\:focus-visible\]\:ring-offset-2:has(:focus-visible) { --tw-ring-offset-width: 2px; }
+.aria-expanded\:border-blue-300[aria-expanded="true"] { --tw-border-opacity: 1; border-color: rgb(147 197 253 / var(--tw-border-opacity, 1)); }
+@media not all and (min-width: 1280px) {
+  .max-xl\:border-r { border-right-width: 1px; }
+}
+@media not all and (min-width: 768px) {
+  .max-md\:w-\[11\.75rem\] { width: 11.75rem; }
+  .max-md\:w-\[calc\(100\%\+var\(--phone-extra\)\)\] { width: calc(100% + var(--phone-extra)); }
+}
+@media not all and (min-width: 640px) {
+  .max-sm\:pl-1\.5 { padding-left: 0.375rem; }
+  .max-sm\:pl-2 { padding-left: 0.5rem; }
+}
+@media (max-width: 380px) {
+  .max-\[380px\]\:-mx-2 { margin-left: -0.5rem; margin-right: -0.5rem; }
+  .max-\[380px\]\:w-\[calc\(100\%\+1rem\)\] { width: calc(100% + 1rem); }
+}
+@media (max-width: 359px) {
+  .max-\[359px\]\:text-\[10px\] { font-size: 10px; }
+}
+@media (min-width: 640px) {
+  .sm\:-mx-6 { margin-left: -1.5rem; margin-right: -1.5rem; }
+  .sm\:mb-5 { margin-bottom: 1.25rem; }
+  .sm\:ml-8 { margin-left: 2rem; }
+  .sm\:ml-auto { margin-left: auto; }
+  .sm\:mt-5 { margin-top: 1.25rem; }
+  .sm\:inline { display: inline; }
+  .sm\:flex { display: flex; }
+  .sm\:table-cell { display: table-cell; }
+  .sm\:hidden { display: none; }
+  .sm\:min-h-\[168px\] { min-height: 168px; }
+  .sm\:w-36 { width: 9rem; }
+  .sm\:w-56 { width: 14rem; }
+  .sm\:min-w-\[22\.5rem\] { min-width: 22.5rem; }
+  .sm\:flex-1 { flex: 1 1 0%; }
+  .sm\:scroll-px-6 { scroll-padding-left: 1.5rem; scroll-padding-right: 1.5rem; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .sm\:flex-wrap { flex-wrap: wrap; }
+  .sm\:gap-3 { gap: 0.75rem; }
+  .sm\:gap-4 { gap: 1rem; }
+  .sm\:space-y-6 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.5rem * var(--tw-space-y-reverse)); }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+}
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  @media not all and (min-width: 1280px) {
+  .md\:max-xl\:w-\[calc\(100\%\+var\(--tablet-extra\)\)\] { width: calc(100% + var(--tablet-extra)); }
+  .md\:max-xl\:w-\[var\(--detail-width\)\] { width: var(--detail-width); }
+}
+}
+@media (min-width: 1024px) {
+  .lg\:flex-none { flex: 0 0 auto; }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .lg\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+@media (min-width: 1280px) {
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .last\:xl\:w-28:last-child { width: 7rem; }
+  .xl\:\[\&\>button\]\:rounded-tr-\[11px\] > button { border-top-right-radius: 11px; }
+}
+@media not all and (min-width: 640px) {
+  .max-sm\:\[\&_select\]\:text-xs select { font-size: 0.75rem; line-height: 1rem; }
+}
+.\[\&_td\]\:border-b td { border-bottom-width: 1px; }
+.\[\&_td\]\:border-gray-100 td { --tw-border-opacity: 1; border-color: rgb(243 244 246 / var(--tw-border-opacity, 1)); }
+.\[\&_td\]\:py-2\.5 td { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.\[\&_td\]\:text-right td { text-align: right; }
+.\[\&_td\]\:\[overflow-wrap\:anywhere\] td { overflow-wrap: anywhere; }
+@media not all and (min-width: 640px) {
+  .max-sm\:\[\&_th\+th\]\:pl-1 th + th { padding-left: 0.25rem; }
+}
+.\[\&_th\]\:pb-2 th { padding-bottom: 0.5rem; }
+.\[\&_th\]\:pt-1\.5 th { padding-top: 0.375rem; }
+.\[\&_th\]\:text-right th { text-align: right; }
+.\[\&_th\]\:font-semibold th { font-weight: 600; }
+@media (min-width: 640px) {
+  .sm\:\[\&_th\]\:w-\[11\%\] th { width: 11%; }
+}
+nextjs-portal { display: none !important; }
+
+body{font-family:Inter,sans-serif!important}</style>
+<body class="__className_7c7bf3 bg-[#F8FAFC] min-h-screen">
+<div class="min-h-screen bg-[#F8FAFC]">
+<header class="bg-white border-b border-gray-100 sticky top-0 z-10 shadow-sm before:absolute before:inset-x-0 before:-top-px before:h-px before:bg-white">
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xl font-bold text-gray-900 tracking-tight">DELAMIBRANDS</span>
+<span class="text-xs text-gray-500 sm:text-sm">Performance Appraisal <!-- -->2026<!-- --> · <span class="whitespace-nowrap">Year End Recap</span>
+</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-px h-10 bg-gray-200">
+</div>
+<img src="../logo.jpeg" alt="DEUS Human Capital and Business Solutions" width="52" height="52" class="rounded-lg">
+</div>
+</div>
+<div class="mt-3 -mb-4 -mx-4 sm:-mx-6 overflow-x-auto scroll-px-4 sm:scroll-px-6 no-scrollbar">
+<nav class="flex gap-0 px-4 sm:px-6 w-max min-w-full">
+<button class="px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200">Summary</button>
+<button class="px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200">Division Breakdown</button>
+<button class="px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 border-blue-600 text-blue-600" aria-current="page">Employee List</button>
+<button class="px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200">Score Analysis</button>
+<button class="px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200">Performance by Period</button>
+<button class="px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200">Talent Mapping</button>
+</nav>
+</div>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-4 sm:px-6 py-6">
+<div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+<fieldset class="flex items-center gap-3">
+<legend class="sr-only">Year of the results</legend>
+<span aria-hidden="true" class="text-sm font-medium text-gray-600">Results for</span>
+<div class="flex gap-1 rounded-lg border border-gray-200 bg-white p-1 shadow-sm">
+<label class="relative flex h-9 w-24 cursor-pointer items-center justify-center gap-1.5 rounded-md text-sm tabular-nums has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600 has-[:focus-visible]:ring-offset-2 bg-blue-600 font-semibold text-white">
+<input type="radio" class="sr-only" name="year" value="2026" checked="" style="">
+<svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3.5 8.5l3 3 6-7">
+</path>
+</svg>2026</label>
+<label class="relative flex h-9 w-24 cursor-pointer items-center justify-center gap-1.5 rounded-md text-sm tabular-nums has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600 has-[:focus-visible]:ring-offset-2 font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+<input type="radio" class="sr-only" name="year" value="2025" style="">2025</label>
+</div>
+</fieldset>
+</div>
+<div class="space-y-4">
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+<input aria-label="Search by name" class="col-span-2 border border-gray-200 rounded-lg px-3 py-2 text-sm sm:w-56 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-200" placeholder="Search by name..." value="" style="">
+<div class="relative col-span-2 min-w-0 sm:flex-1 sm:min-w-[22.5rem] max-sm:[&amp;_select]:text-xs">
+<select aria-label="Division" class="w-full appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-200">
+<option value="All">All Divisions</option>
+<option value="Brand Management">Brand Management</option>
+<option value="Business Development &amp; Project Management">Business Development &amp; Project Management</option>
+<option value="Commercial">Commercial</option>
+<option value="Creative &amp; Marketing">Creative &amp; Marketing</option>
+<option value="E-Commerce">E-Commerce</option>
+<option value="Finance, Accounting &amp; Tax">Finance, Accounting &amp; Tax</option>
+<option value="Information Technology">Information Technology</option>
+<option value="People &amp; Organization Division">People &amp; Organization Division</option>
+<option value="Product Development">Product Development</option>
+<option value="Supply Chain Management">Supply Chain Management</option>
+</select>
+<svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500">
+<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+<div class="relative col-span-2 sm:w-56">
+<select aria-label="Grade period" class="w-full appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-200">
+<option value="Year">Grade by Year 2026</option>
+<option value="S1">Grade by S1 2026</option>
+<option value="S2">Grade by S2 2026</option>
+<option value="Q1">Grade by Q1 2026 (Core)</option>
+<option value="Q2">Grade by Q2 2026 (Core)</option>
+<option value="Q3">Grade by Q3 2026 (Core)</option>
+</select>
+<svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500">
+<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+<div class="relative sm:w-36">
+<select aria-label="Grade" class="w-full appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-200">
+<option value="All">All Grades</option>
+<option value="S">S</option>
+<option value="A">A</option>
+<option value="B">B</option>
+<option value="C">C</option>
+<option value="D">D</option>
+<option value="Partial">Partial Data</option>
+<option value="Resigned">Resigned</option>
+</select>
+<svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500">
+<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+<div class="relative sm:w-36">
+<select aria-label="Function" class="w-full appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-200">
+<option value="All">All Functions</option>
+<option value="Core">Core</option>
+<option value="Support">Support</option>
+</select>
+<svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500">
+<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+<span class="col-span-2 sm:ml-auto self-center text-sm text-gray-600 tabular-nums">360 of 360 employees</span>
+</div>
+<div class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+<div role="region" aria-label="Employee scores for 2026" tabindex="0" class="max-h-[max(16rem,calc(100dvh-17rem))] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500">
+<table class="w-full text-sm text-gray-700 tabular-nums table-fixed border-separate border-spacing-0 max-md:w-[calc(100%+var(--phone-extra))] md:max-xl:w-[calc(100%+var(--tablet-extra))]" style="--phone-extra: 56rem; --tablet-extra: 32.5rem;">
+<colgroup>
+<col class="w-10">
+<col>
+<col style="width: 4.5rem;">
+<col style="width: 7.25rem;">
+<col style="width: 4.5rem;">
+<col style="width: 4.5rem;">
+<col class="max-md:w-[11.75rem] md:max-xl:w-[var(--detail-width)] last:xl:w-28" style="--detail-width: 11.75rem;">
+<col class="max-md:w-[11.75rem] md:max-xl:w-[var(--detail-width)] last:xl:w-28" style="--detail-width: 11rem;">
+<col class="max-md:w-[11.75rem] md:max-xl:w-[var(--detail-width)] last:xl:w-28" style="--detail-width: 14.5rem;">
+<col class="max-md:w-[11.75rem] md:max-xl:w-[var(--detail-width)] last:xl:w-28" style="--detail-width: 7rem;">
+</colgroup>
+<thead class="sticky top-0 z-[2] bg-slate-50 shadow-[0_1px_0_#e2e8f0]">
+<tr class="bg-slate-50 text-xs text-gray-600 uppercase tracking-wide whitespace-nowrap">
+<th scope="col" class="sticky left-0 bg-slate-50 px-2 py-3 text-left">#</th>
+<th scope="col" class="p-0 hover:text-gray-900 sticky left-10 bg-slate-50 max-xl:border-r">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ">Name <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3">
+</path>
+</svg>
+</button>
+</th>
+<th scope="col" aria-sort="descending" class="p-0 text-blue-700 ">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 justify-center">2026 <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 " fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 1.5v9M2.5 7 6 10.5 9.5 7">
+</path>
+</svg>
+</button>
+</th>
+<th scope="col" class="p-0 hover:text-gray-900 ">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 justify-center">Grade 2026 <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3">
+</path>
+</svg>
+</button>
+</th>
+<th scope="col" class="p-0 hover:text-gray-900 ">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 justify-center">S1 <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3">
+</path>
+</svg>
+</button>
+</th>
+<th scope="col" class="p-0 hover:text-gray-900 ">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 justify-center">S2 <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3">
+</path>
+</svg>
+</button>
+</th>
+<th scope="col" class="p-0 hover:text-gray-900 ">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ">Division <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3">
+</path>
+</svg>
+</button>
+</th>
+<th scope="col" class="p-0 hover:text-gray-900 ">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ">Team <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3">
+</path>
+</svg>
+</button>
+</th>
+<th scope="col" class="px-2 py-3 text-left">Position</th>
+<th scope="col" class="p-0 hover:text-gray-900 xl:[&amp;&gt;button]:rounded-tr-[11px]">
+<button type="button" class="flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ">Function <svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3">
+</path>
+</svg>
+</button>
+</th>
+</tr>
+</thead>
+<tbody class="[&amp;_td]:border-b [&amp;_td]:border-gray-100 [&amp;_td]:[overflow-wrap:anywhere]">
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">1</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Dewi Siregar</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.72</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.72</td>
+<td class="px-2 py-3 text-center text-gray-600">4.72</td>
+<td class="px-2 py-3 text-gray-500">Finance, Accounting &amp; Tax</td>
+<td class="px-2 py-3 text-gray-500">Accounting</td>
+<td class="px-2 py-3 text-gray-500">Inventory Controller</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">2</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Tiara Firmansyah</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.52</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.54</td>
+<td class="px-2 py-3 text-center text-gray-600">4.50</td>
+<td class="px-2 py-3 text-gray-500">Supply Chain Management</td>
+<td class="px-2 py-3 text-gray-500">Import</td>
+<td class="px-2 py-3 text-gray-500">Quality Inspector</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">3</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Yunita Siregar</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.44</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.69</td>
+<td class="px-2 py-3 text-center text-gray-600">4.18</td>
+<td class="px-2 py-3 text-gray-500">People &amp; Organization Division</td>
+<td class="px-2 py-3 text-gray-500">Learning</td>
+<td class="px-2 py-3 text-gray-500">Learning Specialist</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">4</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Citra Maharani Wulandari Kusumaningtyas</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.34</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.18</td>
+<td class="px-2 py-3 text-center text-gray-600">4.49</td>
+<td class="px-2 py-3 text-gray-500">Commercial</td>
+<td class="px-2 py-3 text-gray-500">Mono Brand Store</td>
+<td class="px-2 py-3 text-gray-500">Store Supervisor</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">Core</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">5</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Zaki Halim</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.25</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.08</td>
+<td class="px-2 py-3 text-center text-gray-600">4.43</td>
+<td class="px-2 py-3 text-gray-500">People &amp; Organization Division</td>
+<td class="px-2 py-3 text-gray-500">People Operations</td>
+<td class="px-2 py-3 text-gray-500">Learning Specialist</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">6</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Adinda Dewanti</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.25</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.19</td>
+<td class="px-2 py-3 text-center text-gray-600">4.31</td>
+<td class="px-2 py-3 text-gray-500">Finance, Accounting &amp; Tax</td>
+<td class="px-2 py-3 text-gray-500">Tax</td>
+<td class="px-2 py-3 text-gray-500">Senior Tax Reporting, Compliance &amp; Inventory Valuation Coordinator</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">7</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Joko Larasati</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.21</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.41</td>
+<td class="px-2 py-3 text-center text-gray-600">4.01</td>
+<td class="px-2 py-3 text-gray-500">Product Development</td>
+<td class="px-2 py-3 text-gray-500">Design</td>
+<td class="px-2 py-3 text-gray-500">Fashion Designer</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">Core</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">8</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Wira Lestari</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.13</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.04</td>
+<td class="px-2 py-3 text-center text-gray-600">4.22</td>
+<td class="px-2 py-3 text-gray-500">People &amp; Organization Division</td>
+<td class="px-2 py-3 text-gray-500">Learning</td>
+<td class="px-2 py-3 text-gray-500">Recruiter</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">9</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Umar Kusuma</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.12</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.04</td>
+<td class="px-2 py-3 text-center text-gray-600">4.20</td>
+<td class="px-2 py-3 text-gray-500">People &amp; Organization Division</td>
+<td class="px-2 py-3 text-gray-500">People Operations</td>
+<td class="px-2 py-3 text-gray-500">Learning Specialist</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">10</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Kirana Mahendra</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.04</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">3.87</td>
+<td class="px-2 py-3 text-center text-gray-600">4.21</td>
+<td class="px-2 py-3 text-gray-500">Product Development</td>
+<td class="px-2 py-3 text-gray-500">Pattern</td>
+<td class="px-2 py-3 text-gray-500">Fashion Designer</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">Core</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">11</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Farah Hartanto</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.02</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.16</td>
+<td class="px-2 py-3 text-center text-gray-600">3.89</td>
+<td class="px-2 py-3 text-gray-500">Creative &amp; Marketing</td>
+<td class="px-2 py-3 text-gray-500">Creative</td>
+<td class="px-2 py-3 text-gray-500">Marketing Executive</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">12</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Mega Ramadhan</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.02</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.11</td>
+<td class="px-2 py-3 text-center text-gray-600">3.93</td>
+<td class="px-2 py-3 text-gray-500">Creative &amp; Marketing</td>
+<td class="px-2 py-3 text-gray-500">Creative</td>
+<td class="px-2 py-3 text-gray-500">Marketing Executive</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">13</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Maya Larasati</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(5, 150, 105);">4.00</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700">A</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.05</td>
+<td class="px-2 py-3 text-center text-gray-600">3.96</td>
+<td class="px-2 py-3 text-gray-500">Brand Management</td>
+<td class="px-2 py-3 text-gray-500">Brand Management</td>
+<td class="px-2 py-3 text-gray-500">Buyer</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">Core</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">14</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Zahra Nugroho</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(37, 99, 235);">3.99</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blue-100 text-blue-700">B</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">3.80</td>
+<td class="px-2 py-3 text-center text-gray-600">4.17</td>
+<td class="px-2 py-3 text-gray-500">Creative &amp; Marketing</td>
+<td class="px-2 py-3 text-gray-500">Digital Marketing</td>
+<td class="px-2 py-3 text-gray-500">Graphic Designer</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">15</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Galih Hartanto</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(37, 99, 235);">3.96</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blue-100 text-blue-700">B</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">3.83</td>
+<td class="px-2 py-3 text-center text-gray-600">4.10</td>
+<td class="px-2 py-3 text-gray-500">Supply Chain Management</td>
+<td class="px-2 py-3 text-gray-500">Sample Room</td>
+<td class="px-2 py-3 text-gray-500">Quality Inspector</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">16</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Vera Wijaya</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(37, 99, 235);">3.95</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blue-100 text-blue-700">B</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">3.86</td>
+<td class="px-2 py-3 text-center text-gray-600">4.05</td>
+<td class="px-2 py-3 text-gray-500">Information Technology</td>
+<td class="px-2 py-3 text-gray-500">Infrastructure</td>
+<td class="px-2 py-3 text-gray-500">IT Support Officer</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">17</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Galih Ramadhan</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(37, 99, 235);">3.94</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blue-100 text-blue-700">B</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">3.97</td>
+<td class="px-2 py-3 text-center text-gray-600">3.91</td>
+<td class="px-2 py-3 text-gray-500">Product Development</td>
+<td class="px-2 py-3 text-gray-500">Pattern</td>
+<td class="px-2 py-3 text-gray-500">Fashion Designer</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">Core</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">18</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Bayu Puspitasari</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(37, 99, 235);">3.94</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blue-100 text-blue-700">B</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">3.98</td>
+<td class="px-2 py-3 text-center text-gray-600">3.89</td>
+<td class="px-2 py-3 text-gray-500">E-Commerce</td>
+<td class="px-2 py-3 text-gray-500">Marketplace</td>
+<td class="px-2 py-3 text-gray-500">Marketplace Specialist</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">Core</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">19</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Dewi Hidayat</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(37, 99, 235);">3.94</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blue-100 text-blue-700">B</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">4.06</td>
+<td class="px-2 py-3 text-center text-gray-600">3.81</td>
+<td class="px-2 py-3 text-gray-500">Brand Management</td>
+<td class="px-2 py-3 text-gray-500">Brand Management</td>
+<td class="px-2 py-3 text-gray-500">Jr. Buyer</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">Core</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="sticky left-0 bg-inherit px-2 py-3 text-gray-500">20</td>
+<td class="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">Farah Hidayat</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<strong style="color: rgb(37, 99, 235);">3.92</strong>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blue-100 text-blue-700">B</span>
+</td>
+<td class="px-2 py-3 text-center text-gray-600">3.81</td>
+<td class="px-2 py-3 text-center text-gray-600">4.04</td>
+<td class="px-2 py-3 text-gray-500">Supply Chain Management</td>
+<td class="px-2 py-3 text-gray-500">Import</td>
+<td class="px-2 py-3 text-gray-500">Quality Inspector</td>
+<td class="px-2 py-3">
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">Support</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex items-center justify-between text-sm text-gray-500">
+<span>Page 1 of 18</span>
+<div class="flex gap-2">
+<button disabled="" class="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500">Prev</button>
+<button class="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<span id="recharts_measurement_span" aria-hidden="true" style="position: absolute; top: -20000px; left: 0px; padding: 0px; margin: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; white-space: pre; font-weight: 600; fill: rgb(55, 65, 81); font-size: 11px; letter-spacing: normal;">0</span>
+</body></html>
