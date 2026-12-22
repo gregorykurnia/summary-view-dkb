@@ -77,7 +77,7 @@ export default function TalentMappingTab() {
   }
   if (result === 'error') {
     return (
-      <div role="alert" className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-xl border border-gray-100 bg-white p-6 text-center shadow-sm">
+      <div role="alert" className="flex flex-col items-center gap-4 rounded-xl border border-gray-100 bg-white px-4 py-8 text-center shadow-sm sm:py-10">
         <div>
           <p className="text-base font-semibold text-gray-900">Talent Mapping didn’t load</p>
           <p className="mt-1 text-sm text-gray-600">Check your connection, then try again.</p>
@@ -85,7 +85,7 @@ export default function TalentMappingTab() {
         <button
           type="button"
           onClick={() => setResult('loading')}
-          className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="min-h-11 rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           Try again
         </button>
