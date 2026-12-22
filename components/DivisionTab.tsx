@@ -73,7 +73,7 @@ function DivisionCard({ division, employees, subgroups }: { division: string; em
       <div className="mb-3">
         <h3 className="text-sm font-semibold text-gray-800 leading-tight">
           {division}
-          {group && <> <span className="whitespace-nowrap font-normal text-gray-500">· {group.label}</span></>}
+          {group && <span className="block font-normal text-gray-500">{group.label}</span>}
         </h3>
         <p className="text-xs text-gray-500 mt-0.5">{total} {total === 1 ? 'employee' : 'employees'}</p>
       </div>
@@ -100,7 +100,13 @@ function DivisionCard({ division, employees, subgroups }: { division: string; em
 
       <ResponsiveContainer width="100%" height={110}>
         <PieChart>
-          <Pie data={pieData} cx="50%" cy="50%" innerRadius={30} outerRadius={50} dataKey="value" paddingAngle={2}>
+          <Pie
+            data={pieData}
+            cx="50%" cy="50%" innerRadius={30} outerRadius={50}
+            dataKey="value"
+            paddingAngle={2}
+            stroke={pieData.length === 1 ? 'none' : '#fff'}
+          >
             {pieData.map(entry => (
               <Cell key={entry.name} fill={gradeColor(entry.name as Grade)} />
             ))}

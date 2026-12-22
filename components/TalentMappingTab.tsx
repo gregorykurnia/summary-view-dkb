@@ -145,7 +145,13 @@ export default function TalentMappingTab() {
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3 sm:mb-5">
           <div>
             <h2 className="text-base font-semibold text-gray-900">Talent Mapping {semester} 2026</h2>
-            <p className="text-xs text-gray-500">Skill and Will as rated by each employee&apos;s manager. Choose a box to see who is in it.</p>
+            <p className="text-xs text-gray-500">
+              {counts.mapped > 0
+                ? 'Skill and Will as rated by each employee’s manager. Choose a box to see who is in it.'
+                : counts.notMapped > 0
+                  ? `No Skill/Will ratings in ${semester}. Select “${counts.notMapped} not mapped” below to see the list.`
+                  : 'No employees match these filters.'}
+            </p>
           </div>
           <p className="text-sm text-gray-500">
             <span className="font-semibold text-gray-900">{counts.mapped}</span> mapped

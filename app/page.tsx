@@ -36,7 +36,9 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
                 <span className="text-xl font-bold text-gray-900 tracking-tight">DELAMIBRANDS</span>
-                <span className="text-sm text-gray-400">Performance Appraisal 2026 · Year End Recap</span>
+                <span className="text-xs text-gray-500 sm:text-sm">
+                  Performance Appraisal 2026 · <span className="whitespace-nowrap">Year End Recap</span>
+                </span>
               </div>
               <div className="flex items-center gap-4">
                 <div className="w-px h-10 bg-gray-200" />
