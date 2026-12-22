@@ -17,7 +17,10 @@ interface SubGroup {
   match: (team: string) => boolean;
 }
 
-const sameTeam = (name: string) => (team: string) => team.trim().toLowerCase() === name.toLowerCase();
+const sameTeam = (name: string) => (team: string) => team?.trim().toLowerCase() === name.toLowerCase();
+
+const scmTeams = ['Quality Management', 'Material Management', 'Sample Room']
+  .map(label => ({ label, match: sameTeam(label) }));
 
 /**
  * Sub-filters on a division card, by Team (Supporting Function only). "All" is always first.
@@ -29,9 +32,8 @@ export const SUPPORT_SUBGROUPS: Record<string, SubGroup[]> = {
     { label: 'Distribution Centre', match: sameTeam('Distribution Centre') },
   ],
   'Supply Chain Management': [
-    { label: 'Quality Management', match: sameTeam('Quality Management') },
-    { label: 'Material Management', match: sameTeam('Material Management') },
-    { label: 'Sample Room', match: sameTeam('Sample Room') },
+    ...scmTeams,
+    { label: 'SCM staff', match: team => !scmTeams.some(group => group.match(team)) },
   ],
   'Finance, Accounting & Tax': [
     { label: 'Finance staff', match: team => !sameTeam('Inventory Control')(team) },
@@ -71,9 +73,9 @@ function DivisionCard({ division, employees, subgroups }: { division: string; em
       <div className="mb-3">
         <h3 className="text-sm font-semibold text-gray-800 leading-tight">
           {division}
-          {group && <span className="font-normal text-gray-500"> · {group.label}</span>}
+          {group && <> <span className="whitespace-nowrap font-normal text-gray-500">· {group.label}</span></>}
         </h3>
-        <p className="text-xs text-gray-400 mt-0.5">{total} employees</p>
+        <p className="text-xs text-gray-500 mt-0.5">{total} {total === 1 ? 'employee' : 'employees'}</p>
       </div>
 
       {options.length > 0 && (
@@ -90,7 +92,7 @@ function DivisionCard({ division, employees, subgroups }: { division: string; em
                   : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:text-gray-800'
               }`}
             >
-              {o.label} <span className={selected === o.label ? 'text-blue-100' : 'text-gray-400'}>{o.n}</span>
+              {o.label} <span className={selected === o.label ? 'text-blue-100' : 'text-gray-500'}>{o.n}</span>
             </button>
           ))}
         </div>

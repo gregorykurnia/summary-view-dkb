@@ -7,6 +7,22 @@ type Box = 'Empower' | 'Guide' | 'Motivate' | 'Direct';
 type Selection = Box | 'Not mapped' | null;
 type FunctionFilter = 'All' | 'Core' | 'Supporting';
 
+function inScope(row: TalentRow, semester: Semester, fn: FunctionFilter) {
+  return row.semester === semester && (fn === 'All' || row.isCore === (fn === 'Core'));
+}
+
+// Keep one spelling across semesters so a case-only difference doesn't reset the filter.
+function normalizeDivisions(rows: TalentRow[]) {
+  const labels = new Map<string, string>();
+  return rows.map(row => {
+    const label = row.division?.trim() ?? '';
+    const key = label.toLowerCase();
+    const division = labels.get(key) ?? label;
+    labels.set(key, division);
+    return division === row.division ? row : { ...row, division };
+  });
+}
+
 /** The client's names for the four boxes, as in their talent mapping sheet. */
 const BOXES: Record<Box, { skill: Level; will: Level; tint: string; ring: string; text: string; dot: string }> = {
   Guide: { skill: 'Low', will: 'High', tint: 'bg-emerald-50', ring: 'ring-emerald-500', text: 'text-emerald-700', dot: 'bg-emerald-500' },
@@ -54,20 +70,30 @@ export default function TalentMappingTab() {
   const [selected, setSelected] = useState<Selection>(null);
 
   useEffect(() => {
-    fetch('/api/talent-data').then(r => r.json()).then(setRows);
+    fetch('/api/talent-data').then(r => r.json()).then(normalizeDivisions).then(setRows);
   }, []);
 
-  const divisions = useMemo(
-    () => Array.from(new Set((rows ?? []).map(r => r.division))).sort(),
-    [rows],
+  const scoped = useMemo(
+    () => (rows ?? []).filter(r => inScope(r, semester, fn)),
+    [rows, semester, fn],
   );
 
+  const divisions = useMemo(
+    () => Array.from(new Set(scoped.map(r => r.division).filter(Boolean))).sort(),
+    [scoped],
+  );
+
+  function changeScope(nextSemester: Semester, nextFn: FunctionFilter) {
+    setSemester(nextSemester);
+    setFn(nextFn);
+    if (division !== 'All' && !rows?.some(r => r.division === division && inScope(r, nextSemester, nextFn))) {
+      setDivision('All');
+    }
+  }
+
   const filtered = useMemo(
-    () => (rows ?? []).filter(r =>
-      r.semester === semester &&
-      (fn === 'All' || r.isCore === (fn === 'Core')) &&
-      (division === 'All' || r.division === division)),
-    [rows, semester, fn, division],
+    () => division === 'All' ? scoped : scoped.filter(r => r.division === division),
+    [scoped, division],
   );
 
   const counts = useMemo(() => {
@@ -96,17 +122,17 @@ export default function TalentMappingTab() {
   const toggle = (s: Selection) => setSelected(cur => (cur === s ? null : s));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap items-end gap-4">
-        <Segmented label="Semester" value={semester} options={['S1', 'S2'] as const} onChange={setSemester} />
-        <Segmented label="Function" value={fn} options={['All', 'Core', 'Supporting'] as const} onChange={setFn} />
-        <label className="flex flex-col gap-1 min-w-[200px] flex-1 sm:flex-none">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex flex-wrap items-end gap-3 sm:gap-4">
+        <Segmented label="Semester" value={semester} options={['S1', 'S2'] as const} onChange={s => changeScope(s, fn)} />
+        <Segmented label="Function" value={fn} options={['All', 'Core', 'Supporting'] as const} onChange={f => changeScope(semester, f)} />
+        <label className="flex flex-col gap-1 min-w-[min(100%,22rem)] flex-1 lg:flex-none">
           <span className="text-xs font-medium text-gray-500">Division</span>
           <select
             value={division}
             onChange={e => setDivision(e.target.value)}
-            className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="rounded-lg border border-gray-200 bg-white px-2 py-2 text-xs leading-5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm lg:px-3"
           >
             <option value="All">All divisions</option>
             {divisions.map(d => <option key={d} value={d}>{d}</option>)}
@@ -116,10 +142,10 @@ export default function TalentMappingTab() {
 
       {/* Grid */}
       <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3 sm:mb-5">
           <div>
             <h2 className="text-base font-semibold text-gray-900">Talent Mapping {semester} 2026</h2>
-            <p className="text-xs text-gray-400">Skill and Will as rated by each employee&apos;s manager. Choose a box to see who is in it.</p>
+            <p className="text-xs text-gray-500">Skill and Will as rated by each employee&apos;s manager. Choose a box to see who is in it.</p>
           </div>
           <p className="text-sm text-gray-500">
             <span className="font-semibold text-gray-900">{counts.mapped}</span> mapped
@@ -148,7 +174,7 @@ export default function TalentMappingTab() {
                     key={name}
                     onClick={() => toggle(name)}
                     aria-pressed={active}
-                    className={`${b.tint} text-left rounded-xl p-3 sm:p-5 min-h-[128px] sm:min-h-[168px] flex flex-col justify-between transition-shadow hover:shadow-md ${
+                    className={`${b.tint} text-left rounded-xl p-3 sm:p-5 min-h-28 sm:min-h-[168px] flex flex-col justify-between transition-shadow hover:shadow-md ${
                       active ? `ring-2 ${b.ring}` : 'ring-1 ring-black/5'
                     }`}
                   >
@@ -181,7 +207,7 @@ export default function TalentMappingTab() {
           <button
             onClick={() => toggle('Not mapped')}
             aria-pressed={selected === 'Not mapped'}
-            className={`mt-5 w-full text-left rounded-lg border px-4 py-3 text-sm transition-colors ${
+            className={`mt-3 sm:mt-5 w-full text-left rounded-lg border px-4 py-3 text-sm transition-colors ${
               selected === 'Not mapped' ? 'border-gray-400 bg-gray-50' : 'border-dashed border-gray-200 hover:bg-gray-50'
             }`}
           >
