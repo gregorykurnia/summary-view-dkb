@@ -108,7 +108,11 @@ Nobody has an S in either year. Headcount: 352 in 2025 (157 Core, 195 Support), 
 | 1.4 | Year switch on Summary, Division Breakdown and Performance by Period [look] | Opus 5.6 High | Ordinary screens, alternation | 22 Dec 2026 |
 | 1.5 | 2025 on Employee List and Score Analysis [look] | GPT-6.3 Astra High | Ordinary screens, alternation | 22 Dec 2026 |
 | 1.6 | Growth per grade in Score Analysis [look] | Opus 5.6 High | Ordinary screens, alternation | 22 Dec 2026 |
-| R1 | Phase 1 review [look] | GPT-6.3 Astra High | Mostly Claude-built, so reviewed across families | |
+| R1 | Phase 1 review [look] | GPT-6.3 Astra High | Mostly Claude-built, so reviewed across families | 22 Dec 2026 |
+| 1.F1 | Reject broken or duplicate year rows before rendering [no look] | Opus 5.6 High | Year loading and counts | |
+| 1.F2 | Recover from failed Talent Mapping requests [look] | GPT-6.3 Astra High | Ordinary screen, alternation | |
+| 1.F3 | Make Employee List sorting keyboard accessible [look] | Opus 5.6 High | Ordinary screen, alternation | |
+| 1.F4 | Keep score figures visible while explaining standard deviation [look] | GPT-6.3 Astra High | Ordinary screen, alternation | |
 
 ### 1.1 Make the 2026 scores and counts tally
 Fixes what a careful reader would catch in the current numbers before a second year is added.
@@ -292,6 +296,26 @@ Checks the whole phase as the client would use it.
 
 Done when: each check above has a result in the commit body saying what was compared and what was found (counts
   only, never just "ok"), and `npm test` and `npm run build` pass.
+
+### 1.F1 Reject broken or duplicate year rows before rendering
+In `lib/years.ts` and `lib/years.test.ts`, validate the employee list at the fetch boundary. Keep valid null scores and
+distinct people with the same name. Done when tests reject a null row, missing fields, nonnumeric scores and repeated
+IDs in either year. In a local browser, a broken 2025 response must offer Try again, leave 2026 usable and recover on retry.
+
+### 1.F2 Recover from failed Talent Mapping requests
+In `components/TalentMappingTab.tsx`, handle failed, stalled and invalid responses. Done when blocking the request,
+returning HTTP 500 or withholding a response leads to a visible retry, with no unhandled error or false counts.
+Retry must restore the filters and the 16 unmapped Core Product Development people in S2. Check all three widths.
+
+### 1.F3 Make Employee List sorting keyboard accessible
+In `components/EmployeeTable.tsx`, give each sortable header a keyboard control, clear focus, legible arrows and
+the correct sort state. Done when Tab, Enter and Space reach and reverse each sort in Year and S2 in both years,
+including the sticky Name column. Check that the focused control clears the pinned columns at all three widths.
+
+### 1.F4 Keep score figures visible while explaining standard deviation
+In `components/ScoreAnalysisTab.tsx`, move the help text clear of the figures and make it accessible on touch and by
+keyboard. Done when the open explanation at 390, 768 and 1440 fits the viewport and overlaps none of the three
+figures or labels, measured in the browser and checked in a screenshot. Verify both years.
 
 ## Owner steps (gate the release, not the build)
 - [ ] *owner* Row 1.3: decide whether `data/pa-2025-employees.csv` goes to GitHub, given who can see the repository. It is only on the

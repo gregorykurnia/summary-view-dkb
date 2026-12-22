@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { formatScore, largestGrades, scoreGrade } from './grades.ts';
-import { gradeSpreadText } from './ringkasan.ts';
+import { gradeSpreadText, semesterChange } from './ringkasan.ts';
 
 const counts = (S: number, A: number, B: number, C: number, D: number) => ({ S, A, B, C, D });
 
@@ -36,7 +36,7 @@ test('Ringkasan: above half is a mayoritas', () => {
   assert.equal(
     gradeSpreadText(counts(0, 8, 106, 196, 22)),
     'Mayoritas berada di grade **C (Need Improvement)**, sebanyak **196 orang (59%)**. ' +
-      'Selain itu, **106 karyawan (32%)** di grade B (Meet Expectation), **22 karyawan (7%)** di grade D (Under Performance), ' +
+      'Selain itu, ada **106 karyawan (32%)** di grade B (Meet Expectation), **22 karyawan (7%)** di grade D (Under Performance), ' +
       'dan **8 karyawan (2%)** di grade A (Above Expectation). Tidak ada karyawan di grade S (Outstanding).',
   );
   assert.match(gradeSpreadText(counts(1, 9, 60, 25, 5)), /^Mayoritas berada di grade \*\*B \(Meet Expectation\)\*\*/);
@@ -63,4 +63,10 @@ test('Ringkasan: each grade is named once, and nobody scored has its own sentenc
     }
   }
   assert.equal(gradeSpreadText(counts(0, 0, 0, 0, 0)), 'Belum ada karyawan yang memiliki grade.');
+});
+
+test('semester comparison describes a tie without suggesting movement', () => {
+  assert.equal(semesterChange(20, 20, '20% di S1', '20% di S2'), 'tetap sebesar 20% di S1 dan 20% di S2');
+  assert.equal(semesterChange(20, 30, '20%', '30%'), 'naik dari 20% menjadi 30%');
+  assert.equal(semesterChange(30, 20, '30%', '20%'), 'turun dari 30% menjadi 20%');
 });

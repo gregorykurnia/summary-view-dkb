@@ -6,7 +6,7 @@ const ITEMS = ['Sales', 'CM Selling'];
 /**
  * Support staff's company KPIs for S2 (Sales, CM Selling). The client asked to leave them
  * empty, counted as 0 as in the export, until the real S2 figures arrive on 18 January 2027
- * (Bu Lida, 19 Dec 2026). Put the real ratings here then, e.g. { Sales: 3.1, 'CM Selling': 3.6 }:
+ * (client request, 19 Dec 2026). Put the real ratings here then, e.g. { Sales: 3.1, 'CM Selling': 3.6 }:
  * every S2 score, year score and grade follows, and the notes about it disappear.
  */
 export const COMPANY_KPI_S2: CompanyKpiRatings = {};

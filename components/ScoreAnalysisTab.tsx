@@ -144,7 +144,7 @@ export default function ScoreAnalysisTab({ employees, year }: { employees: Emplo
             >
               i
               <span className="pointer-events-none absolute bottom-full right-0 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 text-white text-[11px] leading-snug px-3 py-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity z-10 text-left whitespace-normal normal-case font-normal">
-                Standar deviasi mengukur seberapa tersebar skor akhir tahun dari rata-rata. Nilai yang lebih rendah berarti skor mengumpul dekat rata-rata; nilai yang lebih tinggi berarti variasi antar karyawan lebih besar.
+                Simpangan baku mengukur sebaran skor akhir tahun. Makin kecil nilainya, makin dekat skor karyawan dengan rata-rata.
               </span>
             </span>
           </div>

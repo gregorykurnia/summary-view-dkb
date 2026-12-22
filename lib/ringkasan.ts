@@ -1,6 +1,11 @@
 import { largestGrades, SCORED_GRADES, type ScoredGrade } from './grades.ts';
 import { bOrAbove, type PeriodData } from './totals.ts';
 
+export function semesterChange(from: number, to: number, first: string, second: string): string {
+  if (from === to) return `tetap sebesar ${first} dan ${second}`;
+  return `${to > from ? 'naik' : 'turun'} dari ${first} menjadi ${second}`;
+}
+
 const GRADE_NAME: Record<ScoredGrade, string> = {
   S: 'S (Outstanding)',
   A: 'A (Above Expectation)',
@@ -37,7 +42,7 @@ export function gradeSpreadText(counts: Record<ScoredGrade, number>): string {
   const rest = SCORED_GRADES.filter(g => counts[g] > 0 && !largest.includes(g)).sort((a, b) => counts[b] - counts[a]);
   if (rest.length) {
     const parts = rest.map(g => `**${counts[g]} karyawan (${pct(g)})** di grade ${GRADE_NAME[g]}`);
-    sentences.push(`Selain itu, ${joinId(parts)}.`);
+    sentences.push(`Selain itu, ada ${joinId(parts)}.`);
   }
   const none = SCORED_GRADES.filter(g => counts[g] === 0);
   if (none.length) sentences.push(`Tidak ada karyawan di grade ${joinId(none.map(g => GRADE_NAME[g]), 'atau')}.`);

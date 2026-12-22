@@ -7,7 +7,7 @@ import Bold from './Bold';
 import StatCard from './StatCard';
 import GradeBadge, { gradeColor, GradeGuide } from './GradeBadge';
 import { formatScore, largestGrades } from '@/lib/grades';
-import { gradeSpreadText } from '@/lib/ringkasan';
+import { gradeSpreadText, semesterChange } from '@/lib/ringkasan';
 import { s2CompanyKpiPending } from '@/lib/company-kpi';
 import type { Employee, ScoredGrade } from '@/lib/pa2026';
 import type { Year } from '@/lib/years';
@@ -55,7 +55,7 @@ export default function SummaryTab({ employees, year }: { employees: Employee[];
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Total Karyawan" value={employees.length} sub={is2025 ? `${partial} tanpa skor akhir tahun` : `${active} aktif · ${resigned} resign`} />
         <StatCard
-          title="Most Grades"
+          title="Most common grade"
           value={mostGrades.length ? (
             <>
               {/* The full label is wider than the card on a phone. */}
@@ -65,7 +65,7 @@ export default function SummaryTab({ employees, year }: { employees: Employee[];
           ) : '—'}
           sub={`${gradeCounts[mostGrades[0]] ?? 0} employees${mostGrades.length > 1 ? ' each' : ''}`}
         />
-        <StatCard title="Period" value={year} sub="Full year: S1 + S2" />
+        <StatCard title="Period" value={year} sub="Full year" />
         <StatCard title="Review Status" value={<span className="text-2xl">Year End</span>} sub={`Performance Appraisal ${year}`} />
       </div>
 
@@ -124,7 +124,8 @@ export default function SummaryTab({ employees, year }: { employees: Employee[];
           Sepanjang {year} tercatat <strong>{employees.length} karyawan</strong> dalam Performance Appraisal, dan <strong>{graded} karyawan</strong> memiliki skor akhir tahun ({is2025 ? 'sesuai yang tercatat' : 'rata-rata semester yang dinilai'}). <Bold text={gradeSpreadText(gradeCounts)} /> Skor akhir tahun rata-rata tercatat sebesar <strong>{formatScore(avgScore)}</strong>, dan <strong>{largestDivision?.div}</strong> merupakan divisi dengan jumlah karyawan terbanyak ({largestDivision?.total} orang).
         </p>
         <p>
-          Dibandingkan per semester, proporsi grade B atau lebih tinggi {s2.pct > s1.pct ? 'naik' : s2.pct < s1.pct ? 'turun' : 'tetap'} dari <strong>{s1.pct}% di S1</strong> ({s1.n} dari {s1.total} orang) menjadi <strong>{s2.pct}% di S2</strong> ({s2.n} dari {s2.total} orang).
+          Proporsi karyawan dengan grade B atau lebih tinggi <Bold text={semesterChange(s1.pct, s2.pct,
+            `**${s1.pct}% di S1** (${s1.n} dari ${s1.total} orang)`, `**${s2.pct}% di S2** (${s2.n} dari ${s2.total} orang)`)} />.
         </p>
         {is2025 ? (
           <p>
@@ -132,12 +133,12 @@ export default function SummaryTab({ employees, year }: { employees: Employee[];
           </p>
         ) : (
           <p>
-            Sebanyak <strong>{resigned} karyawan</strong> telah resign: nilai S1 mereka tetap dihitung dalam perbandingan semester, tetapi mereka tidak memiliki grade akhir tahun. <strong>{partial} karyawan</strong> lainnya belum memiliki skor akhir tahun lengkap (umumnya karyawan Core yang baru bergabung di S2 dan baru memiliki nilai Competency tanpa KPI Q3).
+            Sebanyak <strong>{resigned} karyawan</strong> telah mengundurkan diri dan tidak memiliki grade akhir tahun. Nilai S1 yang tersedia tetap dihitung dalam perbandingan semester. Sebanyak <strong>{partial} karyawan</strong> lainnya belum memiliki skor akhir tahun.
           </p>
         )}
         {!is2025 && s2CompanyKpiPending && (
           <p className="text-xs text-blue-700">
-            Catatan: KPI company (Sales & CM Selling) untuk Supporting Function di S2 masih dikosongkan (dihitung 0) karena nilainya belum tersedia. Angka final tersedia 18 Januari, dan skor S2 serta skor akhir tahun Supporting Function akan diperbarui setelahnya.
+            Catatan: KPI perusahaan (Sales & CM Selling) untuk Supporting Function pada S2 masih dihitung sebagai 0 karena nilainya belum tersedia. Angka final tersedia 18 Januari, dan skor S2 serta skor akhir tahun Supporting Function akan diperbarui setelahnya.
           </p>
         )}
       </div>
