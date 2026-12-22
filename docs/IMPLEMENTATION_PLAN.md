@@ -320,6 +320,6 @@ figures or labels, measured in the browser and checked in a screenshot. Verify b
 ## Owner steps (gate the release, not the build)
 - [x] *owner* Row 1.3: `data/pa-2025-employees.csv` goes to GitHub, and the repository stays public (owner, 22 Dec 2026).
 - [ ] *owner* Confirm D1.
-- [ ] *owner* Release: merge `history-2025` into `main`, before the client's meeting on 8 January 2027.
+- [x] *owner* Release: `history-2025` went to `main` on 22 Dec 2026 (8b1b258).
 - [ ] *owner* On 18 January 2027, fill in both ratings in `lib/company-kpi.ts` and release again; the notes and the default
   period then change by themselves.
