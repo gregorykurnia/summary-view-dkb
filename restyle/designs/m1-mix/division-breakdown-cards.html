@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Division Breakdown · DELAMIBRANDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f6fb;
+      --ink: #13243e;
+      --text: #30435d;
+      --muted: #54667f;
+      --line: #dce4f0;
+      --soft-line: #e6ebf3;
+      --blue: #2259d6;
+      --deep-blue: #1649bd;
+      --tint: #edf3ff;
+      --gutter: clamp(22px, 4vw, 48px);
+      --radius: 18px;
+      --brand: 84px;
+      --tabs: 51px;
+      --shadow: 0 3px 8px rgb(31 57 98 / 3%), 0 1px 2px rgb(31 57 98 / 3%);
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, figure, dl, dd { margin: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 15px/1.5 Figtree, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-rendering: geometricPrecision;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, select, input {
+      font: inherit;
+      text-rendering: inherit;
+      font-variant-numeric: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+    button, select { cursor: pointer; }
+    :is(a, button, select, input):focus-visible {
+      z-index: 5;
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+    svg {
+      display: block;
+      flex-shrink: 0;
+      width: 1em;
+      height: 1em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    strong { color: var(--ink); font-weight: 700; }
+    .wrap {
+      width: min(1280px, 100% - 2 * var(--gutter));
+      margin-inline: auto;
+    }
+    .masthead {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      z-index: 6;
+      top: calc(-1 * var(--brand));
+    }
+    .brand { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; height: var(--brand); gap: 10px; }
+    .brand h1 { font-weight: 800; font-size: 23px; line-height: 1.18; letter-spacing: -0.0158em; }
+    .brand p { font-size: 14.5px; line-height: 1.4; font-weight: 500; margin-top: 4px; color: var(--muted); }
+    .brand p span { white-space: nowrap; }
+    .brand img { display: block; border-radius: 9px; }
+    .logo { display: flex; align-items: center; gap: 20px; }
+    .logo::before { content: ""; height: 38px; border-left: 1px solid var(--line); }
+    nav {
+      display: flex;
+      gap: clamp(24px, 2.55vw, 38px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav > * {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 8px;
+      height: var(--tabs);
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 550;
+      color: var(--muted);
+      letter-spacing: -0.0056em;
+    }
+    nav svg { width: 18px; height: 18px; }
+    nav > :focus-visible { outline-offset: -3px; border-radius: 5px; }
+    nav > :hover, nav > [aria-current] { color: var(--blue); }
+    nav > [aria-current] { font-weight: 700; }
+    nav > *::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      border-radius: 4px 4px 0 0;
+    }
+    nav > :hover::after { background: #bdd0f6; }
+    nav > [aria-current]::after { background: var(--blue); }
+    main { padding-bottom: 36px; }
+    .context, .years, .switch, .switch button { display: flex; align-items: center; }
+    .context { justify-content: space-between; gap: 12px; padding-block: 22px; }
+    .years { color: var(--text); font-weight: 600; gap: 14px; flex-shrink: 0; }
+    .switch {
+      background: white;
+      padding: 4px;
+      gap: 3px;
+      border: 1px solid #d6e0ee;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .switch button {
+      width: 87px;
+      height: 34px;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+      border-radius: 8px;
+    }
+    .switch svg { width: 16px; height: 16px; stroke-width: 2.5; }
+    .switch button:hover { background: var(--tint); color: var(--deep-blue); }
+    .switch [aria-pressed="true"] { color: white; background: var(--blue); box-shadow: 0 1px 2px #154bba2b; }
+    .switch [aria-pressed="true"]:hover { background: var(--deep-blue); color: #fff; }
+    .panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .grade-d { --tone: #ad2839; --wash: #ffeaed; --cap: #d54855; --fill: #f58990; }
+    .grade-c { --tone: #8d5205; --wash: #fff1d2; --cap: #da8811; --fill: #f7c36b; }
+    .grade-b { --tone: #174ec4; --wash: #e4eeff; --cap: #2259d6; --fill: #618ff2; }
+    .grade-a { --tone: #006947; --wash: #d9f6ea; --cap: #0b9066; --fill: #52c69e; }
+    .grade-s { --tone: #6f33b8; --wash: #f1e8ff; --cap: #8052da; --fill: #ad8bec; }
+    .grade {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 26px;
+      line-height: 1;
+      background: var(--wash);
+      color: var(--tone);
+      font-size: 14px;
+      font-weight: 750;
+      border-radius: 7px;
+    }
+    @media (max-width: 1020px) {
+      nav { gap: clamp(20px, 2.6vw, 26px); }
+      nav > * { font-size: 14px; }
+      nav svg { display: none; }
+    }
+    @media (max-width: 760px) {
+      :root { --gutter: 16px; --radius: 15px; --brand: 72px; --tabs: 46px; }
+      .brand { padding-top: 4px; }
+      .brand h1 { font-size: 21px; }
+      .brand p { font-size: 13px; margin-top: 3px; letter-spacing: -0.007em; }
+      .brand img { width: 46px; height: 46px; border-radius: 8px; }
+      .logo { gap: 11px; }
+      .logo::before { height: 32px; }
+      nav { gap: 22px; mask-image: linear-gradient(to right, black calc(100% - 18px), transparent); }
+      nav > * { height: var(--tabs); }
+      .context { padding-block: 16px; }
+      .years { font-size: 14px; gap: 10px; }
+      .switch { padding: 3px; border-radius: 11px; }
+      .switch button { width: 73px; height: 34px; gap: 4px; }
+      main { padding-bottom: 20px; }
+    }
+    @media (max-width: 389px) {
+      :root { --gutter: 12px; }
+      nav { gap: 18px; }
+      nav > * { font-size: 13.5px; }
+      .logo::before { display: none; }
+      .brand img { width: 42px; height: 42px; }
+      .brand { gap: 6px; }
+      .brand p { letter-spacing: -0.0123em; }
+      .years { gap: 7px; font-size: 13px; }
+      .switch button { width: 66px; }
+    }
+
+    h2 { font-size: 21px; font-weight: 730; line-height: 1.3; letter-spacing: -0.0112em; }
+    .subtitle { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .report { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 1190px) {
+      .report { gap: 18px; }
+    }
+    @media (max-width: 760px) {
+      h2 { font-size: 19px; }
+      .report { gap: 15px; }
+      /* Start on the current link, then let the whole strip scroll freely. */
+      nav:has(a:nth-child(n+4)[aria-current]) {
+        scroll-snap-type: x mandatory;
+        animation: release 1ms 250ms forwards;
+        mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+      }
+      nav:has(a:last-child[aria-current]) { mask-image: linear-gradient(to right, transparent, black 18px); }
+      nav > [aria-current] { scroll-snap-align: center; }
+      @keyframes release { to { scroll-snap-type: none; } }
+    }
+    @media (max-width: 615px) {
+      .subtitle { font-size: 13.5px; }
+    }
+
+    .guide { padding: 20px 30px; }
+    .keys { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .keys > div { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; align-items: center; }
+    .keys .grade { grid-row: span 2; }
+    .label { color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.35; }
+    .bounds { font-size: 13px; color: var(--muted); line-height: 1.35; }
+    .guide p { margin-top: 15px; border-top: 1px solid var(--soft-line); padding-top: 12px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 1190px) {
+      .guide { padding-inline: 22px; }
+    }
+    @media (max-width: 1020px) {
+      .keys { gap: 10px; align-items: flex-start; }
+      .keys > div { flex: 1; display: flex; flex-direction: column; text-align: center; gap: 4px; }
+      .label { min-height: 36px; display: grid; align-content: center; font-size: 13.5px; text-wrap: balance; }
+    }
+    @media (max-width: 760px) {
+      .guide { padding: 17px 20px; }
+    }
+    @media (max-width: 660px) {
+      .guide { padding: 16px 17px; }
+      .keys { display: grid; gap: 8px; align-items: center; grid-template-columns: 1fr; }
+      .keys > div { flex-direction: row; gap: 9px; text-align: left; }
+      .keys .grade { width: 25px; height: 23px; font-size: 13px; }
+      .keys .label { display: inline; min-height: 0; }
+      .bounds { margin-left: auto; }
+      .guide p { font-size: 13.5px; }
+    }
+    @media (max-width: 389px) {
+      .guide { padding-inline: 14px; }
+      .keys > div { gap: 7px; }
+    }
+
+    /* One picture per division, with every number next to the thing it counts. Percentages show on hover or tap, as today. */
+    .guide { padding: 2px 0 0; }
+    .keys { justify-content: flex-start; gap: 14px 34px; }
+    .guide p { border: 0; padding: 0; margin-top: 12px; }
+    .group { margin-top: 12px; }
+    .group > header { margin-bottom: 14px; }
+    h3 { margin: 0; font-size: 17px; font-weight: 680; line-height: 1.3; text-wrap: balance; }
+    .who p, .card header p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .team { position: relative; flex: none; }
+    .team select { height: 34px; max-width: 176px; padding: 0 30px 0 12px; border: 1px solid #cbd6e6; border-radius: 10px; background: #fff; color: var(--text); font-size: 13.5px; font-weight: 550; appearance: none; text-overflow: ellipsis; }
+    .team select:hover { border-color: #8fa0bc; }
+    .team svg { position: absolute; right: 9px; top: 9px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+    .rate { display: flex; align-items: center; gap: 12px; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.35; }
+    .rate strong { font-size: 34px; line-height: 1; font-weight: 750; letter-spacing: -.02em; }
+    .rate small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+    .foot { color: var(--muted); font-size: 13.5px; }
+    .foot strong { font-weight: 650; color: var(--text); }
+    .tip { position: absolute; z-index: 3; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 5px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; font-style: normal; white-space: nowrap; display: none; pointer-events: none; }
+    :is(li, i):is(:hover, :focus) > .tip { display: block; }
+    @media (max-width: 1020px) { .keys { justify-content: space-between; gap: 10px; } }
+    @media (max-width: 660px) { .keys { justify-content: stretch; gap: 8px; } }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card { display: flex; flex-direction: column; padding: 22px 24px 18px; }
+    .card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-height: 48px; }
+    .card .rate { margin-top: 16px; }
+    .chart { list-style: none; margin: auto 0 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+    .chart::after { content: ""; position: absolute; inset: auto 0 34px; border-top: 1px solid #cbd6e6; }
+    .chart li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 154px; border-radius: 8px; outline-offset: 0; }
+    .chart b { font-size: 16px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; }
+    .chart .none b { color: #75859c; font-weight: 500; }
+    .chart i { width: 62%; height: calc(var(--v) * 1.18px); min-height: 0; border-radius: 6px 6px 0 0; background: var(--fill); box-shadow: inset 0 4px var(--cap); }
+    .chart .none i { box-shadow: none; }
+    .chart li:not(.none):hover i { filter: brightness(.95); }
+    .chart .grade { margin-top: 8px; }
+    .chart .tip { bottom: calc(100% - 24px); }
+    .card .foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--soft-line); min-height: 33px; }
+    .card .blank { border-color: transparent; }
+    .card .team select { width: 104px; }
+    @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+    @media (max-width: 700px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 14px; } .card { padding: 18px 17px 14px; } .card header { min-height: 0; } .card .blank { display: none; } .card .team select { width: 130px; } .chart li { height: 150px; } .chart i { height: calc(var(--v) * 1.1px); } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand">
+        <div>
+          <h1>DELAMIBRANDS</h1>
+          <p>Performance Appraisal 2026 · <span>Year End Recap</span></p>
+        </div>
+        <div class="logo"><img src="../../logo.jpeg" width="52" height="52" alt="DEUS Human Capital and Business Solutions"></div>
+      </div>
+      <nav>
+        <a href="summary.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Summary</a>
+        <a href="division-breakdown.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M2 21h20M7 7h.5M10.5 7H11m-4 4h.5m3 0h.5M8 21v-5h2v5"/></svg>Division Breakdown</a>
+        <a href="employee-list.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="10" r="2.1"/><path d="M5.5 16c.7-3 5.3-3 6 0M15 10h4m-4 4h3"/></svg>Employee List</a>
+        <a href="score-analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-6m7 6V9m7 11v-8M3 9l7-6 5 3 6-4"/></svg>Score Analysis</a>
+        <a href="performance-by-period.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13.5 4h1m3.5 0h4.5m-9 3.5h5"/></svg>Performance by Period</a>
+        <a href="talent-mapping.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M3 20v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2zm11 0v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2zM12 8v4M6.5 16v-4h11v4"/></svg>Talent Mapping</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="context">
+      <div class="years">
+        Results for
+        <div class="switch" role="group" aria-label="Year of the results">
+          <button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 6.5"/></svg>2026</button>
+          <button aria-pressed="false">2025</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="report">
+      <div class="guide">
+        <div class="keys">
+          <div><span class="grade grade-s">S</span> <span class="label">Outstanding</span> <span class="bounds">(5)</span></div>
+          <div><span class="grade grade-a">A</span> <span class="label">Above Expectation</span> <span class="bounds">(4 to below 5)</span></div>
+          <div><span class="grade grade-b">B</span> <span class="label">Meet Expectation</span> <span class="bounds">(3 to below 4)</span></div>
+          <div><span class="grade grade-c">C</span> <span class="label">Need Improvement</span> <span class="bounds">(2 to below 3)</span></div>
+          <div><span class="grade grade-d">D</span> <span class="label">Under Performance</span> <span class="bounds">(below 2)</span></div>
+        </div>
+        <p>Grades use the full-year 2026 score (average of the semesters a person was scored in).</p>
+      </div>
+      <section class="group">
+        <header><h2>Core Function</h2><p class="subtitle">KPI per quarter (Q1, Q2, Q3) plus competency</p></header>
+        <div class="cards">
+        <article class="panel card">
+          <header><div><h3>Commercial</h3><p>46 employees</p></div></header>
+          <p class="rate"><strong>50%</strong> <span>Passing rate <small>(B &amp; above, of 40 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:50.0" tabindex=0><span class="tip">Grade C: 20 (43%)</span><b>20</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:47.5" tabindex=0><span class="tip">Grade B: 19 (41%)</span><b>19</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a" style="--v:2.5" tabindex=0><span class="tip">Grade A: 1 (2%)</span><b>1</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>2</strong> · Resigned: <strong>4</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Supply Chain Management</h3><p>41 employees</p></div></header>
+          <p class="rate"><strong>30%</strong> <span>Passing rate <small>(B &amp; above, of 37 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d" style="--v:8.1" tabindex=0><span class="tip">Grade D: 3 (7%)</span><b>3</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:62.2" tabindex=0><span class="tip">Grade C: 23 (56%)</span><b>23</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:29.7" tabindex=0><span class="tip">Grade B: 11 (27%)</span><b>11</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>2</strong> · Resigned: <strong>2</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Brand Management</h3><p>36 employees</p></div></header>
+          <p class="rate"><strong>59%</strong> <span>Passing rate <small>(B &amp; above, of 29 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:41.4" tabindex=0><span class="tip">Grade C: 12 (33%)</span><b>12</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:55.2" tabindex=0><span class="tip">Grade B: 16 (44%)</span><b>16</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a" style="--v:3.4" tabindex=0><span class="tip">Grade A: 1 (3%)</span><b>1</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>2</strong> · Resigned: <strong>5</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Product Development</h3><p>18 employees</p></div></header>
+          <p class="rate"><strong>89%</strong> <span>Passing rate <small>(B &amp; above, of 18 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d" style="--v:5.6" tabindex=0><span class="tip">Grade D: 1 (6%)</span><b>1</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:5.6" tabindex=0><span class="tip">Grade C: 1 (6%)</span><b>1</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:77.8" tabindex=0><span class="tip">Grade B: 14 (78%)</span><b>14</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a" style="--v:11.1" tabindex=0><span class="tip">Grade A: 2 (11%)</span><b>2</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot blank"></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>E-Commerce</h3><p>15 employees</p></div></header>
+          <p class="rate"><strong>46%</strong> <span>Passing rate <small>(B &amp; above, of 13 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:53.8" tabindex=0><span class="tip">Grade C: 7 (47%)</span><b>7</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:46.2" tabindex=0><span class="tip">Grade B: 6 (40%)</span><b>6</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>1</strong> · Resigned: <strong>1</strong></p>
+        </article>
+        </div>
+      </section>
+      <section class="group">
+        <header><h2>Supporting Function</h2><p class="subtitle">KPI and competency per semester (S1, S2)</p></header>
+        <div class="cards">
+        <article class="panel card">
+          <header><div><h3>Finance, Accounting &amp; Tax</h3><p>54 employees</p></div><label class="team"><select aria-label="Finance, Accounting &amp; Tax team filter"><option>All (54)</option><option>Finance staff (40)</option><option>Inventory Control (14)</option></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label></header>
+          <p class="rate"><strong>49%</strong> <span>Passing rate <small>(B &amp; above, of 47 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:51.1" tabindex=0><span class="tip">Grade C: 24 (44%)</span><b>24</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:44.7" tabindex=0><span class="tip">Grade B: 21 (39%)</span><b>21</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a" style="--v:4.3" tabindex=0><span class="tip">Grade A: 2 (4%)</span><b>2</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>1</strong> · Resigned: <strong>6</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Creative &amp; Marketing</h3><p>33 employees</p></div></header>
+          <p class="rate"><strong>70%</strong> <span>Passing rate <small>(B &amp; above, of 30 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d" style="--v:3.3" tabindex=0><span class="tip">Grade D: 1 (3%)</span><b>1</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:26.7" tabindex=0><span class="tip">Grade C: 8 (24%)</span><b>8</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:63.3" tabindex=0><span class="tip">Grade B: 19 (58%)</span><b>19</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a" style="--v:6.7" tabindex=0><span class="tip">Grade A: 2 (6%)</span><b>2</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>1</strong> · Resigned: <strong>2</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Supply Chain Management</h3><p>30 employees</p></div><label class="team"><select aria-label="Supply Chain Management team filter"><option>All (30)</option><option>Quality Management (9)</option><option>Material Management (9)</option><option>Sample Room (5)</option><option>SCM staff (7)</option></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label></header>
+          <p class="rate"><strong>73%</strong> <span>Passing rate <small>(B &amp; above, of 26 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d" style="--v:7.7" tabindex=0><span class="tip">Grade D: 2 (7%)</span><b>2</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:19.2" tabindex=0><span class="tip">Grade C: 5 (17%)</span><b>5</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:69.2" tabindex=0><span class="tip">Grade B: 18 (60%)</span><b>18</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a" style="--v:3.8" tabindex=0><span class="tip">Grade A: 1 (3%)</span><b>1</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>1</strong> · Resigned: <strong>3</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Information Technology</h3><p>29 employees</p></div></header>
+          <p class="rate"><strong>57%</strong> <span>Passing rate <small>(B &amp; above, of 28 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d" style="--v:3.6" tabindex=0><span class="tip">Grade D: 1 (3%)</span><b>1</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:39.3" tabindex=0><span class="tip">Grade C: 11 (38%)</span><b>11</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:57.1" tabindex=0><span class="tip">Grade B: 16 (55%)</span><b>16</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Partial Data: <strong>1</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Commercial</h3><p>26 employees</p></div><label class="team"><select aria-label="Commercial team filter"><option>All (26)</option><option>Support staff (12)</option><option>Distribution Centre (14)</option></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label></header>
+          <p class="rate"><strong>58%</strong> <span>Passing rate <small>(B &amp; above, of 24 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d" style="--v:4.2" tabindex=0><span class="tip">Grade D: 1 (4%)</span><b>1</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:37.5" tabindex=0><span class="tip">Grade C: 9 (35%)</span><b>9</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:58.3" tabindex=0><span class="tip">Grade B: 14 (54%)</span><b>14</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Resigned: <strong>2</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>People &amp; Organization Division</h3><p>19 employees</p></div></header>
+          <p class="rate"><strong>53%</strong> <span>Passing rate <small>(B &amp; above, of 17 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:47.1" tabindex=0><span class="tip">Grade C: 8 (42%)</span><b>8</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:29.4" tabindex=0><span class="tip">Grade B: 5 (26%)</span><b>5</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a" style="--v:23.5" tabindex=0><span class="tip">Grade A: 4 (21%)</span><b>4</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot">Resigned: <strong>2</strong></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>Business Development &amp; Project Management</h3><p>9 employees</p></div></header>
+          <p class="rate"><strong>22%</strong> <span>Passing rate <small>(B &amp; above, of 9 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d" style="--v:11.1" tabindex=0><span class="tip">Grade D: 1 (11%)</span><b>1</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:66.7" tabindex=0><span class="tip">Grade C: 6 (67%)</span><b>6</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:22.2" tabindex=0><span class="tip">Grade B: 2 (22%)</span><b>2</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot blank"></p>
+        </article>
+        <article class="panel card">
+          <header><div><h3>E-Commerce</h3><p>4 employees</p></div></header>
+          <p class="rate"><strong>50%</strong> <span>Passing rate <small>(B &amp; above, of 4 graded)</small></span></p>
+          <ol class="chart"><li class="grade-d none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-d">D</span></li><li class="grade-c" style="--v:50.0" tabindex=0><span class="tip">Grade C: 2 (50%)</span><b>2</b><i></i><span class="grade grade-c">C</span></li><li class="grade-b" style="--v:50.0" tabindex=0><span class="tip">Grade B: 2 (50%)</span><b>2</b><i></i><span class="grade grade-b">B</span></li><li class="grade-a none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-a">A</span></li><li class="grade-s none" style="--v:0.0"><b>0</b><i></i><span class="grade grade-s">S</span></li></ol>
+          <p class="foot blank"></p>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+<script>/* preview only: tells the comparison page which tab is open */if(parent!==self)parent.postMessage({tab:"division-breakdown-cards"},"*")</script>
+</body>
+</html>
