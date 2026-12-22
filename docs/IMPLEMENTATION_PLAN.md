@@ -109,7 +109,7 @@ Nobody has an S in either year. Headcount: 352 in 2025 (157 Core, 195 Support), 
 | 1.5 | 2025 on Employee List and Score Analysis [look] | GPT-6.3 Astra High | Ordinary screens, alternation | 22 Dec 2026 |
 | 1.6 | Growth per grade in Score Analysis [look] | Opus 5.6 High | Ordinary screens, alternation | 22 Dec 2026 |
 | R1 | Phase 1 review [look] | GPT-6.3 Astra High | Mostly Claude-built, so reviewed across families | 22 Dec 2026 |
-| 1.F1 | Reject broken or duplicate year rows before rendering [no look] | Opus 5.6 High | Year loading and counts | |
+| 1.F1 | Reject broken or duplicate year rows before rendering [no look] | Opus 5.6 High | Year loading and counts | 22 Dec 2026 |
 | 1.F2 | Recover from failed Talent Mapping requests [look] | GPT-6.3 Astra High | Ordinary screen, alternation | |
 | 1.F3 | Make Employee List sorting keyboard accessible [look] | Opus 5.6 High | Ordinary screen, alternation | |
 | 1.F4 | Keep score figures visible while explaining standard deviation [look] | GPT-6.3 Astra High | Ordinary screen, alternation | |
