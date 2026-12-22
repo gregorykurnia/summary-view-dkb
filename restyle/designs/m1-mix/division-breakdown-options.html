@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Division Breakdown · Grade counts and percentages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f6fb;
+      --ink: #13243e;
+      --text: #30435d;
+      --muted: #54667f;
+      --line: #dce4f0;
+      --soft-line: #e6ebf3;
+      --blue: #2259d6;
+      --gutter: clamp(22px, 4vw, 48px);
+      --radius: 18px;
+      --shadow: 0 3px 8px rgb(31 57 98 / 3%), 0 1px 2px rgb(31 57 98 / 3%);
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, ul { margin: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 15px/1.5 Figtree, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-rendering: geometricPrecision;
+    }
+    main { width: min(1280px, 100% - 2 * var(--gutter)); margin: auto; padding-block: 32px 44px; }
+    h1 { font-size: 23px; line-height: 1.2; font-weight: 800; letter-spacing: -.016em; }
+    h2 { font-size: 21px; font-weight: 730; line-height: 1.3; letter-spacing: -.0112em; }
+    h2 span { color: var(--blue); }
+    header p { margin-top: 4px; color: var(--muted); font-size: 14px; text-wrap: pretty; }
+    main > header p { color: var(--text); font-size: 15px; margin-top: 7px; }
+    section { margin-top: 34px; }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 236px;
+      grid-template-areas: "who figures graded";
+      gap: 40px;
+      align-items: center;
+      padding: 20px 30px;
+    }
+    .row + .row { border-top: 1px solid var(--line); }
+    .who { grid-area: who; }
+    h3 { font-size: 17px; font-weight: 680; line-height: 1.3; text-wrap: balance; }
+    .who p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .team { display: inline-block; position: relative; margin-top: 9px; }
+    .team select {
+      appearance: none;
+      cursor: pointer;
+      height: 34px;
+      max-width: 176px;
+      padding: 0 30px 0 12px;
+      border: 1px solid #cbd6e6;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font: 550 13.5px Figtree, system-ui, sans-serif;
+      text-overflow: ellipsis;
+    }
+    .team select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .team select:hover { border-color: #8fa0bc; }
+    .team svg {
+      position: absolute; right: 9px; top: 9px; width: 16px; height: 16px;
+      stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      fill: none; pointer-events: none;
+    }
+    .grade-d { --tone: #ad2839; --wash: #ffeaed; --fill: #f58990; }
+    .grade-c { --tone: #8d5205; --wash: #fff1d2; --fill: #f7c36b; }
+    .grade-b { --tone: #174ec4; --wash: #e4eeff; --fill: #618ff2; }
+    .grade-a { --tone: #006947; --wash: #d9f6ea; --fill: #52c69e; }
+    .grade-s { --tone: #6f33b8; --wash: #f1e8ff; --fill: #ad8bec; }
+    .grade {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 26px;
+      background: var(--wash);
+      color: var(--tone);
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1;
+    }
+    .none { color: var(--muted); font-weight: 500; }
+    .none .grade { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+    .figures { grid-area: figures; }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px 22px;
+      border-top: 1px solid var(--soft-line);
+      padding-top: 9px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+    .foot strong { font-weight: 650; color: var(--text); }
+    /* The bar and the rate share the same graded population. */
+    .graded { grid-area: graded; }
+    .rate { display: flex; align-items: center; gap: 12px; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.35; }
+    .rate strong { font-size: 34px; color: var(--ink); line-height: 1; font-weight: 750; letter-spacing: -.02em; min-width: 74px; }
+    .rate small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+    .strip { display: flex; gap: 2px; height: 16px; border-radius: 5px; overflow: hidden; margin-top: 11px; }
+    .strip i { flex: var(--v); background: var(--fill); }
+
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; line-height: 1.35; }
+    th, td { padding: 0; }
+    th { font-size: 14px; color: var(--text); font-weight: 550; text-align: left; }
+
+    /* A. One row label serves all five grades. */
+    .matrix th:first-child { width: 105px; }
+    .matrix th[scope="col"], .matrix td { text-align: center; }
+    .matrix tbody tr:first-child td { padding-block: 5px 1px; font-size: 17px; }
+    .matrix tbody tr:first-child th { padding-top: 4px; }
+    .matrix tbody tr:last-child td { font-weight: 550; color: var(--text); }
+    .matrix .blank, .named .blank { color: var(--muted); }
+
+    /* B. The grade and its share form a single label. */
+    .shares ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .shares li { display: grid; justify-items: center; gap: 5px; color: var(--text); font-size: 14px; }
+    .shares .grade { width: min(80px, 94%); height: 34px; gap: 9px; font-size: 15px; }
+    .shares .grade b { font-size: 17px; font-weight: 750; }
+    .fraction { white-space: nowrap; color: var(--muted); }
+    .fraction b { font-weight: 700; color: var(--ink); }
+    .none .fraction b { font-weight: 500; color: inherit; }
+    .shares .foot { margin-top: 12px; }
+
+    /* C. Name each grade and put the two ungraded groups on the same scale. */
+    .named th:not(:first-child), .named td { width: 23%; text-align: right; }
+    .named thead th { color: var(--muted); font-size: 13.5px; padding-bottom: 6px; }
+    .named tbody th, .named tbody td { padding-block: 3px; }
+    .named tbody th { font-weight: 500; }
+    .named .grade { width: 28px; height: 23px; margin-right: 10px; vertical-align: middle; }
+    .named td:last-child { font-weight: 550; color: var(--text); }
+    .named tfoot { color: var(--text); font-size: 14px; }
+    .named tfoot tr:first-child > * { border-top: 1px solid var(--soft-line); padding-top: 7px; }
+    .named tfoot tr + tr > * { padding-top: 3px; }
+    .named tbody:has(+ tfoot) tr:last-child > * { padding-bottom: 9px; }
+    @media (min-width: 691px) {
+      .named th:not(:first-child), .named td { width: 25%; text-align: center; }
+      .named tbody tr + tr { border-top: 1px solid var(--soft-line); }
+      .named thead th { padding-block: 6px; background: var(--paper); color: var(--text); font-weight: 600; }
+      .named thead th:first-child { border-radius: 7px 0 0 7px; }
+      .named thead th:last-child { border-radius: 0 7px 7px 0; }
+      .named th:first-child { padding-left: 10px; }
+      .named tbody tr:first-child > * { padding-top: 7px; }
+    }
+    @media (max-width: 1240px) {
+      .row { grid-template-columns: 220px minmax(0, 1fr) 216px; gap: 26px; padding-inline: 22px; }
+      .rate { gap: 9px; }
+      .rate strong { min-width: 64px; font-size: 30px; }
+    }
+    @media (max-width: 1010px) {
+      .row {
+        grid-template-columns: 216px minmax(0, 1fr);
+        grid-template-areas: "who figures" "graded figures";
+        column-gap: 32px; row-gap: 15px;
+        grid-template-rows: auto auto;
+      }
+      .who { align-self: end; }
+      .graded { align-self: start; }
+      .matrix th:first-child { width: 88px; }
+      .shares .grade { gap: 5px; }
+    }
+    @media (max-width: 760px) {
+      :root { --gutter: 16px; --radius: 15px; }
+      main { padding-block: 22px 30px; }
+      h1 { font-size: 21px; }
+      h2 { font-size: 19px; }
+      header p { font-size: 13.5px; }
+      main > header p { font-size: 14px; }
+      section { margin-top: 27px; }
+      .row { padding: 20px 17px; column-gap: 22px; }
+    }
+    @media (max-width: 690px) {
+      .row {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "who" "figures" "graded";
+        grid-template-rows: auto;
+        gap: 16px;
+      }
+      .who { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; }
+      .who h3, .who p { grid-column: 1; }
+      .who .team { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+      .who .team select { width: 96px; }
+      .graded { padding-top: 14px; border-top: 1px solid var(--soft-line); }
+      .rate { gap: 12px; }
+      .rate strong { min-width: 0; font-size: 32px; }
+      .strip { margin-top: 9px; }
+      .foot { justify-content: flex-start; gap: 4px 16px; border: 0; padding: 0; margin-top: 11px; }
+      .matrix th:first-child { width: 82px; }
+      .matrix th { font-size: 13.5px; }
+      .shares ul { margin-inline: -3px; }
+      .shares .grade { font-size: 14px; gap: 5px; height: 31px; }
+      .shares .grade b { font-size: 15px; }
+      .shares li { font-size: 13px; }
+      .named th:not(:first-child), .named td { width: 20%; }
+      .named .grade { width: 26px; margin-right: 7px; }
+      .named tbody th { font-size: 13.5px; }
+    }
+    @media (max-width: 389px) {
+      :root { --gutter: 12px; }
+      .row { padding-inline: 15px; }
+      .shares .grade { gap: 4px; }
+      .foot { column-gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Division Breakdown</h1>
+      <p>Grade percentages use each division’s full headcount. The bar and passing rate include only graded employees.</p>
+    </header>
+
+    <section class="matrix" aria-labelledby="option-A">
+      <header>
+        <h2 id="option-A"><span>A ·</span> Two labelled rows</h2>
+        <p>Read down each column for the count and share of all employees.</p>
+      </header>
+      <div class="panel">
+        <article class="row">
+          <div class="who"><h3>Commercial</h3><p>46 employees</p></div>
+          <div class="figures">
+            <table aria-label="Commercial grades">
+              <thead>
+                <tr><th>Grade</th><th scope="col" class="none"><span class="grade grade-s">S</span></th><th scope="col"><span class="grade grade-a">A</span></th><th scope="col"><span class="grade grade-b">B</span></th><th scope="col"><span class="grade grade-c">C</span></th><th scope="col" class="none"><span class="grade grade-d">D</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Employees</th><td class="none">0</td><td><b>1</b></td><td><b>19</b></td><td><b>20</b></td><td class="none">0</td></tr>
+                <tr><th scope="row">% of all 46</th><td class="blank">–</td><td>2%</td><td>41%</td><td>43%</td><td class="blank">–</td></tr>
+              </tbody>
+            </table>
+            <p class="foot"><span>Partial Data: <strong>2</strong> (4%)</span><span>Resigned: <strong>4</strong> (9%)</span></p>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>50%</strong> <span>Passing rate <small>(B &amp; above, of 40 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:1"></i><i class="grade-b" style="--v:19"></i><i class="grade-c" style="--v:20"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Product Development</h3><p>18 employees</p></div>
+          <div class="figures">
+            <table aria-label="Product Development grades">
+              <thead>
+                <tr><th>Grade</th><th scope="col" class="none"><span class="grade grade-s">S</span></th><th scope="col"><span class="grade grade-a">A</span></th><th scope="col"><span class="grade grade-b">B</span></th><th scope="col"><span class="grade grade-c">C</span></th><th scope="col"><span class="grade grade-d">D</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Employees</th><td class="none">0</td><td><b>2</b></td><td><b>14</b></td><td><b>1</b></td><td><b>1</b></td></tr>
+                <tr><th scope="row">% of all 18</th><td class="blank">–</td><td>11%</td><td>78%</td><td>6%</td><td>6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>89%</strong> <span>Passing rate <small>(B &amp; above, of 18 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:2"></i><i class="grade-b" style="--v:14"></i><i class="grade-c" style="--v:1"></i><i class="grade-d" style="--v:1"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Supply Chain Management</h3><p>30 employees</p><label class="team"><select aria-label="Supply Chain Management team filter"><option>All (30)</option><option>Quality Management (9)</option><option>Material Management (9)</option><option>Sample Room (5)</option><option>SCM staff (7)</option></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label></div>
+          <div class="figures">
+            <table aria-label="Supply Chain Management grades">
+              <thead>
+                <tr><th>Grade</th><th scope="col" class="none"><span class="grade grade-s">S</span></th><th scope="col"><span class="grade grade-a">A</span></th><th scope="col"><span class="grade grade-b">B</span></th><th scope="col"><span class="grade grade-c">C</span></th><th scope="col"><span class="grade grade-d">D</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Employees</th><td class="none">0</td><td><b>1</b></td><td><b>18</b></td><td><b>5</b></td><td><b>2</b></td></tr>
+                <tr><th scope="row">% of all 30</th><td class="blank">–</td><td>3%</td><td>60%</td><td>17%</td><td>7%</td></tr>
+              </tbody>
+            </table>
+            <p class="foot"><span>Partial Data: <strong>1</strong> (3%)</span><span>Resigned: <strong>3</strong> (10%)</span></p>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>73%</strong> <span>Passing rate <small>(B &amp; above, of 26 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:1"></i><i class="grade-b" style="--v:18"></i><i class="grade-c" style="--v:5"></i><i class="grade-d" style="--v:2"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Business Development &amp; Project Management</h3><p>9 employees</p></div>
+          <div class="figures">
+            <table aria-label="Business Development &amp; Project Management grades">
+              <thead>
+                <tr><th>Grade</th><th scope="col" class="none"><span class="grade grade-s">S</span></th><th scope="col" class="none"><span class="grade grade-a">A</span></th><th scope="col"><span class="grade grade-b">B</span></th><th scope="col"><span class="grade grade-c">C</span></th><th scope="col"><span class="grade grade-d">D</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Employees</th><td class="none">0</td><td class="none">0</td><td><b>2</b></td><td><b>6</b></td><td><b>1</b></td></tr>
+                <tr><th scope="row">% of all 9</th><td class="blank">–</td><td class="blank">–</td><td>22%</td><td>67%</td><td>11%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>22%</strong> <span>Passing rate <small>(B &amp; above, of 9 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-b" style="--v:2"></i><i class="grade-c" style="--v:6"></i><i class="grade-d" style="--v:1"></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shares" aria-labelledby="option-B">
+      <header>
+        <h2 id="option-B"><span>B ·</span> Share first</h2>
+        <p>Each grade shows a percentage above the count out of all employees.</p>
+      </header>
+      <div class="panel">
+        <article class="row">
+          <div class="who"><h3>Commercial</h3><p>46 employees</p></div>
+          <div class="figures">
+            <ul aria-label="Grade shares of all 46 employees">
+              <li class="none"><span class="grade grade-s">S</span><span class="fraction"><b>0</b> of 46</span></li>
+              <li><span class="grade grade-a">A <b>2%</b></span><span class="fraction"><b>1</b> of 46</span></li>
+              <li><span class="grade grade-b">B <b>41%</b></span><span class="fraction"><b>19</b> of 46</span></li>
+              <li><span class="grade grade-c">C <b>43%</b></span><span class="fraction"><b>20</b> of 46</span></li>
+              <li class="none"><span class="grade grade-d">D</span><span class="fraction"><b>0</b> of 46</span></li>
+            </ul>
+            <p class="foot"><span>Partial Data: <strong>2</strong> (4%)</span><span>Resigned: <strong>4</strong> (9%)</span></p>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>50%</strong> <span>Passing rate <small>(B &amp; above, of 40 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:1"></i><i class="grade-b" style="--v:19"></i><i class="grade-c" style="--v:20"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Product Development</h3><p>18 employees</p></div>
+          <div class="figures">
+            <ul aria-label="Grade shares of all 18 employees">
+              <li class="none"><span class="grade grade-s">S</span><span class="fraction"><b>0</b> of 18</span></li>
+              <li><span class="grade grade-a">A <b>11%</b></span><span class="fraction"><b>2</b> of 18</span></li>
+              <li><span class="grade grade-b">B <b>78%</b></span><span class="fraction"><b>14</b> of 18</span></li>
+              <li><span class="grade grade-c">C <b>6%</b></span><span class="fraction"><b>1</b> of 18</span></li>
+              <li><span class="grade grade-d">D <b>6%</b></span><span class="fraction"><b>1</b> of 18</span></li>
+            </ul>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>89%</strong> <span>Passing rate <small>(B &amp; above, of 18 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:2"></i><i class="grade-b" style="--v:14"></i><i class="grade-c" style="--v:1"></i><i class="grade-d" style="--v:1"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Supply Chain Management</h3><p>30 employees</p><label class="team"><select aria-label="Supply Chain Management team filter"><option>All (30)</option><option>Quality Management (9)</option><option>Material Management (9)</option><option>Sample Room (5)</option><option>SCM staff (7)</option></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label></div>
+          <div class="figures">
+            <ul aria-label="Grade shares of all 30 employees">
+              <li class="none"><span class="grade grade-s">S</span><span class="fraction"><b>0</b> of 30</span></li>
+              <li><span class="grade grade-a">A <b>3%</b></span><span class="fraction"><b>1</b> of 30</span></li>
+              <li><span class="grade grade-b">B <b>60%</b></span><span class="fraction"><b>18</b> of 30</span></li>
+              <li><span class="grade grade-c">C <b>17%</b></span><span class="fraction"><b>5</b> of 30</span></li>
+              <li><span class="grade grade-d">D <b>7%</b></span><span class="fraction"><b>2</b> of 30</span></li>
+            </ul>
+            <p class="foot"><span>Partial Data: <strong>1</strong> (3%)</span><span>Resigned: <strong>3</strong> (10%)</span></p>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>73%</strong> <span>Passing rate <small>(B &amp; above, of 26 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:1"></i><i class="grade-b" style="--v:18"></i><i class="grade-c" style="--v:5"></i><i class="grade-d" style="--v:2"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Business Development &amp; Project Management</h3><p>9 employees</p></div>
+          <div class="figures">
+            <ul aria-label="Grade shares of all 9 employees">
+              <li class="none"><span class="grade grade-s">S</span><span class="fraction"><b>0</b> of 9</span></li>
+              <li class="none"><span class="grade grade-a">A</span><span class="fraction"><b>0</b> of 9</span></li>
+              <li><span class="grade grade-b">B <b>22%</b></span><span class="fraction"><b>2</b> of 9</span></li>
+              <li><span class="grade grade-c">C <b>67%</b></span><span class="fraction"><b>6</b> of 9</span></li>
+              <li><span class="grade grade-d">D <b>11%</b></span><span class="fraction"><b>1</b> of 9</span></li>
+            </ul>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>22%</strong> <span>Passing rate <small>(B &amp; above, of 9 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-b" style="--v:2"></i><i class="grade-c" style="--v:6"></i><i class="grade-d" style="--v:1"></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="named" aria-labelledby="option-C">
+      <header>
+        <h2 id="option-C"><span>C ·</span> One line per grade</h2>
+        <p>Each grade’s full name sits beside its count and share.</p>
+      </header>
+      <div class="panel">
+        <article class="row">
+          <div class="who"><h3>Commercial</h3><p>46 employees</p></div>
+          <div class="figures">
+            <table aria-label="Commercial employees">
+              <thead>
+                <tr><th scope="col">Grade</th><th scope="col">Count</th><th scope="col">% of 46</th></tr>
+              </thead>
+              <tbody>
+                <tr class="none"><th scope="row"><span class="grade grade-s">S</span>Outstanding</th><td>0</td><td class="blank">–</td></tr>
+                <tr><th scope="row"><span class="grade grade-a">A</span>Above Expectation</th><td><b>1</b></td><td>2%</td></tr>
+                <tr><th scope="row"><span class="grade grade-b">B</span>Meet Expectation</th><td><b>19</b></td><td>41%</td></tr>
+                <tr><th scope="row"><span class="grade grade-c">C</span>Need Improvement</th><td><b>20</b></td><td>43%</td></tr>
+                <tr class="none"><th scope="row"><span class="grade grade-d">D</span>Under Performance</th><td>0</td><td class="blank">–</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Partial Data</th><td><b>2</b></td><td>4%</td></tr>
+                <tr><th scope="row">Resigned</th><td><b>4</b></td><td>9%</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>50%</strong> <span>Passing rate <small>(B &amp; above, of 40 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:1"></i><i class="grade-b" style="--v:19"></i><i class="grade-c" style="--v:20"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Product Development</h3><p>18 employees</p></div>
+          <div class="figures">
+            <table aria-label="Product Development employees">
+              <thead>
+                <tr><th scope="col">Grade</th><th scope="col">Count</th><th scope="col">% of 18</th></tr>
+              </thead>
+              <tbody>
+                <tr class="none"><th scope="row"><span class="grade grade-s">S</span>Outstanding</th><td>0</td><td class="blank">–</td></tr>
+                <tr><th scope="row"><span class="grade grade-a">A</span>Above Expectation</th><td><b>2</b></td><td>11%</td></tr>
+                <tr><th scope="row"><span class="grade grade-b">B</span>Meet Expectation</th><td><b>14</b></td><td>78%</td></tr>
+                <tr><th scope="row"><span class="grade grade-c">C</span>Need Improvement</th><td><b>1</b></td><td>6%</td></tr>
+                <tr><th scope="row"><span class="grade grade-d">D</span>Under Performance</th><td><b>1</b></td><td>6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>89%</strong> <span>Passing rate <small>(B &amp; above, of 18 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:2"></i><i class="grade-b" style="--v:14"></i><i class="grade-c" style="--v:1"></i><i class="grade-d" style="--v:1"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Supply Chain Management</h3><p>30 employees</p><label class="team"><select aria-label="Supply Chain Management team filter"><option>All (30)</option><option>Quality Management (9)</option><option>Material Management (9)</option><option>Sample Room (5)</option><option>SCM staff (7)</option></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label></div>
+          <div class="figures">
+            <table aria-label="Supply Chain Management employees">
+              <thead>
+                <tr><th scope="col">Grade</th><th scope="col">Count</th><th scope="col">% of 30</th></tr>
+              </thead>
+              <tbody>
+                <tr class="none"><th scope="row"><span class="grade grade-s">S</span>Outstanding</th><td>0</td><td class="blank">–</td></tr>
+                <tr><th scope="row"><span class="grade grade-a">A</span>Above Expectation</th><td><b>1</b></td><td>3%</td></tr>
+                <tr><th scope="row"><span class="grade grade-b">B</span>Meet Expectation</th><td><b>18</b></td><td>60%</td></tr>
+                <tr><th scope="row"><span class="grade grade-c">C</span>Need Improvement</th><td><b>5</b></td><td>17%</td></tr>
+                <tr><th scope="row"><span class="grade grade-d">D</span>Under Performance</th><td><b>2</b></td><td>7%</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Partial Data</th><td><b>1</b></td><td>3%</td></tr>
+                <tr><th scope="row">Resigned</th><td><b>3</b></td><td>10%</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>73%</strong> <span>Passing rate <small>(B &amp; above, of 26 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-a" style="--v:1"></i><i class="grade-b" style="--v:18"></i><i class="grade-c" style="--v:5"></i><i class="grade-d" style="--v:2"></i></div>
+          </div>
+        </article>
+        <article class="row">
+          <div class="who"><h3>Business Development &amp; Project Management</h3><p>9 employees</p></div>
+          <div class="figures">
+            <table aria-label="Business Development &amp; Project Management employees">
+              <thead>
+                <tr><th scope="col">Grade</th><th scope="col">Count</th><th scope="col">% of 9</th></tr>
+              </thead>
+              <tbody>
+                <tr class="none"><th scope="row"><span class="grade grade-s">S</span>Outstanding</th><td>0</td><td class="blank">–</td></tr>
+                <tr class="none"><th scope="row"><span class="grade grade-a">A</span>Above Expectation</th><td>0</td><td class="blank">–</td></tr>
+                <tr><th scope="row"><span class="grade grade-b">B</span>Meet Expectation</th><td><b>2</b></td><td>22%</td></tr>
+                <tr><th scope="row"><span class="grade grade-c">C</span>Need Improvement</th><td><b>6</b></td><td>67%</td></tr>
+                <tr><th scope="row"><span class="grade grade-d">D</span>Under Performance</th><td><b>1</b></td><td>11%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="graded">
+            <p class="rate"><strong>22%</strong> <span>Passing rate <small>(B &amp; above, of 9 graded)</small></span></p>
+            <div class="strip" aria-hidden="true"><i class="grade-b" style="--v:2"></i><i class="grade-c" style="--v:6"></i><i class="grade-d" style="--v:1"></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+<script>/* preview only: tells the comparison page which tab is open */if(parent!==self)parent.postMessage({tab:"division-breakdown-options"},"*")</script>
+</body>
+</html>

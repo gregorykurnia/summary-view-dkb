@@ -82,11 +82,11 @@ tbody th{width:150px;font-weight:600}
     <div class="set" role="group" aria-label="View"><button type="button" data-v="pair" aria-pressed="true">Beside today’s</button><button type="button" data-v="solo" aria-pressed="false">Larger, on its own</button></div>
   </div>
   <div class="set tabs" role="group" aria-label="Tab">
-    <button type="button" data-s="summary" aria-pressed="true">Summary</button><button type="button" data-s="division-breakdown" aria-pressed="false">Division Breakdown</button><button type="button" data-s="division-breakdown-cards" aria-pressed="false">Division Breakdown, cards</button><button type="button" data-s="employee-list" aria-pressed="false">Employee List</button><button type="button" data-s="score-analysis" aria-pressed="false">Score Analysis</button><button type="button" data-s="performance-by-period" aria-pressed="false">Performance by Period</button><button type="button" data-s="talent-mapping" aria-pressed="false">Talent Mapping</button><button type="button" data-s="talent-mapping-open" aria-pressed="false">Talent Mapping, box open</button>
+    <button type="button" data-s="summary" aria-pressed="true">Summary</button><button type="button" data-s="division-breakdown" aria-pressed="false">Division Breakdown</button><button type="button" data-s="division-breakdown-cards" aria-pressed="false">Division Breakdown, cards</button><button type="button" data-s="division-breakdown-options" aria-pressed="false">Percentages: 3 options</button><button type="button" data-s="employee-list" aria-pressed="false">Employee List</button><button type="button" data-s="score-analysis" aria-pressed="false">Score Analysis</button><button type="button" data-s="performance-by-period" aria-pressed="false">Performance by Period</button><button type="button" data-s="talent-mapping" aria-pressed="false">Talent Mapping</button><button type="button" data-s="talent-mapping-open" aria-pressed="false">Talent Mapping, box open</button>
   </div>
   <p class="about" id="about"></p>
   <div class="pair" id="pair">
-    <figure class="now"><figcaption>Today</figcaption><div class="shot"><img id="now" src="current/summary-laptop.png" alt="Today’s Summary on a laptop"></div></figure>
+    <figure class="now"><figcaption id="nowcap">Today</figcaption><div class="shot"><img id="now" src="current/summary-laptop.png" alt="Today’s Summary on a laptop"></div></figure>
     <figure><figcaption id="cap">Mix</figcaption><div class="shot" id="live"><iframe id="frame" title="The chosen design" src="designs/m1-mix/summary.html"></iframe></div></figure>
   </div>
 
@@ -111,12 +111,13 @@ const D={
   summary:"The Ringkasan sits beside the grade chart. Period and Review Status become a small line next to the year switch.",
   "division-breakdown":"One row per division: its name, one bar, the number of people beside each grade letter, and the passing rate. Green and blue together are the people who passed. The small grey percentages are shares of all employees in the division, as today.",
   "division-breakdown-cards":"The other option, closer to today’s cards. Each card has the passing rate and a small chart like the one on Summary. Bar heights show each division’s own split, so don’t compare them from card to card.",
+  "division-breakdown-options":"Three ways to show each grade’s percentage, by Astra 6.3 xHigh, on four sample divisions. In all three, the bar moves beside the passing rate, because both count graded people only.",
   "employee-list":"Filters, table and pages share one panel. On a phone, each person becomes a compact card with sort buttons above.",
   "score-analysis":"The growth chart and its table sit side by side, with 2025 in quiet grey-blue. All 13 top performers show without a second scroll bar.",
   "performance-by-period":"The boxes inside boxes are gone. Every chart uses the same scale, so bars can be compared across periods.",
   "talent-mapping":"The four boxes keep their places, names and colours. The axes are clearer, and each box shows that it opens.",
   "talent-mapping-open":"What you see after choosing Empower: the box is marked and its people are listed below. The list has 127 people and is cut short here."},
-  h:{"summary":{"390":2617,"1440":1494},"division-breakdown":{"390":3894,"1440":2132},"division-breakdown-cards":{"390":5182,"1440":2408},"employee-list":{"390":3179,"1440":1522},"score-analysis":{"390":4482,"1440":2444},"performance-by-period":{"390":3498,"1440":1934},"talent-mapping":{"390":801,"1440":879},"talent-mapping-open":{"390":1828,"1440":1563}}},
+  h:{"summary":{"390":2617,"1440":1494},"division-breakdown":{"390":3894,"1440":2132},"division-breakdown-cards":{"390":5182,"1440":2408},"division-breakdown-options":{"390":4269,"1440":2480},"employee-list":{"390":3179,"1440":1522},"score-analysis":{"390":4482,"1440":2444},"performance-by-period":{"390":3498,"1440":1934},"talent-mapping":{"390":801,"1440":879},"talent-mapping-open":{"390":1828,"1440":1563}}},
  a1:{n:"A1 Polish",p:"a1-polish",t:"Every section stays in place. Total Karyawan and the most common grade get icons and more weight, the chart key lines up with its bars, and list rows are all the same height.",h:{summary:{1440:1333,390:2577},"employee-list":{1440:1026,390:1195}}},
  a2:{n:"A2 Step further",p:"a2-further",t:"The two real figures sit on top of the grade chart, with the Ringkasan beside it. Headcount gets a full row, so even the longest division name fits on a laptop. On a phone, each person becomes a block with every detail.",h:{summary:{1440:1493,390:2625},"employee-list":{1440:1699,390:3763}}},
  o1:{n:"O1 Polish",p:"o1-polish",t:"Every section stays in place. Colour now means a grade, so the teal bars and the amber and blue function badges are gone. The Ringkasan keeps its blue panel, with larger, darker text.",h:{summary:{1440:1454,390:2762},"employee-list":{1440:1558,390:1934}}},
@@ -127,11 +128,12 @@ function fit(){const h=D[st.d].h[st.s][st.w],box=$("live"),k=box.clientWidth/st.
 function draw(){const d=D[st.d];if(!d.h[st.s])st.s="summary";const size=st.w===390?"phone":"laptop",src="designs/"+d.p+"/"+st.s+".html";
  $("name").textContent=d.n;$("cap").textContent=d.n;$("about").textContent=typeof d.t==="string"?d.t:d.t[st.s];
  if(shown!==src){shown=src;$("frame").src=src}
- $("now").src="current/"+st.s.replace("-cards","")+"-"+size+".png";$("now").alt="Today’s "+document.querySelector('[data-s="'+st.s+'"]').textContent+" on a "+size;document.querySelectorAll("[data-s]").forEach(b=>b.hidden=!d.h[b.dataset.s]);
+ $("now").src="current/"+st.s.replace("-cards","")+"-"+size+".png";const opt=st.s==="division-breakdown-options";$("nowcap").textContent=opt?"The rows version so far":"Today";if(opt)$("cap").textContent="Options A, B and C";$("now").alt=(opt?"Current design for ":"Today’s ")+document.querySelector('[data-s="'+st.s+'"]').textContent+" on a "+size;document.querySelectorAll("[data-s]").forEach(b=>b.hidden=!d.h[b.dataset.s]);
  $("pair").className="pair"+(st.w===390?" phone":"")+(st.v==="solo"?" solo":"");
  for(const k of["d","s","w","v"])document.querySelectorAll("[data-"+k+"]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[k]===String(st[k]))));fit()}
 document.querySelectorAll("[data-d],[data-s],[data-w],[data-v]").forEach(b=>b.addEventListener("click",()=>{for(const k of["d","s","w","v"])if(b.dataset[k])st[k]=k==="w"?+b.dataset[k]:b.dataset[k];draw()}));
 addEventListener("message",e=>{const t=e.data&&e.data.tab;if(e.source!==$("frame").contentWindow||!D[st.d].h[t]||t===st.s)return;st.s=t;shown="designs/"+D[st.d].p+"/"+t+".html";draw()});
+if(D[st.d].h[location.hash.slice(1)])st.s=location.hash.slice(1);
 new ResizeObserver(fit).observe($("live"));draw();
 </script>
 </body>
