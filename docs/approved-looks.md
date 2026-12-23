@@ -9,3 +9,4 @@
 - Percentages next to counts are rounded to whole numbers, so a list can add up to 99% or 101%. On Division Breakdown, A and B can add up to one point off the passing rate.
 - Summary sentences are in Indonesian while labels, notes and tables are in English, on every tab.
 - Employee List: the page scrolls and the column heads stay under the tabs, so a row may pass underneath them.
+- Division Breakdown: an open list of names has two columns on wide screens, read down the left one first. On phones the arrow sits under each count.
