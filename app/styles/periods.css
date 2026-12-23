@@ -1,0 +1,113 @@
+.t-periods .periods { --space: 30px; --axis: 42px; --ceiling: 60; padding: 26px 30px 25px; }
+.t-periods .title, .t-periods figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.t-periods .title h2 { text-wrap: balance; }
+.t-periods .charts { display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: calc(2 * var(--space)); margin-top: 22px; }
+.t-periods figure { position: relative; }
+.t-periods figure + figure::before { content: ""; position: absolute; right: calc(100% + var(--space)); inset-block: 0; border-left: 1px solid var(--soft-line); }
+.t-periods figcaption b { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.t-periods figcaption span { color: var(--muted); font-size: 14px; font-weight: 500; }
+.t-periods .tick { color: var(--muted); font-size: 13px; font-weight: 500; }
+.t-periods .plot { position: relative; margin: 24px 0 12px var(--axis); height: 178px; }
+.t-periods .tick { position: absolute; inset-inline: 0; bottom: var(--at); }
+.t-periods .tick::after { position: absolute; content: ""; inset: 0 0 auto; border-top: 1px dashed #dce3ee; }
+.t-periods .tick:first-child::after { border-top: 1px solid #cbd6e6; }
+.t-periods .tick span { position: absolute; top: 0; right: calc(100% + 12px); transform: translateY(-50%); }
+.t-periods .bars, .t-periods .key { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); }
+.t-periods .bars { position: absolute; inset: 0; align-items: end; grid-template-rows: 100%; }
+.t-periods .bar {
+  position: relative;
+  justify-self: center;
+  width: min(51%, 63px);
+  height: var(--value);
+  border-radius: 6px 6px 0 0;
+  background: var(--fill);
+  box-shadow: inset 0 4px var(--cap);
+}
+.t-periods .bar strong {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 5px);
+  background: #fff;
+  padding-inline: 4px;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.0052em;
+}
+.t-periods .key { margin-left: var(--axis); justify-items: center; }
+.t-periods .result { margin-top: 16px; text-align: center; font-size: 14px; color: var(--text); }
+.t-periods .result strong { font-weight: 650; }
+.t-periods .core-charts .bar strong { font-size: 15px; }
+.t-periods .reading {
+  padding: 27px 30px 25px;
+  display: flex;
+  flex-direction: column;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text);
+  letter-spacing: -0.0017em;
+}
+.t-periods .reading h2 { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; color: var(--ink); }
+.t-periods .reading h2 svg { width: 23px; height: 23px; color: var(--blue); }
+.t-periods .reading p { text-wrap: pretty; }
+.t-periods .insights { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 36px; }
+@media (max-width: 1190px) {
+  .t-periods .periods { --space: 18px; --axis: 38px; padding-inline: 22px; }
+  .t-periods .tick span { right: calc(100% + 8px); }
+  .t-periods .bar strong { font-size: 15px; padding-inline: 2px; }
+  .t-periods .core-charts .bar strong { font-size: 14px; }
+  .t-periods .reading { font-size: 15px; padding-inline: 22px; }
+  .t-periods .insights { gap: 24px; }
+}
+@media (max-width: 1020px) {
+  .t-periods .core-charts .bar strong { font-size: 13px; padding-inline: 1px; }
+  .t-periods .reading { font-size: 15.5px; }
+  .t-periods .insights { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 960px) and (min-width: 761px) {
+  .t-periods .core-charts { grid-auto-flow: row; gap: 0; }
+  .t-periods .core-charts figure { display: grid; grid-template-columns: 195px 1fr; column-gap: 30px; }
+  .t-periods .core-charts figure + figure { margin-top: 20px; border-top: 1px solid var(--soft-line); padding-top: 20px; }
+  .t-periods .core-charts figure::before { content: none; }
+  .t-periods .core-charts figcaption { grid-area: 1 / 1; align-self: center; justify-content: flex-start; }
+  .t-periods .core-charts .result { grid-area: 1 / 1; align-self: center; text-align: left; margin-top: 81px; text-wrap: balance; }
+  .t-periods .core-charts .plot, .t-periods .core-charts .key { grid-column: 2; }
+  .t-periods .core-charts .bar strong { font-size: 15px; }
+  .t-periods .core-charts .plot { height: 150px; margin-top: 15px; }
+}
+@media (max-width: 760px) {
+  .t-periods .periods, .t-periods .reading { padding: 20px; }
+  .t-periods .charts { grid-auto-flow: row; margin-top: 17px; gap: 18px; }
+  .t-periods .title { align-items: flex-start; gap: 8px; }
+  .t-periods .title .func { margin-top: 2px; }
+  .t-periods .subtitle { text-wrap: pretty; }
+  .t-periods figure + figure { padding-top: 16px; border-top: 1px solid var(--soft-line); }
+  .t-periods figure + figure::before { content: none; }
+  .t-periods .plot { height: 163px; margin-block: 21px 10px; }
+  .t-periods figcaption b { font-size: 17px; }
+  .t-periods .core-charts .bar strong { font-size: 15px; }
+  .t-periods .result { margin-top: 12px; }
+  .t-periods .reading { line-height: 1.58; }
+}
+@media (max-width: 615px) {
+  .t-periods .periods, .t-periods .reading { padding: 19px 17px; }
+  .t-periods .periods { --axis: 39px; }
+  .t-periods .bar { width: 57%; border-radius: 4px 4px 0 0; box-shadow: inset 0 3px var(--cap); }
+  .t-periods .bar strong, .t-periods .core-charts .bar strong { font-size: 14px; padding-inline: 2px; bottom: calc(100% + 3px); }
+  .t-periods .reading h2 { gap: 8px; }
+  .t-periods .reading h2 svg { width: 21px; height: 21px; }
+}
+@media (max-width: 389px) {
+  .t-periods .periods, .t-periods .reading { padding-inline: 14px; }
+  .t-periods .bar strong, .t-periods .core-charts .bar strong { font-size: 13.5px; }
+}
+
+/* How many people a bar stands for, in place of its share while it is pointed at. */
+.t-periods .tip { display: none; position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); padding: 3px 9px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.t-periods .bar:hover .tip { display: block; }
+/* 2025 has four quarters: two rows of two. */
+@media (min-width: 961px) {
+  .t-periods .four { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+  .t-periods .four figure:nth-child(odd)::before { content: none; }
+  .t-periods .four figure:nth-child(n+3) { border-top: 1px solid var(--soft-line); padding-top: 22px; }
+}

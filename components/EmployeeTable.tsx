@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type RefObject, type SelectHTMLAttributes } from 'react';
-import GradeBadge, { gradeColor } from './GradeBadge';
+import { useMemo, useRef, useState, type ReactNode, type SelectHTMLAttributes } from 'react';
+import GradeBadge, { gradeClass } from './GradeBadge';
+import Icon from './Icon';
 import { formatScore, scoreGrade, type Grade } from '@/lib/grades';
 import type { Employee } from '@/lib/pa2026';
 import type { Year } from '@/lib/years';
@@ -45,23 +46,15 @@ function scoreKey(period: Period): SortKey {
 }
 
 function FilterSelect({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return (
-    <div className={`relative ${className}`}>
-      <select
-        {...props}
-        className="w-full appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-200"
-      />
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500">
-        <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
-  );
+  return <label className={`field ${className}`}><select {...props} /><Icon name="down" /></label>;
 }
 
+type Direction = 'ascending' | 'descending';
+
 /** Both arrows while unsorted, one bold arrow for the direction in use. */
-function SortIcon({ direction }: { direction?: 'ascending' | 'descending' }) {
+function SortIcon({ direction }: { direction?: Direction }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 shrink-0 ${direction ? '' : 'text-gray-500'}`} fill="none" stroke="currentColor" strokeWidth={direction ? 2 : 1.4} strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 12 12">
       {direction === 'ascending' ? <path d="M6 10.5v-9M2.5 5 6 1.5 9.5 5" />
         : direction === 'descending' ? <path d="M6 1.5v9M2.5 7 6 10.5 9.5 7" />
         : <path d="M3 4.5l3-3 3 3M3 7.5l3 3 3-3" />}
@@ -69,82 +62,15 @@ function SortIcon({ direction }: { direction?: 'ascending' | 'descending' }) {
   );
 }
 
-/** A column header whose whole cell is the sort button. */
-function SortHeader({ label, direction, onSort, className = '', center = false }: {
+interface Column {
+  /** The cell's class, which places it in each layout. */
+  name: string;
   label: string;
-  direction?: 'ascending' | 'descending';
-  onSort: () => void;
-  className?: string;
-  center?: boolean;
-}) {
-  return (
-    <th scope="col" aria-sort={direction} className={`p-0 ${direction ? 'text-blue-700' : 'hover:text-gray-900'} ${className}`}>
-      <button
-        type="button"
-        onClick={onSort}
-        className={`flex w-full items-center gap-1 px-2 py-3 font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${center ? 'justify-center' : ''}`}
-      >
-        {label} <SortIcon direction={direction} />
-      </button>
-    </th>
-  );
-}
-
-function ScrollTable({ year, container, children }: {
-  year: Year;
-  container: RefObject<HTMLDivElement>;
-  children: ReactNode;
-}) {
-  const [hint, setHint] = useState('');
-
-  useEffect(() => {
-    const el = container.current!;
-    function updateHint() {
-      const left = el.scrollLeft > 1;
-      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
-      setHint(left && right ? '↔  Scroll both ways for more columns'
-        : left ? '←  Scroll left for earlier columns'
-        : right ? '→  Scroll right for more columns' : '');
-    }
-    const observer = new ResizeObserver(updateHint);
-    observer.observe(el);
-    el.addEventListener('scroll', updateHint);
-    return () => {
-      el.removeEventListener('scroll', updateHint);
-      observer.disconnect();
-    };
-  }, [container]);
-
-  /** Browsers leave a focused header under the pinned # and Name, or cut at the edge, so bring all of it into view. */
-  function revealHeader(event: FocusEvent<HTMLDivElement>) {
-    const cell = event.target.closest('th');
-    // A mouse press must not move the header before the click lands.
-    if (!cell || !event.target.matches(':focus-visible')) return;
-    const el = event.currentTarget;
-    const name = (cell.parentElement as HTMLTableRowElement).cells[1];
-    if (cell === name) return;
-    const box = cell.getBoundingClientRect();
-    const hiddenLeft = name.getBoundingClientRect().right - box.left;
-    const hiddenRight = box.right - (el.getBoundingClientRect().left + el.clientLeft + el.clientWidth);
-    if (hiddenLeft > 0) el.scrollLeft -= Math.ceil(hiddenLeft);
-    else if (hiddenRight > 0) el.scrollLeft += Math.ceil(hiddenRight);
-  }
-
-  return (
-    <div className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
-      {hint && <p className="border-b border-gray-100 bg-slate-50 px-3 py-2 text-xs text-gray-600">{hint}</p>}
-      <div
-        ref={container}
-        role="region"
-        aria-label={`Employee scores for ${year}`}
-        tabIndex={0}
-        onFocus={revealHeader}
-        className="max-h-[max(16rem,calc(100dvh-17rem))] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
-      >
-        {children}
-      </div>
-    </div>
-  );
+  /** Left out when the list can't be sorted by it. */
+  sort?: SortKey;
+  cell: (e: Employee) => ReactNode;
+  /** Colours the cell by another grade than the row's. */
+  grade?: (e: Employee) => Grade | null;
 }
 
 export default function EmployeeTable({ employees = [], year }: { employees?: Employee[]; year: Year }) {
@@ -157,7 +83,7 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
   const [sortKey, setSortKey] = useState<SortKey>('year');
   const [sortAsc, setSortAsc] = useState(false);
   const [page, setPage] = useState(1);
-  const scroller = useRef<HTMLDivElement>(null);
+  const table = useRef<HTMLTableElement>(null);
 
   const divisions = useMemo(() => ['All', ...Array.from(new Set(employees.map(e => e.division))).sort()], [employees]);
 
@@ -244,184 +170,106 @@ export default function EmployeeTable({ employees = [], year }: { employees?: Em
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
+  /** Back to the first row, but only when it has scrolled away under the tabs. */
+  function showFirstRow() {
+    const el = table.current;
+    if (el && el.getBoundingClientRect().top < parseFloat(getComputedStyle(el).scrollMarginTop)) el.scrollIntoView();
+  }
+
   function toggleSort(key: SortKey) {
     if (sortKey === key) setSortAsc(a => !a);
     else { setSortKey(key); setSortAsc(true); }
     setPage(1);
-    // Start from the first row, but keep the sorted column in view.
-    if (scroller.current) scroller.current.scrollTop = 0;
+    showFirstRow();
   }
 
   function changePage(next: number) {
     setPage(next);
-    scroller.current?.scrollTo(0, 0);
+    showFirstRow();
   }
 
-  const sortProps = (key: SortKey) => ({
-    direction: sortKey === key ? (sortAsc ? 'ascending' as const : 'descending' as const) : undefined,
-    onSort: () => toggleSort(key),
-  });
-
-  // Keep the selected score and its badge beside the name, even on a phone.
-  const scores: { key: SortKey; label: string; cell: (e: Employee) => ReactNode }[] = [];
-  if (period !== 'Year') {
-    scores.push(
-      {
-        key: scoreKey(period),
-        label: period,
-        cell: e => fmt(periodScore(e, period)),
-      },
-      {
-        key: 'periodGrade',
-        label: `Grade ${period}`,
-        cell: e => {
-          const grade = periodGrade(e, period);
-          return grade && <GradeBadge grade={grade} short />;
-        },
-      },
-    );
-  }
-  scores.push(
-    { key: 'year', label: String(year), cell: e => <strong style={{ color: gradeColor(e.grade) }}>{fmt(e.year)}</strong> },
-    { key: 'grade', label: `Grade ${year}`, cell: e => <GradeBadge grade={e.grade} short /> },
-  );
-  if (period !== 'S1') scores.push({ key: 's1', label: 'S1', cell: e => fmt(e.s1) });
-  if (period !== 'S2') scores.push({ key: 's2', label: 'S2', cell: e => fmt(e.s2) });
-
-  // On narrow screens let Name fill the space left by whole columns.
-  // A phone shows the selected pair; a tablet also shows the other scores.
-  const scoreWidths = scores.map(col => col.key === 'grade' || col.key === 'periodGrade' ? 7.25 : 4.5);
-  const detailWidths = [11.75, 11, 14.5, 7]; // Division, team, position and function in rem.
-  const extraWidth = (columns: number[]) => `${columns.reduce((sum, width) => sum + width, 0)}rem`;
+  const columns: Column[] = [
+    { name: 'c-name', label: 'Name', sort: 'name', cell: e => e.name },
+    // The selected score and its grade come first, beside the name.
+    ...(period === 'Year' ? [] : [
+      { name: 'c-period', label: period, sort: scoreKey(period), cell: (e: Employee) => <b>{fmt(periodScore(e, period))}</b>, grade: (e: Employee) => periodGrade(e, period) },
+      { name: 'c-pgrade', label: `Grade ${period}`, sort: 'periodGrade' as const, cell: (e: Employee) => { const g = periodGrade(e, period); return g && <GradeBadge grade={g} />; } },
+    ]),
+    { name: 'c-year', label: String(year), sort: 'year', cell: e => <b>{fmt(e.year)}</b> },
+    { name: 'c-grade', label: `Grade ${year}`, sort: 'grade', cell: e => <GradeBadge grade={e.grade} /> },
+    ...(period === 'S1' ? [] : [{ name: 'c-s1', label: 'S1', sort: 's1' as const, cell: (e: Employee) => fmt(e.s1) }]),
+    ...(period === 'S2' ? [] : [{ name: 'c-s2', label: 'S2', sort: 's2' as const, cell: (e: Employee) => fmt(e.s2) }]),
+    { name: 'c-div', label: 'Division', sort: 'division', cell: e => e.division },
+    { name: 'c-team', label: 'Team', sort: 'team', cell: e => e.team },
+    { name: 'c-pos', label: 'Position', cell: e => e.position || '—' },
+    { name: 'c-func', label: 'Function', sort: 'function', cell: e => <span className={`func ${e.isCore ? 'core' : 'support'}`}>{e.isCore ? 'Core' : 'Support'}</span> },
+  ];
 
   return (
-    <div className="space-y-4">
-      {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-        <input
-          aria-label="Search by name"
-          className="col-span-2 border border-gray-200 rounded-lg px-3 py-2 text-sm sm:w-56 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-200"
-          placeholder="Search by name..."
-          value={search}
-          onChange={e => { setSearch(e.target.value); setPage(1); }}
-        />
-        <FilterSelect
-          aria-label="Division"
-          className="col-span-2 min-w-0 sm:flex-1 sm:min-w-[22.5rem] max-sm:[&_select]:text-xs"
-          value={divFilter}
-          onChange={e => { setDivFilter(e.target.value); setPage(1); }}
-        >
+    <section className="panel list">
+      <div className="tools">
+        <label className="field find">
+          <Icon name="search" />
+          <input
+            type="text"
+            aria-label="Search by name"
+            placeholder="Search by name..."
+            value={search}
+            onChange={e => { setSearch(e.target.value); setPage(1); }}
+          />
+        </label>
+        <FilterSelect aria-label="Division" className="by-div" value={divFilter} onChange={e => { setDivFilter(e.target.value); setPage(1); }}>
           {divisions.map(d => <option key={d} value={d}>{d === 'All' ? 'All Divisions' : d}</option>)}
         </FilterSelect>
-        <FilterSelect
-          aria-label="Grade period"
-          className="col-span-2 sm:w-56"
-          value={period}
-          onChange={e => changePeriod(e.target.value as Period)}
-        >
+        <FilterSelect aria-label="Grade period" className="by-period" value={period} onChange={e => changePeriod(e.target.value as Period)}>
           {periods.map(p => <option key={p} value={p}>Grade by {periodLabel(p, year)}</option>)}
         </FilterSelect>
-        <FilterSelect
-          aria-label="Grade"
-          className="sm:w-36"
-          value={gradeFilter}
-          onChange={e => { setGradeFilter(e.target.value as Grade | 'All'); setPage(1); }}
-        >
+        <FilterSelect aria-label="Grade" className="by-grade" value={gradeFilter} onChange={e => { setGradeFilter(e.target.value as Grade | 'All'); setPage(1); }}>
           {gradeOptions.map(g => <option key={g} value={g}>{g === 'All' ? 'All Grades' : g === 'Partial' ? 'Partial Data' : g}</option>)}
         </FilterSelect>
-        <FilterSelect
-          aria-label="Function"
-          className="sm:w-36"
-          value={functionFilter}
-          onChange={e => { setFunctionFilter(e.target.value as (typeof FUNCTIONS)[number]); setPage(1); }}
-        >
+        <FilterSelect aria-label="Function" className="by-func" value={functionFilter} onChange={e => { setFunctionFilter(e.target.value as (typeof FUNCTIONS)[number]); setPage(1); }}>
           {FUNCTIONS.map(f => <option key={f} value={f}>{f === 'All' ? 'All Functions' : f}</option>)}
         </FilterSelect>
-        <span className="col-span-2 sm:ml-auto self-center text-sm text-gray-600 tabular-nums">
-          {counter}
-        </span>
+        <p className="count" role="status">{counter}</p>
       </div>
 
-      {filtered.length === 0 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-12 text-center text-sm text-gray-500">
-          {emptyText}
-        </div>
-      )}
-
-      {filtered.length > 0 && <>
-      {/* Table */}
-      {/* Page and sort stay out of the key: a new table would drop keyboard focus from the header just used. */}
-      <ScrollTable
-        key={JSON.stringify([year, period, search, divFilter, gradeFilter, functionFilter])}
-        year={year}
-        container={scroller}
-      >
-        <table
-          className="w-full text-sm text-gray-700 tabular-nums table-fixed border-separate border-spacing-0 max-md:w-[calc(100%+var(--phone-extra))] md:max-xl:w-[calc(100%+var(--tablet-extra))]"
-          style={{
-            '--phone-extra': extraWidth([...scoreWidths.slice(2), ...detailWidths.map(() => 11.75)]),
-            '--tablet-extra': extraWidth(period === 'Year' ? detailWidths.slice(1) : detailWidths),
-          } as React.CSSProperties}
-        >
-          <colgroup>
-            <col className="w-10" />
-            <col />
-            {scores.map((col, i) => <col key={col.key} style={{ width: `${scoreWidths[i]}rem` }} />)}
-            {detailWidths.map((width, i) => (
-              <col key={i} className="max-md:w-[11.75rem] md:max-xl:w-[var(--detail-width)] last:xl:w-28" style={{ '--detail-width': `${width}rem` } as React.CSSProperties} />
-            ))}
-          </colgroup>
-          <thead className="sticky top-0 z-[2] bg-slate-50 shadow-[0_1px_0_#e2e8f0]">
-            <tr className="bg-slate-50 text-xs text-gray-600 uppercase tracking-wide whitespace-nowrap">
-              <th scope="col" className="sticky left-0 bg-slate-50 px-2 py-3 text-left">#</th>
-              <SortHeader label="Name" {...sortProps('name')} className="sticky left-10 bg-slate-50 max-xl:border-r" />
-              {scores.map(col => <SortHeader key={col.key} label={col.label} {...sortProps(col.key)} center />)}
-              <SortHeader label="Division" {...sortProps('division')} />
-              <SortHeader label="Team" {...sortProps('team')} />
-              <th scope="col" className="px-2 py-3 text-left">Position</th>
-              {/* On a wide screen this header sits in the card's rounded corner, so its focus ring follows it. */}
-              <SortHeader label="Function" {...sortProps('function')} className="xl:[&>button]:rounded-tr-[11px]" />
+      {filtered.length === 0 ? <p className="state">{emptyText}</p> : <>
+        {/* The roles keep it a table for screen readers in the layouts that turn rows into cards. */}
+        <table ref={table} role="table" aria-label={`Employee scores for ${year}`} className={period === 'Year' ? undefined : 'with-period'}>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th className="c-rank" scope="col" role="columnheader"><span>#</span></th>
+              {columns.map(({ name, label, sort }) => {
+                const direction: Direction | undefined = sort && sortKey === sort ? (sortAsc ? 'ascending' : 'descending') : undefined;
+                return (
+                  <th key={name} className={name} scope="col" role="columnheader" aria-sort={direction}>
+                    {sort ? <button type="button" onClick={() => toggleSort(sort)}>{label}<SortIcon direction={direction} /></button> : <span>{label}</span>}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
-          <tbody className="[&_td]:border-b [&_td]:border-gray-100 [&_td]:[overflow-wrap:anywhere]">
+          <tbody role="rowgroup">
             {paginated.map((e, i) => (
-              <tr key={e.id} className="bg-white hover:bg-gray-50 transition-colors">
-                <td className="sticky left-0 bg-inherit px-2 py-3 text-gray-500">{(page - 1) * PAGE_SIZE + i + 1}</td>
-                <td className="sticky left-10 bg-inherit px-2 py-3 font-medium text-gray-800 max-xl:border-r">{e.name}</td>
-                {scores.map(col => (
-                  <td key={col.key} className="px-2 py-3 text-center text-gray-600">{col.cell(e)}</td>
-                ))}
-                <td className="px-2 py-3 text-gray-500">{e.division}</td>
-                <td className="px-2 py-3 text-gray-500">{e.team}</td>
-                <td className="px-2 py-3 text-gray-500">{e.position || '—'}</td>
-                <td className="px-2 py-3">
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${e.isCore ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'}`}>
-                    {e.isCore ? 'Core' : 'Support'}
-                  </span>
-                </td>
+              <tr key={e.id} role="row" className={gradeClass(e.grade)}>
+                <td className="c-rank" role="cell">{(page - 1) * PAGE_SIZE + i + 1}</td>
+                {columns.map(({ name, label, cell, grade }) => {
+                  const own = grade?.(e);
+                  return <td key={name} className={own ? `${name} ${gradeClass(own)}` : name} role="cell" data-label={label}>{cell(e)}</td>;
+                })}
               </tr>
             ))}
           </tbody>
         </table>
-      </ScrollTable>
 
-      {/* Pagination */}
-      <div className="flex items-center justify-between text-sm text-gray-500">
-        <span>Page {page} of {totalPages}</span>
-        <div className="flex gap-2">
-          <button
-            onClick={() => changePage(Math.max(1, page - 1))}
-            disabled={page === 1}
-            className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500"
-          >Prev</button>
-          <button
-            onClick={() => changePage(Math.min(totalPages, page + 1))}
-            disabled={page === totalPages}
-            className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500"
-          >Next</button>
+        <div className="pages">
+          <span>Page {page} of {totalPages}</span>
+          <div>
+            <button type="button" onClick={() => changePage(page - 1)} disabled={page === 1}>Prev</button>
+            <button type="button" onClick={() => changePage(page + 1)} disabled={page === totalPages}>Next</button>
+          </div>
         </div>
-      </div>
       </>}
-    </div>
+    </section>
   );
 }

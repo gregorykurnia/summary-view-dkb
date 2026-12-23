@@ -1,18 +1,16 @@
 'use client';
 
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
-} from 'recharts';
 import Bold from './Bold';
-import StatCard from './StatCard';
-import GradeBadge, { gradeColor, GradeGuide } from './GradeBadge';
-import { formatScore, largestGrades } from '@/lib/grades';
+import { GradePlot } from './GradeBars';
+import GradeBadge, { GRADE_GUIDE, GradeKeys, gradeClass, gradeName } from './GradeBadge';
+import Icon from './Icon';
+import Ranking from './Ranking';
+import { formatScore, largestGrades, type ScoredGrade } from '@/lib/grades';
 import { gradeSpreadText, semesterChange } from '@/lib/ringkasan';
+import { countTicks } from '@/lib/scale';
 import { s2CompanyKpiPending } from '@/lib/company-kpi';
-import type { Employee, ScoredGrade } from '@/lib/pa2026';
+import type { Employee } from '@/lib/pa2026';
 import type { Year } from '@/lib/years';
-
-const GRADES: ScoredGrade[] = ['D', 'C', 'B', 'A', 'S'];
 
 function bOrAbovePct(list: (ScoredGrade | null)[]) {
   const graded = list.filter((g): g is ScoredGrade => g !== null);
@@ -20,10 +18,26 @@ function bOrAbovePct(list: (ScoredGrade | null)[]) {
   return { n, total: graded.length, pct: graded.length ? Math.round((n / graded.length) * 1000) / 10 : 0 };
 }
 
+/** Beside the year switch: what period this is and which review it comes from. */
+export function SummaryDetails({ year }: { year: Year }) {
+  return (
+    <div className="details">
+      <dl>
+        <dt><Icon name="calendar" /><span>Period</span></dt>
+        <dd><strong>{year}</strong> <span>Full year</span></dd>
+      </dl>
+      <dl>
+        <dt><Icon name="done" /><span>Review Status</span></dt>
+        <dd><strong>Year End</strong> <span>Performance Appraisal {year}</span></dd>
+      </dl>
+    </div>
+  );
+}
+
 export default function SummaryTab({ employees, year }: { employees: Employee[]; year: Year }) {
   // The 2025 file doesn't say who was active or had resigned that year, so 2025 shows neither count.
   const is2025 = year === 2025;
-  const gradeCounts = GRADES.reduce((acc, g) => ({ ...acc, [g]: 0 }), {} as Record<ScoredGrade, number>);
+  const gradeCounts: Record<ScoredGrade, number> = { S: 0, A: 0, B: 0, C: 0, D: 0 };
   let partial = 0;
   let resigned = 0;
   for (const e of employees) {
@@ -33,16 +47,14 @@ export default function SummaryTab({ employees, year }: { employees: Employee[];
   }
   const graded = employees.length - partial - resigned;
   const active = employees.filter(e => e.active).length;
-
-  const gradeChartData = GRADES.map(g => ({ grade: g, count: gradeCounts[g] }));
   const mostGrades = largestGrades(gradeCounts);
 
   const divisionCounts: Record<string, number> = {};
   for (const e of employees) divisionCounts[e.division] = (divisionCounts[e.division] ?? 0) + 1;
-  const divisionData = Object.entries(divisionCounts)
+  const divisions = Object.entries(divisionCounts)
     .sort((a, b) => b[1] - a[1])
-    .map(([div, total]) => ({ div: div.replace(' Division', ''), total }));
-  const largestDivision = divisionData[0];
+    .map(([div, total]) => ({ name: div.replace(' Division', ''), value: total, label: String(total) }));
+  const largestDivision = divisions[0];
 
   const withYear = employees.filter(e => e.year !== null);
   const avgScore = withYear.length ? withYear.reduce((s, e) => s + (e.year as number), 0) / withYear.length : 0;
@@ -51,77 +63,66 @@ export default function SummaryTab({ employees, year }: { employees: Employee[];
   const s2 = bOrAbovePct(employees.map(e => e.s2Grade));
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Total Karyawan" value={employees.length} sub={is2025 ? `${partial} tanpa skor akhir tahun` : `${active} aktif · ${resigned} resign`} />
-        <StatCard
-          title="Most common grade"
-          value={mostGrades.length ? (
-            <>
-              {/* The full label is wider than the card on a phone. */}
-              <div className="flex flex-wrap gap-1 sm:hidden">{mostGrades.map(g => <GradeBadge key={g} grade={g} short />)}</div>
-              <div className="hidden sm:flex flex-wrap gap-1">{mostGrades.map(g => <GradeBadge key={g} grade={g} />)}</div>
-            </>
-          ) : '—'}
-          sub={`${gradeCounts[mostGrades[0]] ?? 0} employees${mostGrades.length > 1 ? ' each' : ''}`}
-        />
-        <StatCard title="Period" value={year} sub="Full year" />
-        <StatCard title="Review Status" value={<span className="text-2xl">Year End</span>} sub={`Performance Appraisal ${year}`} />
-      </div>
+    <div className="report">
+      <section className="panel results">
+        <dl className="metrics">
+          <div className="metric">
+            <dt><Icon name="people" />Total Karyawan</dt>
+            <dd>
+              <b>{employees.length}</b>
+              {is2025
+                ? <small><strong>{partial}</strong> tanpa skor akhir tahun</small>
+                : <small><strong>{active}</strong> aktif · <strong>{resigned}</strong> resign</small>}
+            </dd>
+          </div>
+          <div className="metric">
+            <dt><Icon name="award" />Most common grade</dt>
+            <dd>
+              <div className="results-grades">
+                {mostGrades.length ? mostGrades.map(g => (
+                  <div key={g} className={`result ${gradeClass(g)}`}>
+                    <b>{g}</b> <span>· {gradeName(g)}</span>
+                  </div>
+                )) : <b>—</b>}
+              </div>
+              <small><strong>{gradeCounts[mostGrades[0]] ?? 0}</strong> employees{mostGrades.length > 1 ? ' each' : ''}</small>
+            </dd>
+          </div>
+        </dl>
+        <figure className="distribution">
+          <figcaption>
+            <h2>Grade Distribution {year}</h2>
+            <p>{is2025 ? 'Full-year score, as recorded' : 'Full-year score: the average of the semesters a person was scored in'}</p>
+          </figcaption>
+          <div className="axis y" aria-hidden="true">Count</div>
+          <GradePlot values={gradeCounts} ticks={countTicks(Math.max(...Object.values(gradeCounts)), true)} />
+          <div className="legend">
+            <span className="axis" aria-hidden="true">Grade</span>
+            <div className="key">
+              {[...GRADE_GUIDE].reverse().map(({ grade, name, range }) => (
+                <div key={grade} className="key-item">
+                  <GradeBadge grade={grade} /> <span className="label">{name}</span> <span className="bounds">{range}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <GradeKeys className="mobile-key" />
+          <p className="foot">
+            Partial Data: <strong>{partial}</strong>{is2025 ? ' (no year score)' : <> · Resigned: <strong>{resigned}</strong></>}
+          </p>
+        </figure>
+      </section>
 
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="text-base font-semibold text-gray-700 mb-1">Grade Distribution {year}</h2>
-          <p className="text-xs text-gray-500 mb-4">{is2025 ? 'Full-year score, as recorded' : 'Full-year score: the average of the semesters a person was scored in'}</p>
-          <GradeGuide className="mb-4" />
-          <ResponsiveContainer width="100%" height={260}>
-            <BarChart data={gradeChartData} margin={{ top: 20, right: 16, left: 8, bottom: 12 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
-              <XAxis
-                dataKey="grade"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fontSize: 13, fontWeight: 600 }}
-                label={{ value: 'Grade', position: 'insideBottom', offset: -8, style: { fontSize: 12, fill: '#6B7280' } }}
-              />
-              <YAxis
-                axisLine={false}
-                tickLine={false}
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                label={{ value: 'Count', angle: -90, position: 'insideLeft', style: { fontSize: 12, fill: '#6B7280', textAnchor: 'middle' } }}
-              />
-              <Tooltip cursor={{ fill: '#F9FAFB' }} />
-              <Bar dataKey="count" radius={[6, 6, 0, 0]}>
-                {gradeChartData.map(entry => (
-                  <Cell key={entry.grade} fill={gradeColor(entry.grade)} />
-                ))}
-                <LabelList dataKey="count" position="top" style={{ fontSize: 12, fontWeight: 600, fill: '#374151' }} />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-          <div className="mt-2 text-right text-xs text-gray-500">Partial Data: {partial}{is2025 ? ' (no year score)' : ` · Resigned: ${resigned}`}</div>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="text-base font-semibold text-gray-700 mb-4">Headcount by Division{is2025 && ' 2025'}</h2>
-          <ResponsiveContainer width="100%" height={Math.max(260, divisionData.length * 44 + 16)}>
-            <BarChart data={divisionData} layout="vertical" barCategoryGap={12} margin={{ top: 4, right: 48, left: 8, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F3F4F6" />
-              <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#6B7280' }} />
-              <YAxis type="category" dataKey="div" width={160} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#374151' }} interval={0} />
-              <Tooltip cursor={{ fill: '#F9FAFB' }} />
-              <Bar dataKey="total" radius={[0, 6, 6, 0]} fill="#0D9488">
-                <LabelList dataKey="total" position="right" style={{ fontSize: 12, fontWeight: 600, fill: '#374151' }} />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 text-sm text-blue-900 leading-relaxed space-y-3">
-        <span className="font-semibold block text-blue-700">Ringkasan Performance Appraisal {year}</span>
+      <article className="panel reading" lang="id">
+        <h2><Icon name="document" />Ringkasan Performance Appraisal {year}</h2>
         <p>
-          Sepanjang {year} tercatat <strong>{employees.length} karyawan</strong> dalam Performance Appraisal, dan <strong>{graded} karyawan</strong> memiliki skor akhir tahun ({is2025 ? 'sesuai yang tercatat' : 'rata-rata semester yang dinilai'}). <Bold text={gradeSpreadText(gradeCounts)} /> Skor akhir tahun rata-rata tercatat sebesar <strong>{formatScore(avgScore)}</strong>, dan <strong>{largestDivision?.div}</strong> merupakan divisi dengan jumlah karyawan terbanyak ({largestDivision?.total} orang).
+          <span className="lead">
+            Sepanjang {year} tercatat <strong>{employees.length} karyawan</strong> dalam Performance Appraisal, dan <strong>{graded} karyawan</strong> memiliki skor akhir tahun ({is2025 ? 'sesuai yang tercatat' : 'rata-rata semester yang dinilai'}).
+          </span>{' '}
+          <Bold text={gradeSpreadText(gradeCounts)} />{' '}
+          <span className="mean">
+            Skor akhir tahun rata-rata tercatat sebesar <strong>{formatScore(avgScore)}</strong>, dan <strong>{largestDivision?.name}</strong> merupakan divisi dengan jumlah karyawan terbanyak ({largestDivision?.value} orang).
+          </span>
         </p>
         <p>
           Proporsi karyawan dengan grade B atau lebih tinggi <Bold text={semesterChange(s1.pct, s2.pct,
@@ -137,11 +138,21 @@ export default function SummaryTab({ employees, year }: { employees: Employee[];
           </p>
         )}
         {!is2025 && s2CompanyKpiPending && (
-          <p className="text-xs text-blue-700">
-            Catatan: KPI perusahaan (Sales & CM Selling) untuk Supporting Function pada S2 masih dihitung sebagai 0 karena nilainya belum tersedia. Angka final tersedia 18 Januari, dan skor S2 serta skor akhir tahun Supporting Function akan diperbarui setelahnya.
-          </p>
+          <aside className="note">
+            <div>
+              <Icon name="info" />
+              <p>
+                <strong>Catatan:</strong> KPI perusahaan (Sales & CM Selling) untuk Supporting Function pada S2 masih dihitung sebagai 0 karena nilainya belum tersedia. Angka final tersedia 18 Januari, dan skor S2 serta skor akhir tahun Supporting Function akan diperbarui setelahnya.
+              </p>
+            </div>
+          </aside>
         )}
-      </div>
+      </article>
+
+      <figure className="panel headcount">
+        <figcaption><h2>Headcount by Division{is2025 && ' 2025'}</h2></figcaption>
+        <Ranking rows={divisions} ticks={countTicks(largestDivision?.value ?? 0)} />
+      </figure>
     </div>
   );
 }

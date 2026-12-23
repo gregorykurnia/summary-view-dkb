@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Figtree } from 'next/font/google';
 import './globals.css';
+import './styles/base.css';
+import './styles/summary.css';
+import './styles/division.css';
+import './styles/employees.css';
+import './styles/scores.css';
+import './styles/periods.css';
+import './styles/talent.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const figtree = Figtree({ subsets: ['latin'], variable: '--font' });
 
 export const metadata: Metadata = {
   title: 'Performance Appraisal — Delamibrands',
@@ -11,8 +18,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} bg-[#F8FAFC] min-h-screen`}>{children}</body>
+    <html lang="en" className={figtree.variable}>
+      <body>{children}</body>
     </html>
   );
 }

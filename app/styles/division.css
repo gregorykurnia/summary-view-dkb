@@ -1,0 +1,47 @@
+/* One picture per division, with every number next to the thing it counts. */
+.t-division .guide { padding: 2px 0 0; }
+.t-division .keys { justify-content: flex-start; gap: 14px 34px; }
+.t-division .guide p { border: 0; padding: 0; margin-top: 12px; }
+.t-division .group { margin-top: 12px; }
+.t-division .group > header { margin-bottom: 14px; }
+.t-division h3 { margin: 0; font-size: 17px; font-weight: 680; line-height: 1.3; text-wrap: balance; }
+.t-division .who p, .t-division .card header p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.t-division .team { position: relative; flex: none; }
+.t-division .team select { height: 34px; max-width: 176px; padding: 0 30px 0 12px; border: 1px solid #cbd6e6; border-radius: 10px; background: #fff; color: var(--text); font-size: 13.5px; font-weight: 550; appearance: none; text-overflow: ellipsis; }
+.t-division .team select:hover { border-color: #8fa0bc; }
+.t-division .team svg { position: absolute; right: 9px; top: 9px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.t-division .rate { display: flex; align-items: center; gap: 12px; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.35; }
+.t-division .rate strong { font-size: 34px; line-height: 1; font-weight: 750; letter-spacing: -.02em; }
+.t-division .rate small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.t-division .foot { color: var(--muted); font-size: 13.5px; }
+.t-division .foot strong { font-weight: 650; color: var(--text); }
+@media (max-width: 1020px) { .t-division .keys { justify-content: space-between; gap: 10px; } }
+@media (max-width: 660px) { .t-division .keys { justify-content: stretch; gap: 8px; } }
+.t-division .row { display: grid; grid-template-columns: 270px minmax(0, 1fr) 244px; gap: 40px; align-items: center; padding: 20px 30px; border-top: 1px solid var(--line); }
+.t-division .row:first-child { border: 0; }
+.t-division .who .team { display: inline-block; margin-top: 9px; }
+/* Each grade and its share are one label. Tags, bar and rate all count graded people only. */
+.t-division .strip { display: flex; gap: 2px; height: 16px; border-radius: 5px; overflow: hidden; margin-top: 11px; }
+.t-division .strip i { flex: var(--v); background: var(--fill); }
+.t-division .shares ul { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; }
+.t-division .shares li { display: grid; justify-items: center; gap: 5px; font-size: 14px; line-height: 1.35; }
+.t-division .shares .grade { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: min(80px, 94%); height: 34px; font-size: 15px; }
+.t-division .shares .grade b { font-size: 17px; font-weight: 750; }
+.t-division .shares .none .grade { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-weight: 500; }
+.t-division .fraction { white-space: nowrap; color: var(--muted); }
+.t-division .fraction b { font-weight: 700; color: var(--ink); }
+.t-division .none .fraction b { font-weight: 500; color: inherit; }
+.t-division .shares .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 14px; border-top: 1px solid var(--soft-line); padding-top: 9px; margin-top: 12px; line-height: 1.35; }
+.t-division .row .rate strong { min-width: 74px; }
+@media (max-width: 1240px) { .t-division .row { grid-template-columns: 220px minmax(0, 1fr) 226px; gap: 26px; padding-inline: 22px; } .t-division .rate { gap: 9px; } .t-division .row .rate strong { min-width: 64px; font-size: 30px; } }
+@media (max-width: 1010px) { .t-division .row { grid-template: "who shares" auto "graded shares" auto / 232px minmax(0, 1fr); gap: 15px 28px; } .t-division .who { grid-area: who; align-self: end; } .t-division .shares { grid-area: shares; } .t-division .graded { grid-area: graded; align-self: start; } .t-division .shares .grade { gap: 5px; } }
+@media (max-width: 760px) { .t-division .row { padding: 20px 17px; column-gap: 22px; } }
+@media (max-width: 690px) {
+  .t-division .row { grid-template: "who" "shares" "graded" / minmax(0, 1fr); gap: 16px; }
+  .t-division .who { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; } .t-division .who h3, .t-division .who p { grid-column: 1; }
+  .t-division .who .team { grid-area: 1 / 2 / 3 / 3; margin: 0; } .t-division .who .team select { width: 96px; }
+  .t-division .graded { padding-top: 14px; border-top: 1px solid var(--soft-line); } .t-division .rate { gap: 12px; } .t-division .row .rate strong { min-width: 0; font-size: 32px; } .t-division .strip { margin-top: 9px; }
+  .t-division .shares ul { margin-inline: -3px; } .t-division .shares li { font-size: 13px; } .t-division .shares .grade { height: 31px; font-size: 14px; } .t-division .shares .grade b { font-size: 15px; }
+  .t-division .shares .foot { justify-content: flex-start; border: 0; padding: 0; margin-top: 11px; }
+}
+@media (max-width: 389px) { .t-division .row { padding-inline: 15px; } .t-division .shares .grade { gap: 4px; } }
